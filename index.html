@@ -7,15 +7,15 @@
     <meta name="description" content="Official Portfolio & Creative Ecosystem of Bagas Muadun — Motion Designer specializing in 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.">
     <meta name="keywords" content="Bagas Muadun, Motion Designer, 3D Motion Design, Art Director, DANA Indonesia, detikcom, Lottie, Blender, After Effects, Portfolio">
     <meta name="author" content="Bagas Muadun">
-    <meta name="theme-color" content="#0A0A0B">
+    <meta name="theme-color" content="#F4F4F2">
 
-    <!-- Open Graph / Social Sharing Preview (LinkedIn, WhatsApp, etc.) -->
+    <!-- Open Graph / Social Sharing Preview -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Bagas Muadun — Motion Designer">
     <meta property="og:description" content="Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.">
     
-    <!-- Inline SVG Favicon (BM Monogram) - Works automatically on GitHub Pages -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23D4FF00'/%3E%3Ctext x='50' y='64' font-family='Arial, sans-serif' font-weight='900' font-size='42' fill='%230A0A0B' text-anchor='middle'%3EBM%3C/text%3E%3C/svg%3E">
+    <!-- Inline SVG Favicon (Minimalist BM Monogram) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111111'/%3E%3Ctext x='50' y='64' font-family='Montserrat, Arial, sans-serif' font-weight='800' font-size='42' fill='%23FFFFFF' text-anchor='middle' letter-spacing='-1'%3EBM%3C/text%3E%3C/svg%3E">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -34,14 +34,13 @@
                         display: ['Montserrat', 'sans-serif'],
                     },
                     colors: {
-                        studio: {
-                            black: '#0A0A0B',
-                            surface: '#121215',
-                            card: '#17171C',
-                            border: '#26262E',
-                            text: '#F4F4F6',
-                            muted: '#9494A1',
-                            accent: '#D4FF00',
+                        vucko: {
+                            bg: '#F3F3F1',
+                            card: '#FFFFFF',
+                            pill: '#E8E8E5',
+                            border: '#E2E2DE',
+                            ink: '#111111',
+                            muted: '#60605C',
                             coral: '#FF4B45',
                             mint: '#00E676'
                         }
@@ -52,67 +51,77 @@
     </script>
     <style>
         body {
-            background-color: #0A0A0B;
-            color: #F4F4F6;
+            background-color: #F3F3F1;
+            color: #111111;
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
         }
-        /* Custom Dark Scrollbar */
+        /* Custom Clean Light Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0A0A0B;
+            background: #F3F3F1;
         }
         ::-webkit-scrollbar-thumb {
-            background: #26262E;
+            background: #CFCFCB;
+            border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #D4FF00;
+            background: #111111;
         }
         /* Smooth Reveal Animation */
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(18px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-        /* Card & Thumbnail Hover Transitions */
+        /* Vucko-inspired Card & Thumbnail Hover Transitions */
         .hub-card {
-            transition: border-color 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
         }
         .hub-card:hover {
-            border-color: #D4FF00;
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -20px rgba(212, 255, 0, 0.12);
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px -18px rgba(17, 17, 17, 0.10);
         }
         .hub-thumb {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .hub-card:hover .hub-thumb {
-            transform: scale(1.04);
+            transform: scale(1.035);
         }
-        /* Floating Play Showcase Animations */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1.2deg); }
+        /* Continuous Looping Showreel Animations (No Play Button) */
+        @keyframes loopFloatA {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-16px) rotate(1.8deg) scale(1.02); }
         }
-        @keyframes floatReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(10px) rotate(-1.2deg); }
+        @keyframes loopFloatB {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(16px) rotate(-1.8deg) scale(0.98); }
         }
-        .animate-float-slow {
-            animation: floatSlow 5.5s ease-in-out infinite;
+        @keyframes marqueePan {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
         }
-        .animate-float-reverse {
-            animation: floatReverse 6s ease-in-out infinite;
+        @keyframes progressLoop {
+            0% { width: 0%; }
+            100% { width: 100%; }
         }
-        #floatingPlayCursor {
-            pointer-events: none;
-            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        .animate-loop-a {
+            animation: loopFloatA 4.2s ease-in-out infinite;
+        }
+        .animate-loop-b {
+            animation: loopFloatB 4.8s ease-in-out infinite;
+        }
+        .animate-marquee {
+            animation: marqueePan 18s linear infinite;
+        }
+        .animate-progress-loop {
+            animation: progressLoop 8s linear infinite;
         }
         /* Print Styles for Official CV */
         @media print {
@@ -134,59 +143,59 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-studio-accent selection:text-studio-black">
+<body class="antialiased selection:bg-vucko-ink selection:text-white">
 
-    <!-- Studio Dark Navigation Header -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-studio-black/90 backdrop-blur-md border-b border-studio-border">
-        <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
-            <!-- Brand Identity -->
-            <a href="#hero" class="flex items-center gap-4 group">
-                <div class="w-10 h-10 rounded-lg bg-studio-accent text-studio-black flex items-center justify-center font-display font-extrabold text-sm tracking-tight transition-transform group-hover:scale-105">
+    <!-- Vucko-Inspired Minimalist White/Editorial Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-vucko-bg/90 backdrop-blur-md border-b border-vucko-border">
+        <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between">
+            <!-- Brand Identity with Minimalist BM Monogram -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-vucko-ink text-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight transition-transform group-hover:scale-105 shrink-0">
                     BM
                 </div>
                 <div>
-                    <span class="font-display font-bold text-sm sm:text-base tracking-tight block leading-none text-studio-text">BAGAS MUADUN</span>
-                    <span class="font-medium text-[11px] tracking-widest uppercase text-studio-muted mt-1.5 block">Motion Designer</span>
+                    <span class="font-display font-extrabold text-sm sm:text-base tracking-tight block leading-none text-vucko-ink">BAGAS MUADUN<sup class="text-[9px] font-bold ml-0.5">™</sup></span>
+                    <span class="font-semibold text-[11px] tracking-widest uppercase text-vucko-muted mt-1 block">Motion Designer</span>
                 </div>
             </a>
 
-            <!-- Clean Navigation -->
-            <nav class="hidden md:flex items-center gap-10 text-xs font-semibold uppercase tracking-widest text-studio-muted">
-                <a href="#hero" class="hover:text-studio-accent transition-colors">01. Showreel</a>
-                <a href="#portfolio-hub" class="hover:text-studio-accent transition-colors">02. Portfolio Hub</a>
-                <a href="#about" class="hover:text-studio-accent transition-colors">03. About</a>
-                <a href="#contact" class="hover:text-studio-accent transition-colors">04. Contact & CV</a>
+            <!-- Pill Navigation (Vucko Style) -->
+            <nav class="hidden md:flex items-center gap-2 bg-vucko-card p-1.5 rounded-2xl border border-vucko-border shadow-sm">
+                <a href="#hero" class="px-4 py-2 rounded-xl text-xs font-semibold text-vucko-ink hover:bg-vucko-pill transition-colors">Showreel</a>
+                <a href="#portfolio-hub" class="px-4 py-2 rounded-xl text-xs font-semibold text-vucko-ink hover:bg-vucko-pill transition-colors">Portfolio Hub</a>
+                <a href="#about" class="px-4 py-2 rounded-xl text-xs font-semibold text-vucko-ink hover:bg-vucko-pill transition-colors">About</a>
+                <a href="#contact" class="px-4 py-2 rounded-xl text-xs font-semibold text-vucko-ink hover:bg-vucko-pill transition-colors">Contact & CV</a>
             </nav>
 
             <!-- Action Buttons -->
-            <div class="hidden md:flex items-center gap-3">
-                <button onclick="openCVModal()" class="px-5 py-2.5 rounded-lg border border-studio-border bg-studio-surface hover:border-studio-accent text-xs font-semibold uppercase tracking-wider text-studio-text transition-colors">
+            <div class="hidden md:flex items-center gap-2.5">
+                <button onclick="openCVModal()" class="px-4 py-2.5 rounded-xl bg-vucko-card border border-vucko-border hover:border-vucko-ink text-xs font-semibold text-vucko-ink transition-colors">
                     CV PDF
                 </button>
-                <a href="#portfolio-hub" class="px-5 py-2.5 rounded-lg bg-studio-accent text-studio-black font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity">
-                    Portfolio Hub
+                <a href="#portfolio-hub" class="px-5 py-2.5 rounded-xl bg-vucko-ink text-white font-semibold text-xs hover:opacity-85 transition-opacity">
+                    Explore Hub
                 </a>
             </div>
 
             <!-- Mobile Menu Trigger -->
-            <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-lg border border-studio-border text-studio-text hover:bg-studio-surface transition-colors" aria-label="Toggle Menu">
+            <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-vucko-card border border-vucko-border text-vucko-ink" aria-label="Toggle Menu">
                 <i class="ph ph-list text-2xl"></i>
             </button>
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden bg-studio-surface border-b border-studio-border px-6 py-8 space-y-6">
-            <div class="flex flex-col space-y-4 text-sm font-semibold uppercase tracking-wider text-studio-text">
-                <a href="#hero" class="mobile-link py-1 hover:text-studio-accent transition-colors">01. Showreel</a>
-                <a href="#portfolio-hub" class="mobile-link py-1 hover:text-studio-accent transition-colors">02. Portfolio Hub</a>
-                <a href="#about" class="mobile-link py-1 hover:text-studio-accent transition-colors">03. About & Experience</a>
-                <a href="#contact" class="mobile-link py-1 hover:text-studio-accent transition-colors">04. Contact & CV</a>
+        <div id="mobileMenu" class="hidden md:hidden bg-vucko-card border-b border-vucko-border px-6 py-7 space-y-5 shadow-lg">
+            <div class="flex flex-col space-y-3 text-sm font-semibold text-vucko-ink">
+                <a href="#hero" class="mobile-link py-1.5 hover:opacity-70">01. Showreel</a>
+                <a href="#portfolio-hub" class="mobile-link py-1.5 hover:opacity-70">02. Portfolio Hub</a>
+                <a href="#about" class="mobile-link py-1.5 hover:opacity-70">03. About & Experience</a>
+                <a href="#contact" class="mobile-link py-1.5 hover:opacity-70">04. Contact & CV</a>
             </div>
-            <div class="pt-6 border-t border-studio-border flex flex-col sm:flex-row gap-3">
-                <button onclick="openCVModal()" class="w-full py-3.5 rounded-lg border border-studio-border bg-studio-card text-xs font-semibold uppercase tracking-wider text-studio-text">
+            <div class="pt-4 border-t border-vucko-border flex flex-col sm:flex-row gap-3">
+                <button onclick="openCVModal()" class="w-full py-3 rounded-xl border border-vucko-border bg-vucko-bg text-xs font-semibold text-vucko-ink">
                     View / Download CV (PDF)
                 </button>
-                <a href="#contact" class="mobile-link w-full py-3.5 rounded-lg bg-studio-accent text-studio-black text-center font-bold text-xs uppercase tracking-wider">
+                <a href="#contact" class="mobile-link w-full py-3 rounded-xl bg-vucko-ink text-white text-center font-semibold text-xs">
                     Contact Directly
                 </a>
             </div>
@@ -194,52 +203,60 @@
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="pt-20 sm:pt-24">
+    <main class="pt-20">
 
         <!-- ========================================================= -->
-        <!-- 1. HERO / SHOWREEL FIRST (Standalone Full-Width Player)   -->
+        <!-- 1. HERO / SHOWREEL FIRST (Vucko Editorial + Looping Play) -->
         <!-- ========================================================= -->
-        <section id="hero" class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 pt-14 pb-24 md:pt-20 md:pb-32">
+        <section id="hero" class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 pt-10 pb-20 md:pt-14 md:pb-28">
             
-            <!-- Identity Header -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-12 md:pb-16">
-                <div class="space-y-5">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-studio-surface border border-studio-border">
-                        <span class="w-2 h-2 rounded-full bg-studio-accent animate-pulse"></span>
-                        <span class="text-[11px] font-semibold uppercase tracking-widest text-studio-text">01 / SHOWREEL FIRST</span>
+            <!-- Vucko-Style Top Editorial Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pb-10 md:pb-14">
+                <!-- Left Brand Title -->
+                <div class="lg:col-span-4 space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-vucko-card border border-vucko-border">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">01 / SHOWREEL FIRST</span>
                     </div>
-                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.06] text-studio-text">
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.06] text-vucko-ink pt-1">
                         BAGAS MUADUN
                     </h1>
-                </div>
-
-                <div class="lg:text-right space-y-3 max-w-md">
-                    <p class="font-bold text-lg sm:text-xl text-studio-accent tracking-tight">
+                    <p class="font-semibold text-sm sm:text-base text-vucko-muted">
                         Motion Designer
                     </p>
-                    <p class="font-normal text-xs sm:text-sm text-studio-muted leading-relaxed">
+                </div>
+
+                <!-- Middle Editorial Statement (Like Vucko Top Center Column) -->
+                <div class="lg:col-span-4">
+                    <p class="font-semibold text-lg sm:text-xl text-vucko-ink leading-snug tracking-tight">
+                        Crafting compelling visual stories & motion systems across brand campaigns, 3D OOH, and digital products.
+                    </p>
+                </div>
+
+                <!-- Right Overview Paragraph (With Exact Requested Text) -->
+                <div class="lg:col-span-4">
+                    <p class="font-medium text-xs sm:text-sm text-vucko-muted leading-relaxed">
                         Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.
                     </p>
                 </div>
             </div>
 
-            <!-- Standalone Full-Width Showreel Showcase with Floating Play Experience -->
-            <div class="rounded-2xl overflow-hidden border border-studio-border bg-studio-surface shadow-2xl">
+            <!-- Standalone Full-Width Showreel Card — CONTINUOUS LOOPING PLAY (No Play Button) -->
+            <div class="rounded-[28px] overflow-hidden border border-vucko-border bg-vucko-card p-2 sm:p-3 shadow-sm">
                 <a 
                     href="https://www.youtube.com/watch?v=mA4j09rvzUY" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    id="showreelStage" 
-                    class="relative block aspect-video w-full bg-[#FF4B45] overflow-hidden cursor-pointer group select-none"
-                    aria-label="Watch Bagas Muadun Official Showreel 2023-2025"
+                    class="relative block aspect-video w-full rounded-[20px] bg-[#FF4B45] overflow-hidden group select-none"
+                    aria-label="Bagas Muadun Showreel 2023-2025 Looping Showcase"
                 >
-                    <!-- Ambient Animated Background Reel Canvas (Continuous Motion Loop + Reference Artwork) -->
-                    <svg viewBox="0 0 1600 900" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" preserveAspectRatio="xMidYMid slice">
+                    <!-- Looping Motion Graphic Canvas (Plays Continuously Without Any Center Play Button) -->
+                    <svg viewBox="0 0 1600 900" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.02]" preserveAspectRatio="xMidYMid slice">
                         <!-- Coral Red Background (#FF4B45) -->
                         <rect width="1600" height="900" fill="#FF4B45"/>
                         
-                        <!-- Subtle Kinetic Grid Lines in Background -->
-                        <g stroke="rgba(255,255,255,0.08)" stroke-width="1.5">
+                        <!-- Subtle Kinetic Grid -->
+                        <g stroke="rgba(255,255,255,0.10)" stroke-width="1.5">
                             <line x1="0" y1="225" x2="1600" y2="225" />
                             <line x1="0" y1="450" x2="1600" y2="450" />
                             <line x1="0" y1="675" x2="1600" y2="675" />
@@ -248,28 +265,28 @@
                             <line x1="1200" y1="0" x2="1200" y2="900" />
                         </g>
 
-                        <!-- Giant Tilted Kinetic Typography: "RE" in White, "EL" in Neon Mint Green (#00E676) with Floating Motion -->
+                        <!-- Giant Tilted Kinetic Typography: "RE" in White, "EL" in Neon Mint Green (#00E676) in Continuous Loop -->
                         <g font-family="Montserrat, Arial Black, sans-serif" font-weight="900">
                             <!-- Letter R -->
-                            <g class="animate-float-slow">
+                            <g class="animate-loop-a">
                                 <g transform="translate(150, 520) rotate(-6)">
                                     <text x="0" y="180" font-size="560" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">R</text>
                                 </g>
                             </g>
                             <!-- Letter E (White) -->
-                            <g class="animate-float-reverse">
+                            <g class="animate-loop-b">
                                 <g transform="translate(615, 495) rotate(10)">
                                     <text x="0" y="180" font-size="560" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">E</text>
                                 </g>
                             </g>
                             <!-- Letter E (Green) -->
-                            <g class="animate-float-slow">
+                            <g class="animate-loop-a">
                                 <g transform="translate(1065, 535) rotate(-4)">
                                     <text x="0" y="180" font-size="560" fill="#00E676" text-anchor="middle" letter-spacing="-15">E</text>
                                 </g>
                             </g>
                             <!-- Letter L (Green) -->
-                            <g class="animate-float-reverse">
+                            <g class="animate-loop-b">
                                 <g transform="translate(1465, 515) rotate(3)">
                                     <text x="0" y="180" font-size="560" fill="#00E676" text-anchor="middle" letter-spacing="-15">L</text>
                                 </g>
@@ -277,51 +294,46 @@
                         </g>
 
                         <!-- Bottom Right Year Stamp: 2023-2025 -->
-                        <text x="1545" y="855" font-family="Montserrat, sans-serif" font-weight="800" font-size="82" fill="#FFFFFF" text-anchor="end" letter-spacing="-2">
+                        <text x="1545" y="845" font-family="Montserrat, sans-serif" font-weight="800" font-size="82" fill="#FFFFFF" text-anchor="end" letter-spacing="-2">
                             2023-2025
                         </text>
                     </svg>
 
-                    <!-- Top Left Live Reel Status Pill -->
-                    <div class="absolute top-5 left-5 sm:top-8 sm:left-8 z-20 flex items-center gap-2.5 px-4 py-2 rounded-full bg-studio-black/85 backdrop-blur-md border border-white/15">
-                        <span class="w-2 h-2 rounded-full bg-studio-accent animate-ping"></span>
-                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-white">SHOWREEL 2023—2025</span>
+                    <!-- Top Left & Right Minimal Status Pills (No Play Button) -->
+                    <div class="absolute top-4 left-4 sm:top-6 sm:left-6 z-20 flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md text-vucko-ink shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-[#00C853] animate-ping"></span>
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest">SHOWREEL 2023—2025 • LOOPING</span>
                     </div>
 
-                    <!-- Floating Play Follower Pill (Follows Cursor on Desktop & Floats Smoothly on Mobile) -->
-                    <div 
-                        id="floatingPlayCursor" 
-                        class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 px-6 py-3.5 sm:px-7 sm:py-4 rounded-full bg-studio-black/90 backdrop-blur-md border border-studio-accent/80 text-studio-text flex items-center gap-3.5 shadow-2xl"
-                    >
-                        <span class="w-10 h-10 rounded-full bg-studio-accent text-studio-black flex items-center justify-center shrink-0">
-                            <i class="ph-fill ph-arrow-up-right text-lg"></i>
-                        </span>
-                        <div class="text-left pr-1">
-                            <span class="block text-[10px] font-bold uppercase tracking-widest text-studio-accent leading-none">FLOATING REEL</span>
-                            <span class="block text-xs sm:text-sm font-extrabold text-white mt-1">Watch Showreel</span>
-                        </div>
+                    <div class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-black/25 backdrop-blur-md text-white text-[11px] font-semibold">
+                        <span>Motion Design • 3D • Art Direction</span>
+                    </div>
+
+                    <!-- Bottom Continuous Looping Timeline Bar -->
+                    <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-black/15 overflow-hidden">
+                        <div class="h-full bg-white animate-progress-loop"></div>
                     </div>
                 </a>
 
                 <!-- Showreel Meta Bar Below Video -->
-                <div class="px-6 py-5 sm:px-10 sm:py-6 bg-studio-surface border-t border-studio-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex flex-wrap items-center gap-3 sm:gap-6">
-                        <span class="font-semibold text-xs uppercase tracking-wider text-studio-text flex items-center gap-2">
-                            <i class="ph-fill ph-play-circle text-studio-accent text-lg"></i>
+                <div class="px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                        <span class="font-bold text-xs uppercase tracking-wider text-vucko-ink flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-vucko-coral"></span>
                             OFFICIAL SHOWREEL — MOTION, 3D & CAMPAIGN HIGHLIGHTS
                         </span>
-                        <span class="hidden md:inline-block text-studio-border">|</span>
-                        <span class="font-medium text-xs text-studio-muted">
+                        <span class="hidden md:inline-block text-vucko-border">|</span>
+                        <span class="font-medium text-xs text-vucko-muted">
                             DANA Indonesia • detikcom • Major Brand Campaigns
                         </span>
                     </div>
-                    <div class="flex items-center gap-3">
-                        <a href="https://www.youtube.com/watch?v=mA4j09rvzUY" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-studio-card border border-studio-border hover:border-studio-accent text-xs font-semibold text-studio-text transition-colors flex items-center gap-2">
-                            Open Showreel Link
+                    <div class="flex items-center gap-2.5">
+                        <a href="https://www.youtube.com/watch?v=mA4j09rvzUY" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-vucko-bg hover:bg-vucko-pill text-xs font-semibold text-vucko-ink transition-colors flex items-center gap-1.5">
+                            Full Video on YouTube
                             <i class="ph ph-arrow-up-right"></i>
                         </a>
-                        <a href="#portfolio-hub" class="px-4 py-2.5 rounded-lg bg-studio-accent text-studio-black font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity">
-                            Portfolio Hub ↓
+                        <a href="#portfolio-hub" class="px-4 py-2 rounded-xl bg-vucko-ink text-white font-semibold text-xs hover:opacity-85 transition-opacity flex items-center gap-1.5">
+                            Scroll for Hub ↓
                         </a>
                     </div>
                 </div>
@@ -329,282 +341,283 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- 2. PORTFOLIO HUB SECOND (4 Platforms with Visual Thumbs)  -->
+        <!-- 2. PORTFOLIO HUB SECOND (Colorful Cards on White Theme)   -->
         <!-- ========================================================= -->
-        <section id="portfolio-hub" class="border-t border-studio-border bg-studio-surface py-24 sm:py-32">
-            <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
+        <section id="portfolio-hub" class="border-t border-vucko-border bg-vucko-bg py-20 sm:py-28">
+            <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14">
                 
                 <!-- Section Header -->
-                <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-studio-border">
-                    <div class="space-y-4">
-                        <span class="inline-block px-4 py-2 rounded-full bg-studio-card border border-studio-border text-[11px] font-semibold uppercase tracking-widest text-studio-accent">
+                <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12">
+                    <div class="space-y-3">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-vucko-card border border-vucko-border text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">
                             02 / PORTFOLIO HUB
                         </span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-studio-text">
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-vucko-ink">
                             CREATIVE ECOSYSTEM
                         </h2>
                     </div>
-                    <p class="font-normal text-studio-muted text-sm sm:text-base max-w-xl leading-relaxed">
+                    <p class="font-medium text-vucko-muted text-sm sm:text-base max-w-xl leading-relaxed">
                         A centralized navigation hub connecting my full project archives, campaign case studies, commercial videos, and daily motion explorations across four core platforms.
                     </p>
                 </div>
 
-                <!-- 4 Platform Hub Cards with Visual Thumbnails -->
-                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                <!-- 4 Colorful Platform Hub Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
 
-                    <!-- 1. BEHANCE -->
-                    <a href="https://www.behance.net/muadunbaga8cd1" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-2xl bg-studio-card border border-studio-border overflow-hidden flex flex-col justify-between">
+                    <!-- 1. BEHANCE (Electric Cobalt Blue Colorful Theme) -->
+                    <a href="https://www.behance.net/muadunbaga8cd1" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-[26px] bg-vucko-card border border-vucko-border p-3 flex flex-col justify-between">
                         <div>
-                            <!-- Visual Thumbnail Banner -->
-                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-studio-black border-b border-studio-border">
-                                <!-- Custom Behance Visual Artwork SVG -->
+                            <!-- Colorful Visual Thumbnail Banner -->
+                            <div class="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-[#0057FF]">
                                 <svg viewBox="0 0 800 500" class="hub-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                                     <defs>
-                                        <linearGradient id="beGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#051329"/>
-                                            <stop offset="50%" stop-color="#0038A8"/>
-                                            <stop offset="100%" stop-color="#07090E"/>
+                                        <linearGradient id="beGradColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#0057FF"/>
+                                            <stop offset="55%" stop-color="#1D4ED8"/>
+                                            <stop offset="100%" stop-color="#00C2FF"/>
                                         </linearGradient>
-                                        <pattern id="beGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                                        <pattern id="beGridLight" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
                                         </pattern>
                                     </defs>
-                                    <rect width="800" height="500" fill="url(#beGrad)"/>
-                                    <rect width="800" height="500" fill="url(#beGrid)"/>
+                                    <rect width="800" height="500" fill="url(#beGradColor)"/>
+                                    <rect width="800" height="500" fill="url(#beGridLight)"/>
                                     <!-- 3D Anamorphic Perspective Frame Illustration -->
-                                    <polygon points="180,130 480,95 480,365 180,330" fill="rgba(0, 87, 255, 0.25)" stroke="#3B82F6" stroke-width="2"/>
-                                    <polygon points="480,95 650,155 650,325 480,365" fill="rgba(0, 194, 255, 0.18)" stroke="#60A5FA" stroke-width="2"/>
-                                    <circle cx="430" cy="230" r="65" fill="#D4FF00" opacity="0.9"/>
-                                    <text x="70" y="430" font-family="Montserrat, sans-serif" font-weight="800" font-size="96" fill="rgba(255,255,255,0.12)">Bē</text>
+                                    <polygon points="170,120 470,85 470,365 170,330" fill="rgba(255, 255, 255, 0.16)" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <polygon points="470,85 650,145 650,325 470,365" fill="rgba(0, 230, 118, 0.28)" stroke="#A7F3D0" stroke-width="2.5"/>
+                                    <circle cx="425" cy="225" r="68" fill="#D4FF00"/>
+                                    <text x="65" y="435" font-family="Montserrat, sans-serif" font-weight="900" font-size="96" fill="rgba(255,255,255,0.22)">Bē</text>
                                 </svg>
 
-                                <!-- Overlay Content -->
-                                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-t from-studio-black/90 via-studio-black/20 to-transparent">
+                                <!-- Overlay Badges -->
+                                <div class="absolute inset-0 p-5 sm:p-7 flex flex-col justify-between bg-gradient-to-t from-black/55 via-transparent to-transparent">
                                     <div class="flex items-center justify-between">
-                                        <span class="px-3.5 py-1.5 rounded-full bg-studio-black/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-widest text-studio-text">
+                                        <span class="px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold uppercase tracking-widest text-[#0057FF] shadow-sm">
                                             01 / BEHANCE
                                         </span>
-                                        <span class="w-10 h-10 rounded-full bg-studio-black/80 border border-white/15 text-studio-text group-hover:bg-studio-accent group-hover:text-studio-black group-hover:border-studio-accent flex items-center justify-center transition-colors">
-                                            <i class="ph ph-arrow-up-right text-lg"></i>
+                                        <span class="w-10 h-10 rounded-full bg-white text-vucko-ink group-hover:bg-[#D4FF00] flex items-center justify-center transition-colors shadow-sm">
+                                            <i class="ph-bold ph-arrow-up-right text-lg"></i>
                                         </span>
                                     </div>
 
-                                    <div class="space-y-2.5">
-                                        <div class="flex flex-wrap gap-2">
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">3D Anamorphic OOH</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Campaign Direction</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Styleframes</span>
+                                    <div class="space-y-2">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">3D Anamorphic OOH</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Campaign Direction</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Styleframes</span>
                                         </div>
-                                        <p class="text-xs font-medium text-studio-muted">behance.net/muadunbaga8cd1</p>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Card Description -->
-                            <div class="p-8 sm:p-10 space-y-3.5">
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-studio-text group-hover:text-studio-accent transition-colors leading-snug">
+                            <div class="p-6 sm:p-7 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#0057FF]">behance.net/muadunbaga8cd1</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-vucko-ink group-hover:text-[#0057FF] transition-colors leading-snug">
                                     Behance — Case Studies & Art Direction
                                 </h3>
-                                <p class="font-normal text-sm text-studio-muted leading-relaxed">
+                                <p class="font-normal text-sm text-vucko-muted leading-relaxed">
                                     Comprehensive documentation of large-scale brand campaigns, creative direction from concept to final execution, storyboards, styleframes, and curated 3D visual works.
                                 </p>
                             </div>
                         </div>
-                        <div class="px-8 py-5 sm:px-10 border-t border-studio-border bg-studio-surface/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
-                            <span class="text-studio-muted">Full Project Breakdowns</span>
-                            <span class="text-studio-accent group-hover:translate-x-1 transition-transform">Explore Behance →</span>
+                        <div class="px-6 py-4 sm:px-7 rounded-2xl bg-[#EEF4FF] flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                            <span class="text-[#0057FF]">Full Project Breakdowns</span>
+                            <span class="text-[#0057FF] group-hover:translate-x-1 transition-transform">Explore Behance →</span>
                         </div>
                     </a>
 
-                    <!-- 2. YOUTUBE CHANNEL PORTFOLIO (https://www.youtube.com/@saitamaking4276/videos) -->
-                    <a href="https://www.youtube.com/@saitamaking4276/videos" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-2xl bg-studio-card border border-studio-border overflow-hidden flex flex-col justify-between">
+                    <!-- 2. YOUTUBE (Vibrant Coral Red & Amber Colorful Theme) -->
+                    <a href="https://www.youtube.com/@saitamaking4276/videos" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-[26px] bg-vucko-card border border-vucko-border p-3 flex flex-col justify-between">
                         <div>
-                            <!-- Visual Thumbnail Banner -->
-                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-studio-black border-b border-studio-border">
-                                <!-- Custom YouTube Video Archive & Timeline Artwork SVG -->
+                            <!-- Colorful Visual Thumbnail Banner -->
+                            <div class="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-[#FF3B30]">
                                 <svg viewBox="0 0 800 500" class="hub-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                                     <defs>
-                                        <linearGradient id="ytGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#220709"/>
-                                            <stop offset="50%" stop-color="#7F1D1D"/>
-                                            <stop offset="100%" stop-color="#090A0F"/>
+                                        <linearGradient id="ytGradColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FF2D55"/>
+                                            <stop offset="50%" stop-color="#FF3B30"/>
+                                            <stop offset="100%" stop-color="#FF9500"/>
                                         </linearGradient>
-                                        <pattern id="ytGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                                        <pattern id="ytGridLight" width="40" height="40" patternUnits="userSpaceOnUse">
+                                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
                                         </pattern>
                                     </defs>
-                                    <rect width="800" height="500" fill="url(#ytGrad)"/>
-                                    <rect width="800" height="500" fill="url(#ytGrid)"/>
+                                    <rect width="800" height="500" fill="url(#ytGradColor)"/>
+                                    <rect width="800" height="500" fill="url(#ytGridLight)"/>
                                     <!-- Broadcast Monitor & Motion Timeline Illustration -->
-                                    <rect x="190" y="95" width="420" height="235" rx="22" fill="rgba(255, 75, 69, 0.14)" stroke="rgba(255, 75, 69, 0.5)" stroke-width="2"/>
-                                    <circle cx="400" cy="212" r="54" fill="#FF4B45" opacity="0.95"/>
-                                    <polygon points="386,188 386,236 426,212" fill="#FFFFFF"/>
+                                    <rect x="190" y="90" width="420" height="235" rx="22" fill="rgba(255, 255, 255, 0.16)" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <circle cx="400" cy="207" r="54" fill="#FFFFFF"/>
+                                    <polygon points="386,183 386,231 426,207" fill="#FF3B30"/>
                                     <!-- Keyframe / Timeline Bars -->
-                                    <rect x="230" y="290" width="210" height="8" rx="4" fill="#D4FF00" opacity="0.9"/>
-                                    <rect x="455" y="290" width="115" height="8" rx="4" fill="rgba(255,255,255,0.22)"/>
-                                    <text x="640" y="430" font-family="Montserrat, sans-serif" font-weight="800" font-size="92" fill="rgba(255,255,255,0.10)" text-anchor="end">YT</text>
+                                    <rect x="230" y="285" width="210" height="10" rx="5" fill="#D4FF00"/>
+                                    <rect x="455" y="285" width="115" height="10" rx="5" fill="rgba(255,255,255,0.45)"/>
+                                    <text x="735" y="435" font-family="Montserrat, sans-serif" font-weight="900" font-size="92" fill="rgba(255,255,255,0.22)" text-anchor="end">YT</text>
                                 </svg>
 
-                                <!-- Overlay Content -->
-                                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-t from-studio-black/90 via-studio-black/20 to-transparent">
+                                <!-- Overlay Badges -->
+                                <div class="absolute inset-0 p-5 sm:p-7 flex flex-col justify-between bg-gradient-to-t from-black/55 via-transparent to-transparent">
                                     <div class="flex items-center justify-between">
-                                        <span class="px-3.5 py-1.5 rounded-full bg-studio-black/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-widest text-studio-text">
+                                        <span class="px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold uppercase tracking-widest text-[#E11D48] shadow-sm">
                                             02 / YOUTUBE
                                         </span>
-                                        <span class="w-10 h-10 rounded-full bg-studio-black/80 border border-white/15 text-studio-text group-hover:bg-studio-accent group-hover:text-studio-black group-hover:border-studio-accent flex items-center justify-center transition-colors">
-                                            <i class="ph ph-arrow-up-right text-lg"></i>
+                                        <span class="w-10 h-10 rounded-full bg-white text-vucko-ink group-hover:bg-[#D4FF00] flex items-center justify-center transition-colors shadow-sm">
+                                            <i class="ph-bold ph-arrow-up-right text-lg"></i>
                                         </span>
                                     </div>
 
-                                    <div class="space-y-2.5">
-                                        <div class="flex flex-wrap gap-2">
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">TVC Commercials</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Explainer Videos</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">2D/3D Bumpers</span>
+                                    <div class="space-y-2">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">TVC Commercials</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Explainer Videos</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">2D/3D Bumpers</span>
                                         </div>
-                                        <p class="text-xs font-medium text-studio-muted">youtube.com/@saitamaking4276/videos</p>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Card Description -->
-                            <div class="p-8 sm:p-10 space-y-3.5">
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-studio-text group-hover:text-studio-accent transition-colors leading-snug">
+                            <div class="p-6 sm:p-7 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#E11D48]">youtube.com/@saitamaking4276/videos</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-vucko-ink group-hover:text-[#E11D48] transition-colors leading-snug">
                                     YouTube — Video Archive & Commercials
                                 </h3>
-                                <p class="font-normal text-sm text-studio-muted leading-relaxed">
+                                <p class="font-normal text-sm text-vucko-muted leading-relaxed">
                                     Full-length published motion works with sound design, featuring TV commercials (TVC), corporate and government explainer videos, digital bumpers, and campaign reels.
                                 </p>
                             </div>
                         </div>
-                        <div class="px-8 py-5 sm:px-10 border-t border-studio-border bg-studio-surface/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
-                            <span class="text-studio-muted">Full Video Library</span>
-                            <span class="text-studio-accent group-hover:translate-x-1 transition-transform">Watch on YouTube →</span>
+                        <div class="px-6 py-4 sm:px-7 rounded-2xl bg-[#FFF1F2] flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                            <span class="text-[#E11D48]">Full Video Library</span>
+                            <span class="text-[#E11D48] group-hover:translate-x-1 transition-transform">Watch on YouTube →</span>
                         </div>
                     </a>
 
-                    <!-- 3. INSTAGRAM -->
-                    <a href="https://www.instagram.com/bagasstudio/" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-2xl bg-studio-card border border-studio-border overflow-hidden flex flex-col justify-between">
+                    <!-- 3. INSTAGRAM (Vibrant Violet, Magenta & Sunset Coral Theme) -->
+                    <a href="https://www.instagram.com/bagasstudio/" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-[26px] bg-vucko-card border border-vucko-border p-3 flex flex-col justify-between">
                         <div>
-                            <!-- Visual Thumbnail Banner -->
-                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-studio-black border-b border-studio-border">
-                                <!-- Custom Instagram Visual Lab Thumbnail SVG -->
+                            <!-- Colorful Visual Thumbnail Banner -->
+                            <div class="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-[#7C3AED]">
                                 <svg viewBox="0 0 800 500" class="hub-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                                     <defs>
-                                        <linearGradient id="igGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#1E0B36"/>
-                                            <stop offset="50%" stop-color="#831843"/>
-                                            <stop offset="100%" stop-color="#0F172A"/>
+                                        <linearGradient id="igGradColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#6D28D9"/>
+                                            <stop offset="50%" stop-color="#DB2777"/>
+                                            <stop offset="100%" stop-color="#F97316"/>
                                         </linearGradient>
-                                        <radialGradient id="igGlow" cx="65%" cy="40%" r="45%">
-                                            <stop offset="0%" stop-color="#FF4B45" stop-opacity="0.7"/>
-                                            <stop offset="100%" stop-color="#FF4B45" stop-opacity="0"/>
-                                        </radialGradient>
                                     </defs>
-                                    <rect width="800" height="500" fill="url(#igGrad)"/>
-                                    <rect width="800" height="500" fill="url(#igGlow)"/>
+                                    <rect width="800" height="500" fill="url(#igGradColor)"/>
                                     <!-- Reels Frame & 3D Abstract Ring Illustration -->
-                                    <rect x="260" y="75" width="170" height="290" rx="20" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
-                                    <rect x="455" y="105" width="170" height="260" rx="20" fill="rgba(255,255,255,0.04)" stroke="rgba(212,255,0,0.4)" stroke-width="2"/>
-                                    <circle cx="345" cy="220" r="45" fill="none" stroke="#D4FF00" stroke-width="6" stroke-dasharray="180 60"/>
-                                    <circle cx="540" cy="235" r="38" fill="#00E676" opacity="0.8"/>
+                                    <rect x="245" y="70" width="175" height="290" rx="22" fill="rgba(255,255,255,0.18)" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <rect x="445" y="100" width="175" height="260" rx="22" fill="rgba(255,255,255,0.12)" stroke="#D4FF00" stroke-width="2.5"/>
+                                    <circle cx="332" cy="215" r="46" fill="none" stroke="#D4FF00" stroke-width="7" stroke-dasharray="180 60"/>
+                                    <circle cx="532" cy="230" r="40" fill="#00E676"/>
+                                    <text x="65" y="435" font-family="Montserrat, sans-serif" font-weight="900" font-size="90" fill="rgba(255,255,255,0.22)">IG</text>
                                 </svg>
 
-                                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-t from-studio-black/90 via-studio-black/20 to-transparent">
+                                <div class="absolute inset-0 p-5 sm:p-7 flex flex-col justify-between bg-gradient-to-t from-black/55 via-transparent to-transparent">
                                     <div class="flex items-center justify-between">
-                                        <span class="px-3.5 py-1.5 rounded-full bg-studio-black/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-widest text-studio-text">
+                                        <span class="px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold uppercase tracking-widest text-[#9333EA] shadow-sm">
                                             03 / INSTAGRAM
                                         </span>
-                                        <span class="w-10 h-10 rounded-full bg-studio-black/80 border border-white/15 text-studio-text group-hover:bg-studio-accent group-hover:text-studio-black group-hover:border-studio-accent flex items-center justify-center transition-colors">
-                                            <i class="ph ph-arrow-up-right text-lg"></i>
+                                        <span class="w-10 h-10 rounded-full bg-white text-vucko-ink group-hover:bg-[#D4FF00] flex items-center justify-center transition-colors shadow-sm">
+                                            <i class="ph-bold ph-arrow-up-right text-lg"></i>
                                         </span>
                                     </div>
 
-                                    <div class="space-y-2.5">
-                                        <div class="flex flex-wrap gap-2">
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">AI-Generated Motion</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Blender 3D Renders</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Motion Reels</span>
+                                    <div class="space-y-2">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">AI-Generated Motion</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Blender 3D Renders</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Motion Reels</span>
                                         </div>
-                                        <p class="text-xs font-medium text-studio-muted">instagram.com/bagasstudio</p>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Card Description -->
-                            <div class="p-8 sm:p-10 space-y-3.5">
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-studio-text group-hover:text-studio-accent transition-colors leading-snug">
+                            <div class="p-6 sm:p-7 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#9333EA]">instagram.com/bagasstudio</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-vucko-ink group-hover:text-[#9333EA] transition-colors leading-snug">
                                     Instagram (@bagasstudio) — Visual Lab
                                 </h3>
-                                <p class="font-normal text-sm text-studio-muted leading-relaxed">
+                                <p class="font-normal text-sm text-vucko-muted leading-relaxed">
                                     Creative playground featuring AI video generation experiments, vertical motion reels, Blender 3D explorations, and behind-the-scenes visual development.
                                 </p>
                             </div>
                         </div>
-                        <div class="px-8 py-5 sm:px-10 border-t border-studio-border bg-studio-surface/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
-                            <span class="text-studio-muted">Reels & Daily Motion</span>
-                            <span class="text-studio-accent group-hover:translate-x-1 transition-transform">Visit @bagasstudio →</span>
+                        <div class="px-6 py-4 sm:px-7 rounded-2xl bg-[#FAF5FF] flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                            <span class="text-[#9333EA]">Reels & Daily Motion</span>
+                            <span class="text-[#9333EA] group-hover:translate-x-1 transition-transform">Visit @bagasstudio →</span>
                         </div>
                     </a>
 
-                    <!-- 4. DRIBBBLE -->
-                    <a href="https://dribbble.com/bagasmuadun" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-2xl bg-studio-card border border-studio-border overflow-hidden flex flex-col justify-between">
+                    <!-- 4. DRIBBBLE (Vibrant Emerald Mint & Rose Pink Colorful Theme) -->
+                    <a href="https://dribbble.com/bagasmuadun" target="_blank" rel="noopener noreferrer" class="reveal hub-card group rounded-[26px] bg-vucko-card border border-vucko-border p-3 flex flex-col justify-between">
                         <div>
-                            <!-- Visual Thumbnail Banner -->
-                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-studio-black border-b border-studio-border">
-                                <!-- Custom Dribbble UI & Lottie Motion Artwork SVG -->
+                            <!-- Colorful Visual Thumbnail Banner -->
+                            <div class="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden bg-[#EC4899]">
                                 <svg viewBox="0 0 800 500" class="hub-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
                                     <defs>
-                                        <linearGradient id="drGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#1A0B1E"/>
-                                            <stop offset="55%" stop-color="#4A154B"/>
-                                            <stop offset="100%" stop-color="#0D1117"/>
+                                        <linearGradient id="drGradColor" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#059669"/>
+                                            <stop offset="50%" stop-color="#0D9488"/>
+                                            <stop offset="100%" stop-color="#10B981"/>
                                         </linearGradient>
                                     </defs>
-                                    <rect width="800" height="500" fill="url(#drGrad)"/>
+                                    <rect width="800" height="500" fill="url(#drGradColor)"/>
                                     <!-- Interactive Lottie / UI Motion Cards Illustration -->
-                                    <rect x="190" y="110" width="420" height="230" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(234,76,137,0.45)" stroke-width="2"/>
-                                    <circle cx="290" cy="225" r="52" fill="#EA4C89" opacity="0.85"/>
-                                    <path d="M 265 225 Q 290 190 315 225 T 365 225" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-                                    <rect x="375" y="180" width="180" height="22" rx="11" fill="rgba(255,255,255,0.2)"/>
-                                    <rect x="375" y="218" width="120" height="16" rx="8" fill="#D4FF00" opacity="0.85"/>
-                                    <rect x="375" y="250" width="150" height="16" rx="8" fill="rgba(255,255,255,0.12)"/>
+                                    <rect x="185" y="100" width="430" height="235" rx="24" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="2.5"/>
+                                    <circle cx="290" cy="218" r="54" fill="#D4FF00"/>
+                                    <path d="M 265 218 Q 290 183 315 218 T 365 218" fill="none" stroke="#111111" stroke-width="5"/>
+                                    <rect x="375" y="172" width="185" height="22" rx="11" fill="#FFFFFF"/>
+                                    <rect x="375" y="210" width="125" height="16" rx="8" fill="#A7F3D0"/>
+                                    <rect x="375" y="242" width="155" height="16" rx="8" fill="rgba(255,255,255,0.45)"/>
+                                    <text x="735" y="435" font-family="Montserrat, sans-serif" font-weight="900" font-size="90" fill="rgba(255,255,255,0.22)" text-anchor="end">DR</text>
                                 </svg>
 
-                                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-t from-studio-black/90 via-studio-black/20 to-transparent">
+                                <div class="absolute inset-0 p-5 sm:p-7 flex flex-col justify-between bg-gradient-to-t from-black/55 via-transparent to-transparent">
                                     <div class="flex items-center justify-between">
-                                        <span class="px-3.5 py-1.5 rounded-full bg-studio-black/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-widest text-studio-text">
+                                        <span class="px-3.5 py-1.5 rounded-full bg-white text-[11px] font-bold uppercase tracking-widest text-[#059669] shadow-sm">
                                             04 / DRIBBBLE
                                         </span>
-                                        <span class="w-10 h-10 rounded-full bg-studio-black/80 border border-white/15 text-studio-text group-hover:bg-studio-accent group-hover:text-studio-black group-hover:border-studio-accent flex items-center justify-center transition-colors">
-                                            <i class="ph ph-arrow-up-right text-lg"></i>
+                                        <span class="w-10 h-10 rounded-full bg-white text-vucko-ink group-hover:bg-[#D4FF00] flex items-center justify-center transition-colors shadow-sm">
+                                            <i class="ph-bold ph-arrow-up-right text-lg"></i>
                                         </span>
                                     </div>
 
-                                    <div class="space-y-2.5">
-                                        <div class="flex flex-wrap gap-2">
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">In-App Lottie</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">UI Micro-Interactions</span>
-                                            <span class="px-3 py-1.5 rounded bg-white/10 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Product Motion</span>
+                                    <div class="space-y-2">
+                                        <div class="flex flex-wrap gap-1.5">
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">In-App Lottie</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">UI Micro-Interactions</span>
+                                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-semibold uppercase tracking-wider text-white">Product Motion</span>
                                         </div>
-                                        <p class="text-xs font-medium text-studio-muted">dribbble.com/bagasmuadun</p>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Card Description -->
-                            <div class="p-8 sm:p-10 space-y-3.5">
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-studio-text group-hover:text-studio-accent transition-colors leading-snug">
+                            <div class="p-6 sm:p-7 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-[#059669]">dribbble.com/bagasmuadun</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-vucko-ink group-hover:text-[#059669] transition-colors leading-snug">
                                     Dribbble — UI Motion & Lottie Shots
                                 </h3>
-                                <p class="font-normal text-sm text-studio-muted leading-relaxed">
+                                <p class="font-normal text-sm text-vucko-muted leading-relaxed">
                                     Curated design shots focused on digital product interactions, in-app Lottie animations, human-centered motion systems, and crafted visual components.
                                 </p>
                             </div>
                         </div>
-                        <div class="px-8 py-5 sm:px-10 border-t border-studio-border bg-studio-surface/60 flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
-                            <span class="text-studio-muted">Design & Interface Shots</span>
-                            <span class="text-studio-accent group-hover:translate-x-1 transition-transform">View Dribbble →</span>
+                        <div class="px-6 py-4 sm:px-7 rounded-2xl bg-[#ECFDF5] flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                            <span class="text-[#059669]">Design & Interface Shots</span>
+                            <span class="text-[#059669] group-hover:translate-x-1 transition-transform">View Dribbble →</span>
                         </div>
                     </a>
 
@@ -615,155 +628,153 @@
         <!-- ========================================================= -->
         <!-- 3. ABOUT ME & CLEAN TRACK RECORD (Company & Title Only)   -->
         <!-- ========================================================= -->
-        <section id="about" class="border-t border-studio-border bg-studio-black py-24 sm:py-32">
-            <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 space-y-24">
+        <section id="about" class="border-t border-vucko-border bg-vucko-card py-24 sm:py-32">
+            <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 space-y-20">
                 
                 <!-- Top Narrative & Profile Statement -->
                 <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <div class="lg:col-span-5 space-y-5">
-                        <span class="inline-block px-4 py-2 rounded-full bg-studio-surface border border-studio-border text-[11px] font-semibold uppercase tracking-widest text-studio-accent">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-vucko-bg border border-vucko-border text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">
                             03 / ABOUT & TRACK RECORD
                         </span>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-studio-text leading-[1.12]">
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-vucko-ink leading-[1.1]">
                             DESIGNER EVOLVING INTO AN ART DIRECTOR.
                         </h2>
                     </div>
                     <div class="lg:col-span-7 space-y-6">
-                        <p class="font-medium text-base sm:text-xl text-studio-text leading-relaxed">
+                        <p class="font-semibold text-base sm:text-xl text-vucko-ink leading-relaxed">
                             With 5+ years of experience in motion design, I specialize in crafting compelling visual stories through motion, 3D, and AI-powered creative workflows.
                         </p>
-                        <p class="font-normal text-sm sm:text-base text-studio-muted leading-relaxed">
+                        <p class="font-normal text-sm sm:text-base text-vucko-muted leading-relaxed">
                             Having worked on a wide range of motion design projects and campaigns for major brands, I combine creative direction, visual storytelling, and emerging AI technologies to bring ideas to life. Now, I am expanding my creative vision beyond animation to shape concepts, direct visuals, and create impactful experiences.
                         </p>
 
                         <!-- Key Metrics Strip -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
-                            <div class="p-6 sm:p-7 rounded-xl bg-studio-surface border border-studio-border">
-                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-studio-accent block">5+ Yr</span>
-                                <span class="font-medium text-[11px] text-studio-muted uppercase tracking-wider mt-2 block">Experience</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3">
+                            <div class="p-6 rounded-2xl bg-vucko-bg border border-vucko-border">
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-vucko-ink block">5+ Yr</span>
+                                <span class="font-semibold text-[11px] text-vucko-muted uppercase tracking-wider mt-1.5 block">Experience</span>
                             </div>
-                            <div class="p-6 sm:p-7 rounded-xl bg-studio-surface border border-studio-border">
-                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-studio-text block">20+</span>
-                                <span class="font-medium text-[11px] text-studio-muted uppercase tracking-wider mt-2 block">Major Brands</span>
+                            <div class="p-6 rounded-2xl bg-vucko-bg border border-vucko-border">
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-vucko-ink block">20+</span>
+                                <span class="font-semibold text-[11px] text-vucko-muted uppercase tracking-wider mt-1.5 block">Major Brands</span>
                             </div>
-                            <div class="p-6 sm:p-7 rounded-xl bg-studio-surface border border-studio-border">
-                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-studio-text block">2D/3D</span>
-                                <span class="font-medium text-[11px] text-studio-muted uppercase tracking-wider mt-2 block">& AI Workflow</span>
+                            <div class="p-6 rounded-2xl bg-vucko-bg border border-vucko-border">
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-vucko-ink block">2D/3D</span>
+                                <span class="font-semibold text-[11px] text-vucko-muted uppercase tracking-wider mt-1.5 block">& AI Workflow</span>
                             </div>
-                            <div class="p-6 sm:p-7 rounded-xl bg-studio-surface border border-studio-border">
-                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-studio-text block">3.32</span>
-                                <span class="font-medium text-[11px] text-studio-muted uppercase tracking-wider mt-2 block">PNJ Honor GPA</span>
+                            <div class="p-6 rounded-2xl bg-vucko-bg border border-vucko-border">
+                                <span class="font-display font-extrabold text-2xl sm:text-3xl text-vucko-ink block">3.32</span>
+                                <span class="font-semibold text-[11px] text-vucko-muted uppercase tracking-wider mt-1.5 block">PNJ Honor GPA</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Work Experience Track Record (Full-Time Rows + Internship Cards) -->
-                <div class="reveal pt-16 border-t border-studio-border space-y-12">
+                <!-- Work Experience Track Record (Company & Title Only + Internship Cards) -->
+                <div class="reveal pt-16 border-t border-vucko-border space-y-10">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-studio-text">
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-vucko-ink">
                             WORK EXPERIENCE
                         </h3>
-                        <span class="font-semibold text-xs text-studio-muted uppercase tracking-widest">
+                        <span class="font-semibold text-xs text-vucko-muted uppercase tracking-widest">
                             PROFESSIONAL TRACK RECORD
                         </span>
                     </div>
 
                     <!-- Primary Full-Time Roles -->
-                    <div class="grid grid-cols-1 gap-5">
+                    <div class="grid grid-cols-1 gap-4">
                         <!-- Role 1: DANA Indonesia -->
-                        <div class="p-7 sm:p-9 rounded-2xl bg-studio-surface border border-studio-border flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-studio-accent/60 transition-colors">
-                            <div class="space-y-2">
-                                <h4 class="font-display font-bold text-xl sm:text-2xl text-studio-text">
+                        <div class="p-7 sm:p-8 rounded-2xl bg-vucko-bg border border-vucko-border flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-vucko-ink transition-colors">
+                            <div class="space-y-1.5">
+                                <h4 class="font-display font-bold text-xl sm:text-2xl text-vucko-ink">
                                     DANA Indonesia
                                 </h4>
-                                <p class="font-medium text-sm sm:text-base text-studio-muted">
+                                <p class="font-medium text-sm sm:text-base text-vucko-muted">
                                     Motion Graphic Designer — Marketing & Creative Team
                                 </p>
                             </div>
-                            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-studio-card border border-studio-border text-xs font-semibold uppercase tracking-widest text-studio-accent self-start md:self-center shrink-0">
-                                <span class="w-2 h-2 rounded-full bg-studio-accent"></span>
+                            <span class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-vucko-card border border-vucko-border text-xs font-bold uppercase tracking-wider text-vucko-ink self-start md:self-center shrink-0">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                 Sept 2025 — Present
                             </span>
                         </div>
 
                         <!-- Role 2: Trans Digital Media - Detikcom -->
-                        <div class="p-7 sm:p-9 rounded-2xl bg-studio-surface border border-studio-border flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-studio-accent/60 transition-colors">
-                            <div class="space-y-2">
-                                <h4 class="font-display font-bold text-xl sm:text-2xl text-studio-text">
+                        <div class="p-7 sm:p-8 rounded-2xl bg-vucko-bg border border-vucko-border flex flex-col md:flex-row md:items-center justify-between gap-5 hover:border-vucko-ink transition-colors">
+                            <div class="space-y-1.5">
+                                <h4 class="font-display font-bold text-xl sm:text-2xl text-vucko-ink">
                                     Trans Digital Media — Detikcom
                                 </h4>
-                                <p class="font-medium text-sm sm:text-base text-studio-muted">
-                                    Motion Graphic Designer
+                                <p class="font-medium text-sm sm:text-base text-vucko-muted">
+                                    Motion Graphic Designer - Marketing Brand Studio
                                 </p>
                             </div>
-                            <span class="inline-flex items-center px-4 py-2.5 rounded-full bg-studio-card border border-studio-border text-xs font-semibold uppercase tracking-widest text-studio-muted self-start md:self-center shrink-0">
+                            <span class="inline-flex items-center px-4 py-2 rounded-full bg-vucko-card border border-vucko-border text-xs font-semibold uppercase tracking-wider text-vucko-muted self-start md:self-center shrink-0">
                                 Nov 2020 — Sept 2025
                             </span>
                         </div>
                     </div>
 
-                    <!-- Internship Experience Cards (1 Card per Internship as Previously Structured) -->
-                    <div class="space-y-5 pt-4">
-                        <div class="flex items-center justify-between">
-                            <span class="font-semibold text-xs uppercase tracking-widest text-studio-accent">
-                                EARLY CAREER & INTERNSHIPS
-                            </span>
-                        </div>
+                    <!-- Internship Experience Cards (1 Card per Internship) -->
+                    <div class="space-y-4 pt-4">
+                        <span class="font-bold text-xs uppercase tracking-widest text-vucko-muted block">
+                            EARLY CAREER & INTERNSHIPS
+                        </span>
 
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                             <!-- Intern Card 1: Sociolla -->
-                            <div class="p-7 sm:p-8 rounded-2xl bg-studio-surface border border-studio-border flex flex-col justify-between gap-6 hover:border-studio-accent/60 transition-colors">
+                            <div class="p-7 rounded-2xl bg-vucko-bg border border-vucko-border flex flex-col justify-between gap-6 hover:border-vucko-ink transition-colors">
                                 <div class="space-y-2.5">
-                                    <span class="inline-block px-3 py-1 rounded-md bg-studio-card border border-studio-border text-[11px] font-semibold uppercase tracking-wider text-studio-muted">
+                                    <span class="inline-block px-3 py-1 rounded-lg bg-vucko-card border border-vucko-border text-[11px] font-semibold uppercase tracking-wider text-vucko-muted">
                                         Aug 2020 — Nov 2020
                                     </span>
-                                    <h4 class="font-display font-bold text-lg sm:text-xl text-studio-text pt-1">
+                                    <h4 class="font-display font-bold text-lg sm:text-xl text-vucko-ink pt-1">
                                         Sociolla — Social Bella Indonesia
                                     </h4>
-                                    <p class="font-medium text-xs sm:text-sm text-studio-muted leading-relaxed">
+                                    <p class="font-medium text-xs sm:text-sm text-vucko-muted leading-relaxed">
                                         Motion Graphic Designer Intern
                                     </p>
                                 </div>
-                                <div class="pt-4 border-t border-studio-border flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-studio-accent">
+                                <div class="pt-4 border-t border-vucko-border flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-vucko-ink">
                                     <span>Internship</span>
                                     <i class="ph ph-briefcase text-base"></i>
                                 </div>
                             </div>
 
                             <!-- Intern Card 2: Zenius Education -->
-                            <div class="p-7 sm:p-8 rounded-2xl bg-studio-surface border border-studio-border flex flex-col justify-between gap-6 hover:border-studio-accent/60 transition-colors">
+                            <div class="p-7 rounded-2xl bg-vucko-bg border border-vucko-border flex flex-col justify-between gap-6 hover:border-vucko-ink transition-colors">
                                 <div class="space-y-2.5">
-                                    <span class="inline-block px-3 py-1 rounded-md bg-studio-card border border-studio-border text-[11px] font-semibold uppercase tracking-wider text-studio-muted">
+                                    <span class="inline-block px-3 py-1 rounded-lg bg-vucko-card border border-vucko-border text-[11px] font-semibold uppercase tracking-wider text-vucko-muted">
                                         Dec 2019 — Feb 2020
                                     </span>
-                                    <h4 class="font-display font-bold text-lg sm:text-xl text-studio-text pt-1">
+                                    <h4 class="font-display font-bold text-lg sm:text-xl text-vucko-ink pt-1">
                                         Zenius Education
                                     </h4>
-                                    <p class="font-medium text-xs sm:text-sm text-studio-muted leading-relaxed">
+                                    <p class="font-medium text-xs sm:text-sm text-vucko-muted leading-relaxed">
                                         Animator Intern
                                     </p>
                                 </div>
-                                <div class="pt-4 border-t border-studio-border flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-studio-accent">
+                                <div class="pt-4 border-t border-vucko-border flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-vucko-ink">
                                     <span>Internship</span>
                                     <i class="ph ph-briefcase text-base"></i>
                                 </div>
                             </div>
 
                             <!-- Intern Card 3: Vidio -->
-                            <div class="p-7 sm:p-8 rounded-2xl bg-studio-surface border border-studio-border flex flex-col justify-between gap-6 hover:border-studio-accent/60 transition-colors">
+                            <div class="p-7 rounded-2xl bg-vucko-bg border border-vucko-border flex flex-col justify-between gap-6 hover:border-vucko-ink transition-colors">
                                 <div class="space-y-2.5">
-                                    <span class="inline-block px-3 py-1 rounded-md bg-studio-card border border-studio-border text-[11px] font-semibold uppercase tracking-wider text-studio-muted">
+                                    <span class="inline-block px-3 py-1 rounded-lg bg-vucko-card border border-vucko-border text-[11px] font-semibold uppercase tracking-wider text-vucko-muted">
                                         Sep 2019 — Dec 2019
                                     </span>
-                                    <h4 class="font-display font-bold text-lg sm:text-xl text-studio-text pt-1">
+                                    <h4 class="font-display font-bold text-lg sm:text-xl text-vucko-ink pt-1">
                                         Vidio
                                     </h4>
-                                    <p class="font-medium text-xs sm:text-sm text-studio-muted leading-relaxed">
+                                    <p class="font-medium text-xs sm:text-sm text-vucko-muted leading-relaxed">
                                         Graphic Designer Intern
                                     </p>
                                 </div>
-                                <div class="pt-4 border-t border-studio-border flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-studio-accent">
+                                <div class="pt-4 border-t border-vucko-border flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-vucko-ink">
                                     <span>Internship</span>
                                     <i class="ph ph-briefcase text-base"></i>
                                 </div>
@@ -773,55 +784,55 @@
                 </div>
 
                 <!-- Skills, Creative Specializations & Education -->
-                <div class="reveal pt-16 border-t border-studio-border grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="reveal pt-16 border-t border-vucko-border grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <!-- Hard Skills & Specializations -->
-                    <div class="lg:col-span-5 p-8 rounded-2xl bg-studio-surface border border-studio-border space-y-6">
-                        <span class="font-semibold text-xs uppercase tracking-widest text-studio-accent block">CREATIVE SPECIALIZATIONS</span>
+                    <div class="lg:col-span-5 p-8 rounded-2xl bg-vucko-bg border border-vucko-border space-y-5">
+                        <span class="font-bold text-xs uppercase tracking-widest text-vucko-ink block">CREATIVE SPECIALIZATIONS</span>
                         <div class="space-y-3">
-                            <div class="p-4 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between">
-                                <span class="font-semibold text-sm text-studio-text">Art Direction & Visual Storytelling</span>
-                                <i class="ph ph-compass-tool text-studio-accent text-lg"></i>
+                            <div class="p-4 rounded-xl bg-vucko-card border border-vucko-border flex items-center justify-between">
+                                <span class="font-semibold text-sm text-vucko-ink">Art Direction & Visual Storytelling</span>
+                                <i class="ph ph-compass-tool text-vucko-ink text-lg"></i>
                             </div>
-                            <div class="p-4 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between">
-                                <span class="font-semibold text-sm text-studio-text">Motion Design 2D / 3D & VFX</span>
-                                <i class="ph ph-cube-focus text-studio-accent text-lg"></i>
+                            <div class="p-4 rounded-xl bg-vucko-card border border-vucko-border flex items-center justify-between">
+                                <span class="font-semibold text-sm text-vucko-ink">Motion Design 2D / 3D & VFX</span>
+                                <i class="ph ph-cube-focus text-vucko-ink text-lg"></i>
                             </div>
-                            <div class="p-4 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between">
-                                <span class="font-semibold text-sm text-studio-text">AI Agent Workflow & Generative Motion</span>
-                                <i class="ph ph-cpu text-studio-accent text-lg"></i>
+                            <div class="p-4 rounded-xl bg-vucko-card border border-vucko-border flex items-center justify-between">
+                                <span class="font-semibold text-sm text-vucko-ink">AI Agent Workflow & Generative Motion</span>
+                                <i class="ph ph-cpu text-vucko-ink text-lg"></i>
                             </div>
-                            <div class="p-4 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between">
-                                <span class="font-semibold text-sm text-studio-text">3D Anamorphic OOH & In-App Lottie</span>
-                                <i class="ph ph-device-mobile-camera text-studio-accent text-lg"></i>
+                            <div class="p-4 rounded-xl bg-vucko-card border border-vucko-border flex items-center justify-between">
+                                <span class="font-semibold text-sm text-vucko-ink">3D Anamorphic OOH & In-App Lottie</span>
+                                <i class="ph ph-device-mobile-camera text-vucko-ink text-lg"></i>
                             </div>
                         </div>
                     </div>
 
                     <!-- Software Stack & Education -->
-                    <div class="lg:col-span-7 flex flex-col justify-between gap-8">
-                        <div class="p-8 rounded-2xl bg-studio-surface border border-studio-border space-y-5">
-                            <span class="font-semibold text-xs uppercase tracking-widest text-studio-accent block">SOFTWARE & TECHNICAL STACK</span>
+                    <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+                        <div class="p-8 rounded-2xl bg-vucko-bg border border-vucko-border space-y-5">
+                            <span class="font-bold text-xs uppercase tracking-widest text-vucko-ink block">SOFTWARE & TECHNICAL STACK</span>
                             <div class="flex flex-wrap gap-2.5">
-                                <span class="px-4 py-2 rounded-lg bg-studio-card border border-studio-border text-xs font-semibold text-studio-text">Adobe After Effects</span>
-                                <span class="px-4 py-2 rounded-lg bg-studio-card border border-studio-border text-xs font-semibold text-studio-text">Blender 3D</span>
-                                <span class="px-4 py-2 rounded-lg bg-studio-card border border-studio-border text-xs font-semibold text-studio-text">Adobe Illustrator</span>
-                                <span class="px-4 py-2 rounded-lg bg-studio-card border border-studio-border text-xs font-semibold text-studio-text">Adobe Photoshop</span>
-                                <span class="px-4 py-2 rounded-lg bg-studio-card border border-studio-border text-xs font-semibold text-studio-text">AI Video & Generative Workflows</span>
-                                <span class="px-4 py-2 rounded-lg bg-studio-card border border-studio-border text-xs font-semibold text-studio-text">LottieFiles / Bodymovin</span>
+                                <span class="px-4 py-2 rounded-xl bg-vucko-card border border-vucko-border text-xs font-semibold text-vucko-ink">Adobe After Effects</span>
+                                <span class="px-4 py-2 rounded-xl bg-vucko-card border border-vucko-border text-xs font-semibold text-vucko-ink">Blender 3D</span>
+                                <span class="px-4 py-2 rounded-xl bg-vucko-card border border-vucko-border text-xs font-semibold text-vucko-ink">Adobe Illustrator</span>
+                                <span class="px-4 py-2 rounded-xl bg-vucko-card border border-vucko-border text-xs font-semibold text-vucko-ink">Adobe Photoshop</span>
+                                <span class="px-4 py-2 rounded-xl bg-vucko-card border border-vucko-border text-xs font-semibold text-vucko-ink">AI Video & Generative Workflows</span>
+                                <span class="px-4 py-2 rounded-xl bg-vucko-card border border-vucko-border text-xs font-semibold text-vucko-ink">LottieFiles / Bodymovin</span>
                             </div>
-                            <div class="pt-4 border-t border-studio-border text-xs font-normal text-studio-muted">
-                                <strong class="font-semibold text-studio-text">INTERESTS:</strong> Motion & Animation, Human Centered Design, Research, Digital Product Design
+                            <div class="pt-4 border-t border-vucko-border text-xs font-normal text-vucko-muted">
+                                <strong class="font-semibold text-vucko-ink">INTERESTS:</strong> Motion & Animation, Human Centered Design, Research, Digital Product Design
                             </div>
                         </div>
 
                         <!-- Education Card -->
-                        <div class="p-8 rounded-2xl bg-studio-surface border border-studio-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="p-8 rounded-2xl bg-vucko-bg border border-vucko-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <span class="font-semibold text-xs uppercase tracking-widest text-studio-muted block">EDUCATION (2016 — 2020)</span>
-                                <h4 class="font-display font-bold text-xl text-studio-text mt-1">Politeknik Negeri Jakarta</h4>
-                                <p class="font-normal text-sm text-studio-muted mt-0.5">B.A. Multimedia Digital Engineering</p>
+                                <span class="font-semibold text-xs uppercase tracking-widest text-vucko-muted block">EDUCATION (2016 — 2020)</span>
+                                <h4 class="font-display font-bold text-xl text-vucko-ink mt-1">Politeknik Negeri Jakarta</h4>
+                                <p class="font-normal text-sm text-vucko-muted mt-0.5">B.A. Multimedia Digital Engineering</p>
                             </div>
-                            <div class="px-4 py-2.5 rounded-lg bg-studio-card border border-studio-border font-semibold text-xs text-studio-accent shrink-0">
+                            <div class="px-4 py-2.5 rounded-xl bg-vucko-card border border-vucko-border font-bold text-xs text-vucko-ink shrink-0">
                                 Honor Graduate • GPA: 3.32 / 4.00
                             </div>
                         </div>
@@ -834,31 +845,31 @@
         <!-- ========================================================= -->
         <!-- 4. CONTACT & CV (Direct Contact, LinkedIn & Official CV)  -->
         <!-- ========================================================= -->
-        <section id="contact" class="border-t border-studio-border bg-studio-surface py-24 sm:py-32">
-            <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16">
-                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+        <section id="contact" class="border-t border-vucko-border bg-vucko-bg py-24 sm:py-32">
+            <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14">
+                <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     
                     <!-- Left Column: CTA & CV Download -->
-                    <div class="lg:col-span-7 space-y-8">
-                        <span class="inline-block px-4 py-2 rounded-full bg-studio-card border border-studio-border text-[11px] font-semibold uppercase tracking-widest text-studio-accent">
+                    <div class="lg:col-span-7 space-y-7">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-vucko-card border border-vucko-border text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">
                             04 / CONTACT & CURRICULUM VITAE
                         </span>
-                        <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-studio-text leading-[1.08]">
+                        <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-vucko-ink leading-[1.06]">
                             LET'S MAKE BOLD THINGS HAPPEN.
                         </h2>
-                        <p class="font-normal text-studio-muted text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <p class="font-medium text-vucko-muted text-base sm:text-lg max-w-2xl leading-relaxed">
                             Interested in collaborating on brand campaigns, 3D Anamorphic visuals, Art Direction, or discussing professional opportunities? Reach out directly or download my official CV below.
                         </p>
 
                         <!-- Prominent CV Download & Preview Card -->
-                        <div class="p-8 sm:p-9 rounded-2xl bg-studio-card border border-studio-border flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                            <div class="space-y-2">
-                                <span class="font-semibold text-[11px] uppercase tracking-widest text-studio-accent block">OFFICIAL RESUME</span>
-                                <h3 class="font-display font-bold text-xl text-studio-text">CV Bagas Muadun.pdf</h3>
-                                <p class="font-normal text-xs text-studio-muted">Motion Designer • DANA Indonesia & detikcom</p>
+                        <div class="p-8 rounded-2xl bg-vucko-card border border-vucko-border flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm">
+                            <div class="space-y-1.5">
+                                <span class="font-bold text-[11px] uppercase tracking-widest text-vucko-muted block">OFFICIAL RESUME</span>
+                                <h3 class="font-display font-bold text-xl text-vucko-ink">CV Bagas Muadun.pdf</h3>
+                                <p class="font-normal text-xs text-vucko-muted">Motion Designer • DANA Indonesia & detikcom</p>
                             </div>
                             <div class="shrink-0">
-                                <button onclick="openCVModal()" class="px-6 py-4 rounded-xl bg-studio-accent text-studio-black font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center gap-2.5">
+                                <button onclick="openCVModal()" class="px-6 py-4 rounded-xl bg-vucko-ink text-white font-bold text-xs uppercase tracking-wider hover:opacity-85 transition-opacity flex items-center gap-2.5">
                                     <i class="ph ph-file-pdf text-lg"></i>
                                     View & Download CV PDF
                                 </button>
@@ -869,59 +880,43 @@
                     <!-- Right Column: Direct Contact Channels -->
                     <div class="lg:col-span-5 space-y-4">
                         <!-- Email Card with Copy Function -->
-                        <div class="p-6 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between gap-4">
+                        <div class="p-6 rounded-2xl bg-vucko-card border border-vucko-border flex items-center justify-between gap-4">
                             <div>
-                                <span class="font-semibold text-[10px] uppercase tracking-widest text-studio-muted block">EMAIL</span>
-                                <a href="mailto:muadunbagas@gmail.com" id="emailText" class="font-semibold text-sm sm:text-base text-studio-text hover:text-studio-accent transition-colors mt-1 block">
+                                <span class="font-semibold text-[10px] uppercase tracking-widest text-vucko-muted block">EMAIL</span>
+                                <a href="mailto:muadunbagas@gmail.com" id="emailText" class="font-bold text-sm sm:text-base text-vucko-ink hover:opacity-70 transition-opacity mt-1 block">
                                     muadunbagas@gmail.com
                                 </a>
                             </div>
-                            <button onclick="copyText('muadunbagas@gmail.com', 'emailCopyLabel')" class="px-4 py-2 rounded-lg bg-studio-surface border border-studio-border hover:border-studio-accent text-xs font-semibold text-studio-text transition-colors">
+                            <button onclick="copyText('muadunbagas@gmail.com', 'emailCopyLabel')" class="px-4 py-2 rounded-xl bg-vucko-bg border border-vucko-border hover:border-vucko-ink text-xs font-semibold text-vucko-ink transition-colors">
                                 <span id="emailCopyLabel">Copy</span>
                             </button>
                         </div>
 
                         <!-- Phone / WhatsApp Card -->
-                        <div class="p-6 rounded-xl bg-studio-card border border-studio-border flex items-center justify-between gap-4">
+                        <div class="p-6 rounded-2xl bg-vucko-card border border-vucko-border flex items-center justify-between gap-4">
                             <div>
-                                <span class="font-semibold text-[10px] uppercase tracking-widest text-studio-muted block">PHONE / WHATSAPP</span>
-                                <a href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="font-semibold text-sm sm:text-base text-studio-text hover:text-studio-accent transition-colors mt-1 block">
+                                <span class="font-semibold text-[10px] uppercase tracking-widest text-vucko-muted block">PHONE / WHATSAPP</span>
+                                <a href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="font-bold text-sm sm:text-base text-vucko-ink hover:opacity-70 transition-opacity mt-1 block">
                                     (+62) 895-2733-4972
                                 </a>
                             </div>
-                            <a href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-studio-surface border border-studio-border hover:border-studio-accent text-xs font-semibold text-studio-text transition-colors">
+                            <a href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-vucko-bg border border-vucko-border hover:border-vucko-ink text-xs font-semibold text-vucko-ink transition-colors">
                                 Chat
                             </a>
                         </div>
 
                         <!-- LinkedIn Professional Profile -->
-                        <a href="https://www.linkedin.com/in/bagasmuadun" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent flex items-center justify-between gap-4 transition-colors">
+                        <a href="https://www.linkedin.com/in/bagasmuadun" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-2xl bg-vucko-card border border-vucko-border hover:border-vucko-ink flex items-center justify-between gap-4 transition-colors">
                             <div>
-                                <span class="font-semibold text-[10px] uppercase tracking-widest text-studio-muted block">LINKEDIN</span>
-                                <span class="font-semibold text-sm sm:text-base text-studio-text mt-1 block">
+                                <span class="font-semibold text-[10px] uppercase tracking-widest text-vucko-muted block">LINKEDIN</span>
+                                <span class="font-bold text-sm sm:text-base text-vucko-ink mt-1 block">
                                     linkedin.com/in/bagasmuadun
                                 </span>
                             </div>
-                            <span class="w-10 h-10 rounded-lg bg-studio-surface border border-studio-border flex items-center justify-center text-studio-text group-hover:bg-studio-accent group-hover:text-studio-black transition-colors">
+                            <span class="w-10 h-10 rounded-xl bg-vucko-bg border border-vucko-border flex items-center justify-center text-vucko-ink group-hover:bg-vucko-ink group-hover:text-white transition-colors">
                                 <i class="ph ph-arrow-up-right text-lg"></i>
                             </span>
                         </a>
-
-                        <!-- Quick Social Hub Links -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                            <a href="https://www.behance.net/muadunbaga8cd1" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent text-center font-semibold text-xs text-studio-text transition-colors">
-                                Behance
-                            </a>
-                            <a href="https://www.youtube.com/@saitamaking4276/videos" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent text-center font-semibold text-xs text-studio-text transition-colors">
-                                YouTube
-                            </a>
-                            <a href="https://www.instagram.com/bagasstudio/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent text-center font-semibold text-xs text-studio-text transition-colors">
-                                Instagram
-                            </a>
-                            <a href="https://dribbble.com/bagasmuadun" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-studio-card border border-studio-border hover:border-studio-accent text-center font-semibold text-xs text-studio-text transition-colors">
-                                Dribbble
-                            </a>
-                        </div>
                     </div>
 
                 </div>
@@ -929,18 +924,15 @@
         </section>
     </main>
 
-    <!-- Studio Footer -->
-    <footer class="bg-studio-black border-t border-studio-border py-12">
-        <div class="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-medium text-studio-muted">
-            <div>
-                © <span id="yearSpan"></span> BAGAS MUADUN. ALL RIGHTS RESERVED.
-            </div>
-            <div class="flex flex-wrap items-center gap-8 font-semibold uppercase tracking-wider text-studio-text">
-                <a href="https://www.behance.net/muadunbaga8cd1" target="_blank" rel="noopener noreferrer" class="hover:text-studio-accent transition-colors">Behance</a>
-                <a href="https://www.youtube.com/@saitamaking4276/videos" target="_blank" rel="noopener noreferrer" class="hover:text-studio-accent transition-colors">YouTube</a>
-                <a href="https://www.instagram.com/bagasstudio/" target="_blank" rel="noopener noreferrer" class="hover:text-studio-accent transition-colors">Instagram</a>
-                <a href="https://dribbble.com/bagasmuadun" target="_blank" rel="noopener noreferrer" class="hover:text-studio-accent transition-colors">Dribbble</a>
-                <a href="https://www.linkedin.com/in/bagasmuadun" target="_blank" rel="noopener noreferrer" class="hover:text-studio-accent transition-colors">LinkedIn</a>
+    <!-- Minimalist Footer (With Love Icon & Without Redundant Social Links on the Right) -->
+    <footer class="bg-vucko-card border-t border-vucko-border py-10">
+        <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 text-xs font-semibold text-vucko-muted">
+            <div class="flex flex-wrap items-center justify-center gap-2 text-center">
+                <span>© <span id="yearSpan">2026</span> BAGAS MUADUN. ALL RIGHTS RESERVED.</span>
+                <span class="hidden sm:inline-block text-vucko-border">•</span>
+                <span class="inline-flex items-center gap-1.5 text-vucko-ink">
+                    Dibuat dengan cinta <i class="ph-fill ph-heart text-rose-500 text-sm animate-pulse"></i>
+                </span>
             </div>
         </div>
     </footer>
@@ -948,101 +940,101 @@
     <!-- ========================================================= -->
     <!-- MODAL: OFFICIAL CV PDF VIEWER & PRINT/DOWNLOAD            -->
     <!-- ========================================================= -->
-    <div id="cvModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="relative w-full max-w-4xl rounded-2xl bg-studio-surface border border-studio-border overflow-hidden my-8">
+    <div id="cvModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="relative w-full max-w-4xl rounded-3xl bg-vucko-card border border-vucko-border overflow-hidden my-8 shadow-2xl">
             <!-- Modal Header -->
-            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-5 border-b border-studio-border bg-studio-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-5 border-b border-vucko-border bg-vucko-bg">
                 <div class="flex items-center gap-2.5">
-                    <i class="ph ph-file-text text-studio-accent text-xl"></i>
-                    <span class="font-bold text-xs uppercase tracking-widest text-studio-text">CV BAGAS MUADUN — OFFICIAL RESUME</span>
+                    <i class="ph ph-file-text text-vucko-ink text-xl"></i>
+                    <span class="font-bold text-xs uppercase tracking-widest text-vucko-ink">CV BAGAS MUADUN — OFFICIAL RESUME</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-studio-accent text-studio-black text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center gap-1.5">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-vucko-ink text-white text-xs font-bold uppercase tracking-wider hover:opacity-85 transition-opacity flex items-center gap-1.5">
                         <i class="ph ph-download-simple"></i> Save as PDF / Print
                     </button>
-                    <button onclick="closeCVModal()" class="w-9 h-9 rounded-lg bg-studio-surface border border-studio-border text-studio-text hover:border-studio-accent flex items-center justify-center">
+                    <button onclick="closeCVModal()" class="w-9 h-9 rounded-xl bg-vucko-card border border-vucko-border text-vucko-ink hover:border-vucko-ink flex items-center justify-center">
                         <i class="ph ph-x text-lg"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Printable CV Document Body -->
-            <div id="cvPrintableArea" class="p-8 sm:p-12 space-y-8 max-h-[80vh] overflow-y-auto text-sm bg-studio-surface text-studio-text">
-                <div class="border-b border-studio-border pb-6">
-                    <h2 class="font-display font-bold text-3xl text-studio-text tracking-tight">BAGAS MUADUN</h2>
-                    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-semibold text-xs text-studio-accent">
+            <div id="cvPrintableArea" class="p-8 sm:p-12 space-y-8 max-h-[80vh] overflow-y-auto text-sm bg-vucko-card text-vucko-ink">
+                <div class="border-b border-vucko-border pb-6">
+                    <h2 class="font-display font-extrabold text-3xl text-vucko-ink tracking-tight">BAGAS MUADUN</h2>
+                    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-semibold text-xs text-vucko-ink">
                         <span>(+62)895-2733-4972</span>
                         <span>•</span>
                         <span>muadunbagas@gmail.com</span>
                         <span>•</span>
                         <span>linkedin.com/in/bagasmuadun</span>
                     </div>
-                    <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-medium text-xs text-studio-muted">
+                    <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-medium text-xs text-vucko-muted">
                         <span>behance.net/muadunbaga8cd1</span>
                         <span>•</span>
                         <span>dribbble.com/bagasmuadun</span>
                         <span>•</span>
                         <span>instagram.com/bagasstudio/</span>
                     </div>
-                    <p class="mt-4 font-normal text-studio-muted leading-relaxed text-xs sm:text-sm">
-                        A visual journey of a designer evolving into an Art Director. With 5+ years of experience in motion design, I specialize in crafting compelling visual stories through motion, 3D, and AI-powered creative workflows. Having worked on a wide range of motion design projects and campaigns for major brands, I combine creative direction, visual storytelling, and emerging AI technologies to bring ideas to life. Now, I am expanding my creative vision beyond animation to shape concepts, direct visuals, and create impactful experiences. Let's make bold things happen.
+                    <p class="mt-4 font-normal text-vucko-muted leading-relaxed text-xs sm:text-sm">
+                        Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows. Having worked on a wide range of motion design projects and campaigns for major brands, I combine creative direction, visual storytelling, and emerging AI technologies to bring ideas to life.
                     </p>
                 </div>
 
                 <!-- Work Experience (Clean Company & Role List) -->
                 <div class="space-y-4">
-                    <h3 class="font-bold text-xs uppercase tracking-widest text-studio-accent">WORK EXPERIENCE</h3>
+                    <h3 class="font-bold text-xs uppercase tracking-widest text-vucko-ink">WORK EXPERIENCE</h3>
 
-                    <div class="divide-y divide-studio-border border border-studio-border rounded-xl bg-studio-card">
+                    <div class="divide-y divide-vucko-border border border-vucko-border rounded-2xl bg-vucko-bg">
                         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
-                                <strong class="text-studio-text text-sm font-bold block">DANA Indonesia</strong>
-                                <span class="text-studio-muted text-xs">Motion Graphic Designer — Marketing & Creative Team</span>
+                                <strong class="text-vucko-ink text-sm font-bold block">DANA Indonesia</strong>
+                                <span class="text-vucko-muted text-xs">Motion Graphic Designer — Marketing & Creative Team</span>
                             </div>
-                            <span class="font-semibold text-xs text-studio-accent">Sept 2025 — Present</span>
+                            <span class="font-bold text-xs text-emerald-600">Sept 2025 — Present</span>
                         </div>
                         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
-                                <strong class="text-studio-text text-sm font-bold block">Trans Digital Media — Detikcom</strong>
-                                <span class="text-studio-muted text-xs">Motion Graphic Designer</span>
+                                <strong class="text-vucko-ink text-sm font-bold block">Trans Digital Media — Detikcom</strong>
+                                <span class="text-vucko-muted text-xs">Motion Graphic Designer - Marketing Brand Studio</span>
                             </div>
-                            <span class="font-semibold text-xs text-studio-muted">Nov 2020 — Sept 2025</span>
+                            <span class="font-semibold text-xs text-vucko-muted">Nov 2020 — Sept 2025</span>
                         </div>
                         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
-                                <strong class="text-studio-text text-sm font-bold block">Sociolla — Social Bella Indonesia</strong>
-                                <span class="text-studio-muted text-xs">Motion Graphic Designer Intern</span>
+                                <strong class="text-vucko-ink text-sm font-bold block">Sociolla — Social Bella Indonesia</strong>
+                                <span class="text-vucko-muted text-xs">Motion Graphic Designer Intern</span>
                             </div>
-                            <span class="font-semibold text-xs text-studio-muted">Aug 2020 — Nov 2020</span>
+                            <span class="font-semibold text-xs text-vucko-muted">Aug 2020 — Nov 2020</span>
                         </div>
                         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
-                                <strong class="text-studio-text text-sm font-bold block">Zenius Education</strong>
-                                <span class="text-studio-muted text-xs">Animator Intern</span>
+                                <strong class="text-vucko-ink text-sm font-bold block">Zenius Education</strong>
+                                <span class="text-vucko-muted text-xs">Animator Intern</span>
                             </div>
-                            <span class="font-semibold text-xs text-studio-muted">Dec 2019 — Feb 2020</span>
+                            <span class="font-semibold text-xs text-vucko-muted">Dec 2019 — Feb 2020</span>
                         </div>
                         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
-                                <strong class="text-studio-text text-sm font-bold block">Vidio</strong>
-                                <span class="text-studio-muted text-xs">Graphic Designer Intern</span>
+                                <strong class="text-vucko-ink text-sm font-bold block">Vidio</strong>
+                                <span class="text-vucko-muted text-xs">Graphic Designer Intern</span>
                             </div>
-                            <span class="font-semibold text-xs text-studio-muted">Sep 2019 — Dec 2019</span>
+                            <span class="font-semibold text-xs text-vucko-muted">Sep 2019 — Dec 2019</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Education & Skills -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div class="p-5 rounded-xl bg-studio-card border border-studio-border text-xs space-y-1">
-                        <span class="font-bold text-[10px] text-studio-accent uppercase tracking-wider">EDUCATION (2016 — 2020)</span>
-                        <strong class="text-studio-text font-bold block text-sm">Politeknik Negeri Jakarta</strong>
-                        <p class="text-studio-muted">B.A. Multimedia Digital Engineering | Honor Graduate with GPA: 3.32/4.00</p>
+                    <div class="p-5 rounded-2xl bg-vucko-bg border border-vucko-border text-xs space-y-1">
+                        <span class="font-bold text-[10px] text-vucko-muted uppercase tracking-wider">EDUCATION (2016 — 2020)</span>
+                        <strong class="text-vucko-ink font-bold block text-sm">Politeknik Negeri Jakarta</strong>
+                        <p class="text-vucko-muted">B.A. Multimedia Digital Engineering | Honor Graduate with GPA: 3.32/4.00</p>
                     </div>
-                    <div class="p-5 rounded-xl bg-studio-card border border-studio-border text-xs space-y-1">
-                        <span class="font-bold text-[10px] text-studio-accent uppercase tracking-wider">SKILLS & SOFTWARE</span>
-                        <p class="text-studio-muted"><strong class="text-studio-text font-semibold">Hard Skills:</strong> Art Direction, Motion Design 2D/3D, VFX, AI Agent Workflow, AI-Generation Motion</p>
-                        <p class="text-studio-muted"><strong class="text-studio-text font-semibold">Software:</strong> Adobe After Effects, Blender, Adobe Illustrator, Adobe Photoshop</p>
+                    <div class="p-5 rounded-2xl bg-vucko-bg border border-vucko-border text-xs space-y-1">
+                        <span class="font-bold text-[10px] text-vucko-muted uppercase tracking-wider">SKILLS & SOFTWARE</span>
+                        <p class="text-vucko-muted"><strong class="text-vucko-ink font-semibold">Hard Skills:</strong> Art Direction, Motion Design 2D/3D, VFX, AI Agent Workflow, AI-Generation Motion</p>
+                        <p class="text-vucko-muted"><strong class="text-vucko-ink font-semibold">Software:</strong> Adobe After Effects, Blender, Adobe Illustrator, Adobe Photoshop</p>
                     </div>
                 </div>
             </div>
@@ -1051,25 +1043,6 @@
 
     <!-- APPLICATION SCRIPTS -->
     <script>
-        // Interactive Floating Play Pill that follows mouse movement inside the Showreel stage
-        const showreelStage = document.getElementById('showreelStage');
-        const floatingPlayCursor = document.getElementById('floatingPlayCursor');
-
-        if (showreelStage && floatingPlayCursor) {
-            showreelStage.addEventListener('mousemove', (e) => {
-                const rect = showreelStage.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                floatingPlayCursor.style.left = `${x}px`;
-                floatingPlayCursor.style.top = `${y}px`;
-            });
-
-            showreelStage.addEventListener('mouseleave', () => {
-                floatingPlayCursor.style.left = '50%';
-                floatingPlayCursor.style.top = '50%';
-            });
-        }
-
         // CV Modal Controls
         function openCVModal() {
             document.getElementById('cvModal').classList.remove('hidden');
