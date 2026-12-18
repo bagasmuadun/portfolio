@@ -1,0 +1,67 @@
+{
+  "tools": [
+    {
+      "slug": "sample-lottie-export-checker",
+      "name": "Sample — Lottie Export Checker",
+      "type": "Script",
+      "app": "After Effects",
+      "version": "1.0",
+      "status": "Released",
+      "price": "Free",
+      "description": "Contoh plugin. Ganti lewat dashboard: jelaskan masalah yang diselesaikan plugin ini dalam 1–2 kalimat.",
+      "features": [
+        "Scan layer & efek yang tidak didukung Lottie",
+        "Laporan ukuran file",
+        "One-click fix untuk expression umum"
+      ],
+      "media": "",
+      "poster": "",
+      "link": "",
+      "linkLabel": "Download",
+      "published": true,
+      "sample": true
+    },
+    {
+      "slug": "sample-anamorphic-camera-rig",
+      "name": "Sample — Anamorphic OOH Camera Rig",
+      "type": "Add-on",
+      "app": "Blender",
+      "version": "0.9",
+      "status": "Beta",
+      "price": "Free",
+      "description": "Contoh add-on untuk setup kamera forced-perspective pada billboard 3D anamorphic (L-shape / corner screen).",
+      "features": [
+        "Preset ukuran layar LED",
+        "Preview sudut pandang penonton",
+        "Export render sesuai resolusi media"
+      ],
+      "media": "",
+      "poster": "",
+      "link": "",
+      "linkLabel": "View on GitHub",
+      "published": true,
+      "sample": true
+    },
+    {
+      "slug": "sample-ai-storyboard-agent",
+      "name": "Sample — AI Storyboard Agent",
+      "type": "Workflow",
+      "app": "AI Agent",
+      "version": "",
+      "status": "In Development",
+      "price": "",
+      "description": "Contoh workflow: dari brief teks menjadi shot list, moodboard, dan animatic kasar secara otomatis.",
+      "features": [
+        "Brief → shot list",
+        "Generasi styleframe",
+        "Export ke After Effects"
+      ],
+      "media": "",
+      "poster": "",
+      "link": "",
+      "linkLabel": "Learn more",
+      "published": true,
+      "sample": true
+    }
+  ]
+}

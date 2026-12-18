@@ -1,0 +1,376 @@
+/* =========================================================
+   Bagas Muadun Portfolio — Vucko-inspired design system
+   ========================================================= */
+:root {
+    --v-bg: #EEEEEE;
+    --v-card: #FDFDFC;
+    --v-alt: #EAEAE8;
+    --v-ink: #080808;
+    --v-muted: #646464;
+    --v-border: #E2E2E0;
+    --v-red: #FD4040;
+    --v-r-card: 1.25rem;
+    --v-r-sm: 1rem;
+    --v-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-gutter: stable;
+}
+
+body {
+    background-color: var(--v-bg);
+    color: var(--v-ink);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CFCFCB; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--v-ink); }
+
+/* Smooth Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.65s var(--v-ease), transform 0.65s var(--v-ease);
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Vucko Pill CTA (inverts bg/ink smoothly on hover) */
+.v-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    background: var(--v-card);
+    color: var(--v-ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--v-ease);
+    white-space: nowrap;
+}
+.v-cta:hover { background: var(--v-ink); color: var(--v-card); }
+.v-cta:active { transform: scale(0.97); }
+.v-cta.-dark { background: var(--v-ink); color: var(--v-card); }
+.v-cta.-dark:hover { background: #262626; }
+.v-cta.-sm { height: 2.25rem; padding: 0 0.875rem; font-size: 0.75rem; }
+
+/* Copy-email swap button (New project <-> email) */
+.v-copy-cta {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background: var(--v-card);
+    color: var(--v-ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--v-ease);
+}
+.v-copy-cta:hover,
+.v-copy-cta.is-copied { background: var(--v-ink); color: var(--v-card); }
+.v-copy-cta:active { transform: scale(0.98); }
+.v-copy-cta .v-state-idle,
+.v-copy-cta .v-state-hover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: opacity 0.2s ease, transform 0.25s var(--v-ease);
+}
+.v-copy-cta .v-state-hover { opacity: 0; transform: translateY(6px); }
+.v-copy-cta:hover .v-state-idle,
+.v-copy-cta.is-copied .v-state-idle { opacity: 0; transform: translateY(-6px); }
+.v-copy-cta:hover .v-state-hover,
+.v-copy-cta.is-copied .v-state-hover { opacity: 1; transform: translateY(0); }
+
+/* Vucko dual-pill badge (black tag + tucked muted tag) */
+.v-badge-pair { display: inline-flex; align-items: center; }
+.v-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    background: var(--v-ink);
+    color: var(--v-card);
+    position: relative;
+    z-index: 2;
+}
+.v-badge.-sub {
+    background: var(--v-bg);
+    color: var(--v-muted);
+    margin-left: -0.9rem;
+    padding-left: 1.35rem;
+    z-index: 1;
+}
+
+/* Soft ambient card shadow matching Vucko */
+.v-card {
+    background: var(--v-card);
+    border-radius: var(--v-r-card);
+    box-shadow: 0 2px 12px rgba(8, 8, 8, 0.03);
+    transition: transform 0.4s var(--v-ease), box-shadow 0.4s var(--v-ease);
+}
+.v-card:hover {
+    box-shadow: 0 16px 36px -14px rgba(8, 8, 8, 0.10);
+}
+.v-card .v-thumb { transition: transform 0.6s var(--v-ease); }
+.v-card:hover .v-thumb { transform: scale(1.03); }
+
+/* Hover floating hint pill inside media cards */
+.v-hint-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    padding: 0.5rem 0.95rem;
+    border-radius: 9999px;
+    background: rgba(8, 8, 8, 0.72);
+    backdrop-filter: blur(12px);
+    color: #FDFDFC;
+    font-size: 0.75rem;
+    font-weight: 500;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.35s var(--v-ease);
+    z-index: 15;
+    white-space: nowrap;
+}
+.v-card:hover .v-hint-pill { opacity: 1; transform: translate(-50%, 0); }
+
+/* Sidebar project tile (70px compact row with right thumbnail) */
+.v-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 4.375rem;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border-radius: var(--v-r-card);
+    background: var(--v-card);
+    transition: transform 0.25s var(--v-ease), color 0.2s ease, box-shadow 0.25s ease;
+}
+.v-tile:hover {
+    transform: scale(0.985);
+    color: var(--v-muted);
+}
+.v-tile-thumb {
+    width: 5.25rem;
+    height: 100%;
+    border-radius: 0.95rem;
+    overflow: hidden;
+    background: var(--v-alt);
+    flex-shrink: 0;
+    position: relative;
+}
+.v-tile-thumb > * {
+    transition: transform 0.35s var(--v-ease);
+}
+.v-tile:hover .v-tile-thumb > * { transform: scale(1.06); }
+
+/* Desktop fixed right sidebar */
+@media (min-width: 1024px) {
+    .v-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 268px;
+        padding: 1rem 0.75rem 1.5rem 0.25rem;
+        overflow-y: auto;
+        scrollbar-width: none;
+        z-index: 30;
+    }
+    .v-sidebar::-webkit-scrollbar { display: none; }
+    .v-main {
+        margin-right: 268px;
+    }
+}
+
+/* Analog clock card */
+.v-clock {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--v-r-card);
+    background: var(--v-card);
+    padding: 0.65rem;
+}
+.v-clock-dial {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--v-bg);
+}
+.v-clock-hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 999px;
+}
+.v-clock-hand.-hour { width: 2px; height: 26%; background: var(--v-ink); margin-left: -1px; }
+.v-clock-hand.-min { width: 1.5px; height: 37%; background: var(--v-ink); margin-left: -0.75px; }
+.v-clock-hand.-sec { width: 1px; height: 42%; background: var(--v-red); margin-left: -0.5px; }
+
+/* Frosted dark glass surface (for hero project overlay & showcase bar) */
+.v-glass {
+    background: rgba(8, 8, 8, 0.48);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #FDFDFC;
+}
+
+/* Media slot (GIF / looping video) laid over the SVG fallback art */
+.media-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+.media-slot.is-ready { opacity: 1; }
+.media-slot > img,
+.media-slot > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Continuous Looping Showreel Fallback Animations */
+@keyframes loopFloatA {
+    0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    50% { transform: translateY(-16px) rotate(1.8deg) scale(1.02); }
+}
+@keyframes loopFloatB {
+    0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    50% { transform: translateY(16px) rotate(-1.8deg) scale(0.98); }
+}
+@keyframes progressLoop {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+.animate-loop-a { animation: loopFloatA 4.2s ease-in-out infinite; }
+.animate-loop-b { animation: loopFloatB 4.8s ease-in-out infinite; }
+.animate-progress-loop { animation: progressLoop 8s linear infinite; }
+
+/* Filter chips */
+.chip {
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    background: var(--v-card);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--v-ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.chip:hover { background: var(--v-ink); color: var(--v-card); }
+.chip.is-active { background: var(--v-ink); color: var(--v-card); }
+
+/* Generated placeholder cover (when a work has no thumbnail yet) */
+.placeholder-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Skeleton loading */
+.skeleton {
+    background: linear-gradient(90deg, #E6E6E3 25%, #F2F2EF 50%, #E6E6E3 75%);
+    background-size: 200% 100%;
+    animation: skeletonPulse 1.4s ease infinite;
+}
+@keyframes skeletonPulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Video lightbox */
+#videoLightbox iframe,
+#videoLightbox video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Case study prose (rendered from Markdown) */
+.prose-case { color: #3A3A37; font-size: 1rem; line-height: 1.75; }
+.prose-case > * + * { margin-top: 1.2em; }
+.prose-case h2 { font-weight: 600; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.02em; color: var(--v-ink); margin-top: 2.1em; }
+.prose-case h3 { font-weight: 600; font-size: 1.2rem; line-height: 1.3; color: var(--v-ink); margin-top: 1.6em; }
+.prose-case h4 { font-weight: 600; font-size: 0.95rem; color: var(--v-ink); margin-top: 1.4em; text-transform: uppercase; letter-spacing: 0.06em; }
+.prose-case strong { color: var(--v-ink); font-weight: 600; }
+.prose-case a { color: var(--v-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose-case ul { list-style: disc; padding-left: 1.4em; }
+.prose-case ol { list-style: decimal; padding-left: 1.4em; }
+.prose-case li + li { margin-top: 0.4em; }
+.prose-case blockquote {
+    border-left: 2px solid var(--v-ink);
+    padding: 0.2em 0 0.2em 1.15em;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--v-ink);
+    line-height: 1.5;
+}
+.prose-case img, .prose-case video, .prose-case .embed {
+    width: 100%;
+    border-radius: var(--v-r-card);
+    background: var(--v-bg);
+    margin-top: 1.75em;
+    margin-bottom: 1.75em;
+}
+.prose-case .embed { aspect-ratio: 16 / 9; overflow: hidden; }
+.prose-case .embed iframe { width: 100%; height: 100%; border: 0; }
+.prose-case code { background: var(--v-bg); padding: 0.15em 0.4em; border-radius: 6px; font-size: 0.9em; }
+.prose-case pre { background: var(--v-ink); color: var(--v-card); padding: 1.25em; border-radius: 16px; overflow-x: auto; font-size: 0.85em; }
+.prose-case pre code { background: transparent; padding: 0; }
+.prose-case hr { border: 0; border-top: 1px solid var(--v-border); margin: 2.5em 0; }
+.prose-case table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.prose-case th, .prose-case td { border-bottom: 1px solid var(--v-border); padding: 0.6em 0.5em; text-align: left; }
+
+/* Print Styles for Official CV */
+@media print {
+    body * { visibility: hidden; }
+    #cvPrintableArea, #cvPrintableArea * { visibility: visible; }
+    #cvPrintableArea {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background: #FFFFFF !important; color: #080808 !important; padding: 20px !important;
+    }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+}
