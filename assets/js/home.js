@@ -5,10 +5,12 @@
     const { esc } = BM;
     const get = (obj, path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), obj);
 
-    // ---------- Showreel & Hub GIF slots ----------
+    // ---------- Showreel, Texts & Hub GIF slots ----------
     async function initSlots() {
         let site = {};
         try { site = await BM.fetchJSON('data/site.json'); } catch (e) { /* noop */ }
+
+        BM.applySite(site);
 
         document.querySelectorAll('[data-media-slot]').forEach((slot) => {
             const cfg = get(site, slot.dataset.mediaSlot);

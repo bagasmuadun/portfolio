@@ -14,6 +14,10 @@
         const root = document.getElementById('caseRoot');
         const slug = new URLSearchParams(location.search).get('slug');
 
+        let site = {};
+        try { site = await BM.fetchJSON('data/site.json'); } catch (e) { /* noop */ }
+        BM.applySite(site);
+
         let works = [];
         try { works = (await BM.fetchJSON('data/works.json')).works || []; } catch (e) { /* noop */ }
         const published = works.filter((w) => w.published !== false);
@@ -23,7 +27,8 @@
         const w = published[idx];
         const next = published.length > 1 ? published[(idx + 1) % published.length] : null;
 
-        document.title = `${w.title} — Bagas Muadun`;
+        const ownerName = (site.profile && site.profile.name) || 'Bagas Muadun';
+        document.title = `${w.title} — ${ownerName}`;
         const desc = w.summary || `Case study: ${w.title}`;
         document.querySelector('meta[name="description"]').setAttribute('content', desc);
         document.querySelector('meta[property="og:title"]').setAttribute('content', document.title);

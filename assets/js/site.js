@@ -161,6 +161,8 @@
     BM.hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0);
 
     // ---------- Digital Jakarta Clock ----------
+    BM.clockSuffix = 'WIB • JKT';
+    BM.refreshClock = null;
     BM.initClock = () => {
         const dig = document.getElementById('clockDigital');
         if (!dig) return;
@@ -168,9 +170,69 @@
             timeZone: 'Asia/Jakarta',
             hour: '2-digit', minute: '2-digit', hour12: false
         });
-        const tick = () => { dig.textContent = `${fmt.format(new Date())} WIB • JKT`; };
+        const tick = () => { dig.textContent = `${fmt.format(new Date())} ${BM.clockSuffix}`; };
+        BM.refreshClock = tick;
         tick();
         setInterval(tick, 15000);
+    };
+
+    BM.get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+
+    /** Hydrate all editable texts, links, contact details & CV blocks from data/site.json */
+    BM.applySite = (site) => {
+        if (!site) return;
+        document.querySelectorAll('[data-site-text]').forEach((el) => {
+            const val = BM.get(site, el.dataset.siteText);
+            if (val != null && val !== '') el.textContent = val;
+        });
+        document.querySelectorAll('[data-site-href]').forEach((el) => {
+            const val = BM.get(site, el.dataset.siteHref);
+            if (val) el.href = val;
+        });
+        document.querySelectorAll('[data-site-mailto]').forEach((el) => {
+            const val = BM.get(site, el.dataset.siteMailto);
+            if (val) el.href = `mailto:${val}`;
+        });
+        document.querySelectorAll('[data-site-wa]').forEach((el) => {
+            const raw = String(BM.get(site, el.dataset.siteWa) || '').replace(/[^\d]/g, '');
+            if (raw) el.href = `https://wa.me/${raw}`;
+        });
+        if (site.profile && site.profile.email) {
+            BM.siteEmail = site.profile.email;
+        }
+        if (site.profile && site.profile.timezone) {
+            BM.clockSuffix = site.profile.timezone;
+            if (BM.refreshClock) BM.refreshClock();
+        }
+        if (site.profile && site.profile.name && document.body.dataset.page === 'home') {
+            const role = (site.info && site.info.subtitle) || (site.profile && site.profile.role) || 'Motion Designer';
+            document.title = `${site.profile.name} — ${role}`;
+        }
+
+        // Info & CV metrics strip
+        const metricsBox = document.getElementById('infoMetrics');
+        const metrics = site.info && Array.isArray(site.info.metrics) ? site.info.metrics : null;
+        if (metricsBox && metrics && metrics.length) {
+            metricsBox.innerHTML = metrics.map((m) => `
+                <div class="p-4 rounded-xl bg-vucko-bg border border-vucko-border">
+                    <span class="font-bold text-xl block">${BM.esc(m.value || '')}</span>
+                    <span class="font-mono text-[10px] uppercase text-vucko-muted">${BM.esc(m.label || '')}</span>
+                </div>`).join('');
+        }
+
+        // Info & CV work experience list
+        const expBox = document.getElementById('infoExperience');
+        const exp = site.info && Array.isArray(site.info.experience) ? site.info.experience : null;
+        if (expBox && exp && exp.length) {
+            expBox.innerHTML = exp.map((e) => `
+                <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div>
+                        <strong class="block font-semibold">${BM.esc(e.company || '')}</strong>
+                        <span class="text-xs text-vucko-muted">${BM.esc(e.role || '')}</span>
+                    </div>
+                    <span class="font-mono text-[11px] ${e.current ? 'font-medium text-emerald-700' : 'text-vucko-muted'}">${BM.esc(e.period || '')}</span>
+                </div>`).join('');
+        }
     };
 
     // ---------- Modals (Info & CV, All Works) ----------
@@ -203,9 +265,11 @@
         document.body.style.overflow = '';
     };
 
+    BM.siteEmail = 'muadunbagas@gmail.com';
     window.copyText = function (text, btnEl) {
+        const actual = text === 'EMAIL' ? BM.siteEmail : text;
         const done = () => {
-            BM.toast('Email copied: ' + text);
+            BM.toast('Email copied: ' + actual);
             if (btnEl) {
                 btnEl.classList.add('is-copied');
                 const lbl = btnEl.querySelector('[data-copy-label]');
@@ -218,10 +282,10 @@
             }
         };
         if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(text).then(done, done);
+            navigator.clipboard.writeText(actual).then(done, done);
         } else {
             const t = document.createElement('textarea');
-            t.value = text;
+            t.value = actual;
             document.body.appendChild(t);
             t.select();
             document.execCommand('copy');

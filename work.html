@@ -24,14 +24,14 @@
     <header class="sticky top-0 z-40 bg-vucko-bg/90 backdrop-blur-md border-b border-vucko-border">
         <div class="max-w-[1220px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <a href="index.html" class="inline-flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-lg bg-vucko-ink text-vucko-lime flex items-center justify-center font-extrabold text-xs">BM</span>
-                <span class="font-bold text-sm sm:text-base tracking-tight text-vucko-ink">BAGAS MUADUN<sup class="text-[9px] ml-0.5">™</sup></span>
+                <span data-site-text="profile.monogram" class="w-8 h-8 rounded-lg bg-vucko-ink text-vucko-lime flex items-center justify-center font-extrabold text-xs">BM</span>
+                <span class="font-bold text-sm sm:text-base tracking-tight text-vucko-ink"><span data-site-text="profile.name">BAGAS MUADUN</span><sup class="text-[9px] ml-0.5">™</sup></span>
             </a>
             <div class="flex items-center gap-2">
                 <a href="index.html" class="bm-btn -sm">
                     <i class="ph ph-arrow-left text-xs"></i> Home
                 </a>
-                <a href="mailto:muadunbagas@gmail.com" class="bm-btn -dark -sm">
+                <a data-site-mailto="profile.email" data-site-text="profile.ctaLabel" href="mailto:muadunbagas@gmail.com" class="bm-btn -dark -sm">
                     New project
                 </a>
             </div>
@@ -47,7 +47,7 @@
     </main>
 
     <footer class="max-w-[1220px] mx-auto px-5 sm:px-8 py-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-vucko-muted border-t border-vucko-border">
-        <span>© <span id="yearSpan">2026</span> Bagas Muadun • Dibuat dengan cinta <i class="ph-fill ph-heart text-vucko-coral align-middle"></i></span>
+        <span>© <span id="yearSpan">2026</span> <span data-site-text="footer.credit">Bagas Muadun • Dibuat dengan cinta</span> <i class="ph-fill ph-heart text-vucko-coral align-middle"></i></span>
         <a href="#top" class="hover:text-vucko-ink transition-colors">Top ↑</a>
     </footer>
 

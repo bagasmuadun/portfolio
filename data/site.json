@@ -1,4 +1,29 @@
 {
+  "profile": {
+    "monogram": "BM",
+    "name": "BAGAS MUADUN",
+    "role": "Motion & AI Workflow",
+    "status": "DANA Indonesia",
+    "timezone": "WIB • JKT",
+    "ctaLabel": "New project",
+    "email": "muadunbagas@gmail.com",
+    "whatsapp": "6289527334972",
+    "whatsappLabel": "(+62) 895-2733-4972",
+    "linkedin": "https://www.linkedin.com/in/bagasmuadun",
+    "linkedinLabel": "linkedin.com/in/bagasmuadun"
+  },
+  "hero": {
+    "badge": "01 / MOTION • 3D • AI WORKFLOW",
+    "headline": "Crafting visual stories & motion systems for brands & digital products.",
+    "bio": "Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows."
+  },
+  "sections": {
+    "worksLabel": "Selected Works",
+    "hubLabel": "02 / Portfolio Hub",
+    "hubSub": "4 platforms",
+    "workflowLabel": "03 / Creative Workflow",
+    "workflowSub": "Plugins, scripts & AI tools I build"
+  },
   "showreel": {
     "title": "Showreel 2023—2025",
     "youtube": "https://www.youtube.com/watch?v=mA4j09rvzUY",
@@ -7,20 +32,58 @@
   },
   "hub": {
     "behance": {
+      "index": "01 / Behance",
+      "title": "Case Studies & Art Direction",
+      "url": "https://www.behance.net/muadunbaga8cd1",
       "media": "",
       "poster": ""
     },
     "youtube": {
+      "index": "02 / YouTube",
+      "title": "Showreels & Commercials",
+      "url": "https://www.youtube.com/@saitamaking4276/videos",
       "media": "",
       "poster": ""
     },
     "instagram": {
+      "index": "03 / Instagram",
+      "title": "3D Experiments & Daily Loops",
+      "url": "https://www.instagram.com/bagasstudio/",
       "media": "",
       "poster": ""
     },
     "dribbble": {
+      "index": "04 / Dribbble",
+      "title": "UI Motion & Lottie Shots",
+      "url": "https://dribbble.com/bagasmuadun",
       "media": "",
       "poster": ""
     }
+  },
+  "info": {
+    "subtitle": "Motion Designer • Art Direction",
+    "about": "Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows. Expanding creative vision beyond animation to shape concepts, direct visuals, and craft impactful experiences.",
+    "metrics": [
+      { "value": "5+ Yr", "label": "Experience" },
+      { "value": "20+", "label": "Major Brands" },
+      { "value": "2D/3D", "label": "& AI Workflow" },
+      { "value": "3.32", "label": "PNJ Honor GPA" }
+    ],
+    "experience": [
+      { "company": "DANA Indonesia", "role": "Motion Graphic Designer — Marketing & Creative Team", "period": "Sept 2025 — Present", "current": true },
+      { "company": "Trans Digital Media — detikcom", "role": "Motion Graphic Designer — Marketing Brand Studio", "period": "Nov 2020 — Sept 2025", "current": false },
+      { "company": "Sociolla — Social Bella Indonesia", "role": "Motion Graphic Designer Intern", "period": "Aug 2020 — Nov 2020", "current": false },
+      { "company": "Zenius Education", "role": "Animator Intern", "period": "Dec 2019 — Feb 2020", "current": false },
+      { "company": "Vidio", "role": "Graphic Designer Intern", "period": "Sep 2019 — Dec 2019", "current": false }
+    ],
+    "educationPeriod": "Education (2016 — 2020)",
+    "school": "Politeknik Negeri Jakarta",
+    "degree": "B.A. Multimedia Digital Engineering • Honor Graduate (GPA 3.32 / 4.00)",
+    "focus": "Art Direction, 2D/3D Motion, 3D Anamorphic OOH, In-App Lottie, AI Agent Workflows",
+    "tools": "After Effects, Blender 3D, Illustrator, Photoshop, LottieFiles, AI Video"
+  },
+  "footer": {
+    "tagline": "Motion Designer at DANA Indonesia, previously at detikcom.",
+    "credit": "Bagas Muadun • Dibuat dengan cinta"
   }
 }

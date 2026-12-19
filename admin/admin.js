@@ -23,6 +23,7 @@
         view: 'works',
         editIndex: -1,
         editTab: 'details',
+        profileTab: 'identity',
         connected: false
     };
 
@@ -199,12 +200,62 @@
         render();
     }
 
+    const SITE_DEFAULTS = {
+        profile: {
+            monogram: 'BM', name: 'BAGAS MUADUN', role: 'Motion & AI Workflow', status: 'DANA Indonesia',
+            timezone: 'WIB • JKT', ctaLabel: 'New project', email: 'muadunbagas@gmail.com',
+            whatsapp: '6289527334972', whatsappLabel: '(+62) 895-2733-4972',
+            linkedin: 'https://www.linkedin.com/in/bagasmuadun', linkedinLabel: 'linkedin.com/in/bagasmuadun'
+        },
+        hero: {
+            badge: '01 / MOTION • 3D • AI WORKFLOW',
+            headline: 'Crafting visual stories & motion systems for brands & digital products.',
+            bio: 'Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.'
+        },
+        sections: {
+            worksLabel: 'Selected Works', hubLabel: '02 / Portfolio Hub', hubSub: '4 platforms',
+            workflowLabel: '03 / Creative Workflow', workflowSub: 'Plugins, scripts & AI tools I build'
+        },
+        showreel: { title: 'Showreel 2023—2025', youtube: 'https://www.youtube.com/watch?v=mA4j09rvzUY', media: '', poster: '' },
+        hub: {
+            behance: { index: '01 / Behance', title: 'Case Studies & Art Direction', url: 'https://www.behance.net/muadunbaga8cd1', media: '', poster: '' },
+            youtube: { index: '02 / YouTube', title: 'Showreels & Commercials', url: 'https://www.youtube.com/@saitamaking4276/videos', media: '', poster: '' },
+            instagram: { index: '03 / Instagram', title: '3D Experiments & Daily Loops', url: 'https://www.instagram.com/bagasstudio/', media: '', poster: '' },
+            dribbble: { index: '04 / Dribbble', title: 'UI Motion & Lottie Shots', url: 'https://dribbble.com/bagasmuadun', media: '', poster: '' }
+        },
+        info: {
+            subtitle: 'Motion Designer • Art Direction',
+            about: 'Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.',
+            metrics: [
+                { value: '5+ Yr', label: 'Experience' }, { value: '20+', label: 'Major Brands' },
+                { value: '2D/3D', label: '& AI Workflow' }, { value: '3.32', label: 'PNJ Honor GPA' }
+            ],
+            experience: [
+                { company: 'DANA Indonesia', role: 'Motion Graphic Designer — Marketing & Creative Team', period: 'Sept 2025 — Present', current: true },
+                { company: 'Trans Digital Media — detikcom', role: 'Motion Graphic Designer — Marketing Brand Studio', period: 'Nov 2020 — Sept 2025', current: false }
+            ],
+            educationPeriod: 'Education (2016 — 2020)', school: 'Politeknik Negeri Jakarta',
+            degree: 'B.A. Multimedia Digital Engineering • Honor Graduate (GPA 3.32 / 4.00)',
+            focus: 'Art Direction, 2D/3D Motion, 3D Anamorphic OOH, In-App Lottie, AI Agent Workflows',
+            tools: 'After Effects, Blender 3D, Illustrator, Photoshop, LottieFiles, AI Video'
+        },
+        footer: {
+            tagline: 'Motion Designer at DANA Indonesia, previously at detikcom.',
+            credit: 'Bagas Muadun • Dibuat dengan cinta'
+        }
+    };
+
+    function fillDefaults(target, defaults) {
+        Object.entries(defaults).forEach(([k, v]) => {
+            if (target[k] == null) target[k] = structuredClone(v);
+            else if (v && typeof v === 'object' && !Array.isArray(v)) fillDefaults(target[k], v);
+        });
+    }
+
     function normalize() {
         const d = state.data;
         d.site = d.site || {};
-        d.site.showreel = d.site.showreel || {};
-        d.site.hub = d.site.hub || {};
-        ['behance', 'youtube', 'instagram', 'dribbble'].forEach((k) => { d.site.hub[k] = d.site.hub[k] || { media: '', poster: '' }; });
+        fillDefaults(d.site, SITE_DEFAULTS);
         d.works = d.works && Array.isArray(d.works.works) ? d.works : { works: [] };
         d.tools = d.tools && Array.isArray(d.tools.tools) ? d.tools : { tools: [] };
     }
@@ -475,6 +526,7 @@
             'works-edit': renderWorkEditor,
             tools: renderToolsList,
             'tools-edit': renderToolEditor,
+            profile: renderProfile,
             site: renderSite,
             settings: renderSettings
         }[state.view] || renderWorksList)(fresh);
@@ -832,22 +884,187 @@ Dampak: views, engagement, award, feedback klien.
         root.addEventListener('click', (e) => { if (e.target.closest('[data-back]')) go('tools'); });
     }
 
+    // ----- Profil & Teks Web -----
+    function renderProfile(root) {
+        const s = state.data.site;
+        scope = s; scopeKey = 'site';
+
+        const metricRow = (m, i) => `
+            <div class="grid grid-cols-[1fr_1fr_auto] gap-2 items-end">
+                ${field('Angka / Nilai', `info.metrics.${i}.value`, m.value, { placeholder: '5+ Yr' })}
+                ${field('Label', `info.metrics.${i}.label`, m.label, { placeholder: 'Experience' })}
+                <button type="button" class="btn btn-danger !px-3 h-[42px]" data-del-metric="${i}" title="Hapus"><i class="ph ph-trash"></i></button>
+            </div>`;
+
+        const expRow = (e, i, total) => `
+            <div class="p-4 rounded-xl bg-vucko-bg border border-vucko-border space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-vucko-muted">Pengalaman #${i + 1}</span>
+                    <div class="flex items-center gap-1">
+                        <button type="button" class="btn btn-light !px-2 !py-1.5" data-move-exp="${i}" data-dir="-1" title="Naik" aria-label="Naik" ${i === 0 ? 'disabled' : ''}><i class="ph ph-arrow-up"></i></button>
+                        <button type="button" class="btn btn-light !px-2 !py-1.5" data-move-exp="${i}" data-dir="1" title="Turun" aria-label="Turun" ${i === total - 1 ? 'disabled' : ''}><i class="ph ph-arrow-down"></i></button>
+                        <button type="button" class="btn btn-danger !px-2 !py-1.5" data-del-exp="${i}" title="Hapus" aria-label="Hapus"><i class="ph ph-trash"></i></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${field('Perusahaan', `info.experience.${i}.company`, e.company)}
+                    ${field('Periode', `info.experience.${i}.period`, e.period, { placeholder: 'Sept 2025 — Present' })}
+                    ${field('Jabatan / Role', `info.experience.${i}.role`, e.role, { cls: 'sm:col-span-2' })}
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                    <input type="checkbox" class="toggle" data-bind="info.experience.${i}.current" data-type="bool" ${e.current ? 'checked' : ''}>
+                    <span>Sedang bekerja di sini (warna hijau)</span>
+                </label>
+            </div>`;
+
+        root.innerHTML = pageHead('Profil & Teks Web', 'Edit nama, bio, kontak, pengalaman kerja, CV, judul section, dan teks footer di website.', `
+            <div class="flex gap-1.5 p-1 rounded-xl bg-white border border-vucko-border">
+                ${[['identity', 'Identitas & Hero'], ['cv', 'Info & CV'], ['sections', 'Section & Footer']].map(([k, l]) =>
+                    `<button type="button" class="tab-btn btn !py-2 ${state.profileTab === k ? 'is-active' : ''}" data-ptab="${k}">${l}</button>`).join('')}
+            </div>`) + `
+
+        <section data-ppanel="identity" class="${state.profileTab === 'identity' ? '' : 'hidden'} space-y-6">
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <span class="font-bold text-sm sm:col-span-2">Identitas &amp; Sidebar Dock</span>
+                ${field('Monogram (logo kotak)', 'profile.monogram', s.profile.monogram, { placeholder: 'BM' })}
+                ${field('Nama tampilan', 'profile.name', s.profile.name, { placeholder: 'BAGAS MUADUN' })}
+                ${field('Sub-role (di bawah nama)', 'profile.role', s.profile.role)}
+                ${field('Status / Perusahaan aktif', 'profile.status', s.profile.status)}
+                ${field('Label jam / kota', 'profile.timezone', s.profile.timezone, { placeholder: 'WIB • JKT' })}
+                ${field('Label tombol CTA', 'profile.ctaLabel', s.profile.ctaLabel, { placeholder: 'New project' })}
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <span class="font-bold text-sm sm:col-span-2">Hero (Bagian Atas Halaman)</span>
+                ${field('Badge mono', 'hero.badge', s.hero.badge, { cls: 'sm:col-span-2' })}
+                ${field('Headline utama', 'hero.headline', s.hero.headline, { textarea: true, rows: 2, cls: 'sm:col-span-2' })}
+                ${field('Paragraf bio', 'hero.bio', s.hero.bio, { textarea: true, rows: 3, cls: 'sm:col-span-2' })}
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <span class="font-bold text-sm sm:col-span-2">Kontak &amp; Sosial</span>
+                ${field('Email', 'profile.email', s.profile.email, { cls: 'sm:col-span-2' })}
+                ${field('Nomor WhatsApp (angka saja, awali 62)', 'profile.whatsapp', s.profile.whatsapp, { placeholder: '6289527334972' })}
+                ${field('Teks tampil WhatsApp', 'profile.whatsappLabel', s.profile.whatsappLabel, { placeholder: '(+62) 895-2733-4972' })}
+                ${field('URL LinkedIn', 'profile.linkedin', s.profile.linkedin)}
+                ${field('Teks tampil LinkedIn', 'profile.linkedinLabel', s.profile.linkedinLabel)}
+            </div>
+        </section>
+
+        <section data-ppanel="cv" class="${state.profileTab === 'cv' ? '' : 'hidden'} space-y-6">
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-5">
+                <span class="font-bold text-sm block">Ringkasan Info &amp; CV</span>
+                ${field('Sub-judul CV', 'info.subtitle', s.info.subtitle)}
+                ${field('Tentang saya (About)', 'info.about', s.info.about, { textarea: true, rows: 4 })}
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm">Kartu Metrik (4 kotak angka)</span>
+                    <button type="button" class="btn btn-dark" id="addMetric"><i class="ph-bold ph-plus"></i> Tambah</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${s.info.metrics.map(metricRow).join('')}
+                </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm">Pengalaman Kerja</span>
+                    <button type="button" class="btn btn-dark" id="addExp"><i class="ph-bold ph-plus"></i> Tambah</button>
+                </div>
+                <div class="space-y-3">
+                    ${s.info.experience.map((e, i) => expRow(e, i, s.info.experience.length)).join('')}
+                </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <span class="font-bold text-sm sm:col-span-2">Pendidikan &amp; Keahlian</span>
+                ${field('Label periode pendidikan', 'info.educationPeriod', s.info.educationPeriod)}
+                ${field('Kampus / Sekolah', 'info.school', s.info.school)}
+                ${field('Jurusan & IPK', 'info.degree', s.info.degree, { cls: 'sm:col-span-2' })}
+                ${field('Fokus / Keahlian', 'info.focus', s.info.focus, { textarea: true, rows: 2, cls: 'sm:col-span-2' })}
+                ${field('Software & Tools', 'info.tools', s.info.tools, { textarea: true, rows: 2, cls: 'sm:col-span-2' })}
+            </div>
+        </section>
+
+        <section data-ppanel="sections" class="${state.profileTab === 'sections' ? '' : 'hidden'} space-y-6">
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <span class="font-bold text-sm sm:col-span-2">Judul Section di Halaman Utama</span>
+                ${field('Judul Selected Works (Sidebar & Mobile)', 'sections.worksLabel', s.sections.worksLabel, { cls: 'sm:col-span-2' })}
+                ${field('Judul Portfolio Hub', 'sections.hubLabel', s.sections.hubLabel)}
+                ${field('Keterangan kanan Hub', 'sections.hubSub', s.sections.hubSub)}
+                ${field('Judul Creative Workflow', 'sections.workflowLabel', s.sections.workflowLabel)}
+                ${field('Keterangan kanan Workflow', 'sections.workflowSub', s.sections.workflowSub)}
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <span class="font-bold text-sm sm:col-span-2">Footer</span>
+                ${field('Tagline footer', 'footer.tagline', s.footer.tagline, { cls: 'sm:col-span-2' })}
+                ${field('Teks copyright / credit (setelah tahun)', 'footer.credit', s.footer.credit, { cls: 'sm:col-span-2' })}
+            </div>
+        </section>`;
+
+        bindView(root);
+        root.addEventListener('click', (e) => {
+            const tab = e.target.closest('[data-ptab]');
+            if (tab) {
+                state.profileTab = tab.dataset.ptab;
+                $$('[data-ptab]', root).forEach((b) => b.classList.toggle('is-active', b === tab));
+                $$('[data-ppanel]', root).forEach((p) => p.classList.toggle('hidden', p.dataset.ppanel !== state.profileTab));
+            }
+            if (e.target.closest('#addMetric')) {
+                s.info.metrics.push({ value: '', label: '' });
+                markDirty('site'); render();
+            }
+            const dm = e.target.closest('[data-del-metric]');
+            if (dm) {
+                s.info.metrics.splice(Number(dm.dataset.delMetric), 1);
+                markDirty('site'); render();
+            }
+            if (e.target.closest('#addExp')) {
+                s.info.experience.unshift({ company: '', role: '', period: '', current: false });
+                markDirty('site'); render();
+            }
+            const de = e.target.closest('[data-del-exp]');
+            if (de) {
+                s.info.experience.splice(Number(de.dataset.delExp), 1);
+                markDirty('site'); render();
+            }
+            const me = e.target.closest('[data-move-exp]');
+            if (me) {
+                const i = Number(me.dataset.moveExp), j = i + Number(me.dataset.dir);
+                [s.info.experience[i], s.info.experience[j]] = [s.info.experience[j], s.info.experience[i]];
+                markDirty('site'); render();
+            }
+        });
+    }
+
     // ----- Showreel & Hub -----
     function renderSite(root) {
         const s = state.data.site;
         scope = s; scopeKey = 'site';
         const hubs = [['behance', 'Behance'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['dribbble', 'Dribbble']];
-        root.innerHTML = pageHead('Showreel & Portfolio Hub', 'GIF / video loop untuk showreel di hero dan 4 kartu Portfolio Hub. Kalau kosong, ilustrasi bawaan yang tampil.') + `
+        root.innerHTML = pageHead('Showreel & Portfolio Hub', 'Edit GIF / video loop, judul, serta link untuk Showreel dan 4 kartu Portfolio Hub.') + `
         <div class="space-y-6">
             <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-6">
                 <span class="font-bold text-sm block">Showreel (Hero)</span>
+                ${field('Judul / label showreel', 'showreel.title', s.showreel.title)}
                 ${mediaField('Loop showreel (GIF / MP4, tanpa suara)', 'showreel.media', s.showreel.media, 'showreel', { hint: 'Rasio 16:9, potongan 6–12 detik terbaik dari reel. Klik di website = buka video lengkap.' })}
                 ${mediaField('Poster (opsional)', 'showreel.poster', s.showreel.poster, 'showreel', { accept: 'image/*' })}
                 ${field('Link video showreel lengkap (YouTube / Vimeo)', 'showreel.youtube', s.showreel.youtube)}
             </div>
-            <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-6">
-                <span class="font-bold text-sm block">Kartu Portfolio Hub</span>
-                ${hubs.map(([k, l]) => mediaField(`${l} — GIF / MP4 loop`, `hub.${k}.media`, s.hub[k].media, 'hub', { hint: 'Rasio 16:10' })).join('')}
+            <div class="space-y-4">
+                ${hubs.map(([k, l]) => `
+                <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-5">
+                    <span class="font-bold text-sm block">Kartu ${l}</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        ${field('Label indeks', `hub.${k}.index`, s.hub[k].index, { placeholder: '01 / ' + l })}
+                        ${field('Judul kartu', `hub.${k}.title`, s.hub[k].title)}
+                        ${field('Link tujuan (URL)', `hub.${k}.url`, s.hub[k].url, { cls: 'sm:col-span-2' })}
+                    </div>
+                    ${mediaField(`GIF / MP4 loop ${l}`, `hub.${k}.media`, s.hub[k].media, 'hub', { hint: 'Rasio 16:10' })}
+                </div>`).join('')}
             </div>
         </div>`;
         bindView(root);
