@@ -1,6 +1,34 @@
 {
   "works": [
     {
+      "slug": "ocean-buddy-microinteractions",
+      "title": "Ocean Buddy Microinteractions",
+      "client": "DANA Indonesia",
+      "year": "2026",
+      "category": "Campaign",
+      "role": "Motion Designer",
+      "tools": [
+        "after effect"
+      ],
+      "tags": [
+        "motion"
+      ],
+      "summary": "Ocean Buddy is a gamified mini-program within the **DANA Indonesia** app that combines educational gaming with real-world marine conservation efforts, focusing on protecting **whale sharks** in Indonesian waters.",
+      "thumbnail": "assets/media/works/ocean-buddy-microinteractions/mxuohw9h-slide-4.mp4",
+      "poster": "",
+      "video": "",
+      "externalUrl": "",
+      "externalLabel": "",
+      "openExternal": false,
+      "body": "\n\n![SLIDE 1_1FINAL](assets/media/works/ocean-buddy-microinteractions/mxuohe0m-slide-1-1final.mp4)\n\n\n\n![SLIDE 1](assets/media/works/ocean-buddy-microinteractions/mxuohh5s-slide-1.mp4)\n\n\n\n![SLIDE 2](assets/media/works/ocean-buddy-microinteractions/mxuohju8-slide-2.mp4)\n\n\n\n![SLIDE 3](assets/media/works/ocean-buddy-microinteractions/mxuohmyx-slide-3.mp4)\n\n\n\n![SLIDE 4](assets/media/works/ocean-buddy-microinteractions/mxuohpp5-slide-4.mp4)\n\n",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": false,
+      "sample": false,
+      "date": "2026-12-19"
+    },
+    {
       "slug": "hoegeng-awards-2023",
       "title": "Hoegeng Awards 2023",
       "client": "detikcom & Kepolisian Republik Indonesia",
