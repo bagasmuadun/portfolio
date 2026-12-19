@@ -96,20 +96,28 @@
             BM.observeMedia(mobileStrip);
         }
 
-        // Featured Hero Caption Bar + Media
-        const hero = works[0];
-        if (hero) {
-            const sum = document.getElementById('heroSummary');
-            const title = document.getElementById('heroTitle');
-            const client = document.getElementById('heroClient');
-            const link = document.getElementById('heroViewLink');
-            const mediaBox = document.getElementById('heroMediaSlot');
+        // Featured Hero Caption Bar + Media (supports explicit Showreel vs Featured Case Study mode)
+        const heroMode = (site && site.hero && site.hero.mode) || 'auto';
+        const featuredWork = works.find((w) => w.featured);
+        const hero = heroMode === 'showreel'
+            ? null
+            : (heroMode === 'featured' ? (featuredWork || works[0] || null) : (featuredWork || null));
 
+        const sum = document.getElementById('heroSummary');
+        const title = document.getElementById('heroTitle');
+        const client = document.getElementById('heroClient');
+        const link = document.getElementById('heroViewLink');
+        const mediaBox = document.getElementById('heroMediaSlot');
+        const heroFrame = mediaBox ? mediaBox.closest('a') : null;
+        const reel = (site && site.showreel) || {};
+
+        if (hero) {
             if (sum) sum.textContent = hero.summary || 'Crafting compelling visual stories & motion systems.';
             if (title) title.textContent = hero.title.replace(/^Sample\s*[—-]\s*/i, '');
-            if (client) client.textContent = [hero.client, hero.year, hero.category].filter(Boolean).join(' • ');
+            if (client) client.textContent = [hero.client, hero.year, hero.category].filter(Boolean).join(' • ') || 'FEATURED PROJECT';
             if (link) {
                 const h = BM.workHref(hero);
+                link.onclick = null;
                 link.href = h.href;
                 if (h.external) {
                     link.target = '_blank';
@@ -121,10 +129,31 @@
                     link.textContent = 'View Case Study →';
                 }
             }
-
-            const heroMediaUrl = hero.thumbnail || (site && site.showreel && site.showreel.media);
+            const heroMediaUrl = hero.thumbnail || reel.media;
             if (mediaBox && heroMediaUrl) {
-                BM.fillSlot(mediaBox, heroMediaUrl, { poster: hero.poster || site?.showreel?.poster, eager: true });
+                BM.fillSlot(mediaBox, heroMediaUrl, { poster: hero.poster || reel.poster, eager: true });
+            }
+            if (heroFrame && hero.video && BM.isEmbed(hero.video)) {
+                heroFrame.dataset.video = hero.video;
+                heroFrame.href = hero.video;
+            }
+        } else {
+            const reelTitle = reel.title || 'Showreel 2023—2025';
+            if (client) client.textContent = 'OFFICIAL SHOWREEL • MOTION & 3D';
+            if (title) title.textContent = reelTitle;
+            if (sum) sum.textContent = 'Click the reel to watch the full video, or explore selected works below.';
+            if (link) {
+                link.removeAttribute('target');
+                link.removeAttribute('rel');
+                link.href = '#works';
+                link.textContent = 'All Works →';
+                link.onclick = (e) => {
+                    e.preventDefault();
+                    if (window.openWorksModal) window.openWorksModal();
+                };
+            }
+            if (mediaBox && reel.media) {
+                BM.fillSlot(mediaBox, reel.media, { poster: reel.poster, eager: true });
             }
         }
 

@@ -208,6 +208,7 @@
             linkedin: 'https://www.linkedin.com/in/bagasmuadun', linkedinLabel: 'linkedin.com/in/bagasmuadun'
         },
         hero: {
+            mode: 'showreel',
             badge: '01 / MOTION • 3D • AI WORKFLOW',
             headline: 'Crafting visual stories & motion systems for brands & digital products.',
             bio: 'Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.'
@@ -620,12 +621,72 @@
         });
     }
 
+    function heroStatusInfo() {
+        const s = state.data.site;
+        const mode = (s.hero && s.hero.mode) || 'auto';
+        const arr = state.data.works.works || [];
+        const featured = arr.find((w) => w.published !== false && w.featured);
+        const showingFeatured = mode === 'featured' ? !!arr.find((w) => w.published !== false) : (mode === 'auto' && !!featured);
+        const activeWork = showingFeatured ? (featured || arr.find((w) => w.published !== false)) : null;
+        return { mode, showingFeatured, activeWork };
+    }
+
+    function renderHeroSwitchBar() {
+        const { showingFeatured, activeWork } = heroStatusInfo();
+        return `
+        <div class="mb-5 p-4 sm:p-5 rounded-2xl bg-white border border-vucko-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${showingFeatured ? 'bg-amber-400' : 'bg-[#00E676]'}"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-vucko-muted">Tampilan Hero Halaman Utama</span>
+                </div>
+                <p class="font-bold text-sm text-vucko-ink truncate">
+                    ${showingFeatured
+                        ? `Featured Case Study: ${esc(activeWork.title || 'Tanpa judul')}`
+                        : `Showreel (${esc(state.data.site.showreel.title || 'Showreel')})`}
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" class="btn ${!showingFeatured ? 'btn-lime' : 'btn-light'}" id="heroUseShowreel">
+                    <i class="ph-bold ph-play-circle"></i> Back to Showreel
+                </button>
+                <button type="button" class="btn ${showingFeatured ? 'btn-dark' : 'btn-light'}" id="heroUseFeatured">
+                    <i class="ph-bold ph-star"></i> Pakai Featured Case Study
+                </button>
+            </div>
+        </div>`;
+    }
+
+    function wireHeroSwitch(root) {
+        const reelBtn = $('#heroUseShowreel', root);
+        const featBtn = $('#heroUseFeatured', root);
+        if (reelBtn) reelBtn.addEventListener('click', () => {
+            state.data.site.hero.mode = 'showreel';
+            markDirty('site');
+            toast('Hero diganti ke Showreel — klik Publish untuk menyimpan.', 'ok', 4000);
+            render();
+        });
+        if (featBtn) featBtn.addEventListener('click', () => {
+            state.data.site.hero.mode = 'featured';
+            const arr = state.data.works.works || [];
+            if (!arr.some((w) => w.published !== false && w.featured)) {
+                const firstPub = arr.find((w) => w.published !== false);
+                if (firstPub) { firstPub.featured = true; markDirty('works'); }
+            }
+            markDirty('site');
+            toast('Hero diganti ke Featured Case Study — klik Publish untuk menyimpan.', 'ok', 4000);
+            render();
+        });
+    }
+
     // ----- Works -----
     function renderWorksList(root) {
         const arr = state.data.works.works;
-        root.innerHTML = pageHead('Case Studies', 'Urutan di sini = urutan di website (yang "Featured" tampil paling besar di atas).',
+        root.innerHTML = pageHead('Case Studies', 'Urutan di sini = urutan di website. Pilih di bawah apakah Hero menampilkan Showreel atau Featured Case Study.',
             `<button class="btn btn-dark" id="newWork"><i class="ph-bold ph-plus"></i> Case study baru</button>`) +
+            renderHeroSwitchBar() +
             `<div class="space-y-3">${arr.length ? arr.map((w, i) => listRow(w, i, arr.length, 'works')).join('') : emptyState('Belum ada case study.')}</div>`;
+        wireHeroSwitch(root);
         wireList(root, arr, 'works');
         $('#newWork', root).addEventListener('click', () => {
             const w = {
@@ -700,7 +761,7 @@ Dampak: views, engagement, award, feedback klien.
             </div>
             <div class="space-y-3">
                 ${toggle('Tampilkan di website', 'published', w.published !== false, 'Matikan untuk menyimpan sebagai draft')}
-                ${toggle('Featured', 'featured', w.featured, 'Tampil di Hero & urutan paling atas')}
+                ${toggle('Featured', 'featured', w.featured, 'Ditampilkan di Hero saat mode "Featured Case Study" aktif (kalau semua mati, otomatis balik ke Showreel).')}
                 ${toggle('Langsung buka link eksternal', 'openExternal', w.openExternal, 'Jika aktif, klik kartu langsung membuka Behance/Instagram di tab baru')}
                 ${toggle('Tandai sebagai contoh (Sample)', 'sample', w.sample, 'Matikan setelah isi diganti dengan project asli')}
                 ${field('Tanggal', 'date', w.date, { placeholder: 'YYYY-MM-DD' })}
@@ -1062,7 +1123,8 @@ Dampak: views, engagement, award, feedback klien.
         const s = state.data.site;
         scope = s; scopeKey = 'site';
         const hubs = [['behance', 'Behance'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['dribbble', 'Dribbble']];
-        root.innerHTML = pageHead('Showreel & Portfolio Hub', 'Edit GIF / video loop, judul, serta link untuk Showreel dan 4 kartu Portfolio Hub.') + `
+        root.innerHTML = pageHead('Showreel & Portfolio Hub', 'Edit GIF / video loop, judul, serta link untuk Showreel dan 4 kartu Portfolio Hub.') +
+            renderHeroSwitchBar() + `
         <div class="space-y-6">
             <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-6">
                 <span class="font-bold text-sm block">Showreel (Hero)</span>
@@ -1084,6 +1146,7 @@ Dampak: views, engagement, award, feedback klien.
                 </div>`).join('')}
             </div>
         </div>`;
+        wireHeroSwitch(root);
         bindView(root);
     }
 
