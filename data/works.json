@@ -6,14 +6,14 @@
       "client": "MamyPoko",
       "year": "",
       "category": "Campaign",
-      "role": "",
+      "role": "3D Motion Design",
       "tools": [],
       "tags": [
         "Behance",
         "Campaign"
       ],
       "summary": "Full case study and visual documentation published on Behance.",
-      "thumbnail": "",
+      "thumbnail": "assets/media/works/mamypoko-comfort-skin/mxtz54pk-b4s89lewzlu-loop.mp4",
       "poster": "",
       "video": "",
       "externalUrl": "https://www.behance.net/gallery/166524681/MamyPoko-Skin-Spa-Mama-Panel",
@@ -22,10 +22,39 @@
       "body": "",
       "gallery": [],
       "credits": "",
-      "featured": false,
+      "featured": true,
       "published": true,
       "sample": false,
       "date": "2026-12-19"
+    },
+    {
+      "slug": "sample-3d-ooh-campaign",
+      "title": "GasPol: The F1 Legacy - Pertamina",
+      "client": "PERTAMINA",
+      "year": "2024",
+      "category": "3D Animation",
+      "role": "Art Direction, 3D Motion",
+      "tools": [
+        "Blender",
+        "After Effects"
+      ],
+      "tags": [
+        "3D",
+        "Anamorphic",
+        "Campaign"
+      ],
+      "summary": "",
+      "thumbnail": "",
+      "poster": "",
+      "video": "",
+      "body": "",
+      "gallery": [],
+      "credits": "Agency: — \nProducer: — ",
+      "featured": false,
+      "published": true,
+      "sample": true,
+      "date": "2025-11-01",
+      "externalUrl": "https://www.instagram.com/p/DQPY4HrkmVu/?img_index=1"
     },
     {
       "slug": "sample-lottie-motion-system",
@@ -54,34 +83,6 @@
       "published": true,
       "sample": true,
       "date": "2025-08-01"
-    },
-    {
-      "slug": "sample-3d-ooh-campaign",
-      "title": "Sample — 3D Anamorphic OOH Campaign",
-      "client": "Client Name",
-      "year": "2025",
-      "category": "3D / OOH",
-      "role": "Art Direction, 3D Motion",
-      "tools": [
-        "Blender",
-        "After Effects"
-      ],
-      "tags": [
-        "3D",
-        "Anamorphic",
-        "Campaign"
-      ],
-      "summary": "",
-      "thumbnail": "",
-      "poster": "",
-      "video": "https://www.youtube.com/watch?v=mA4j09rvzUY",
-      "body": "## Overview\nTulis ringkasan singkat project di sini: brand apa, tujuan kampanye, dan peran kamu.\n\n## The Challenge\nApa masalah atau brief utamanya? Batasan waktu, teknis, atau kreatif yang harus dipecahkan.\n\n## Approach\nJelaskan ide besar dan arah visual. Kamu bisa menyisipkan GIF / video loop:\n\n![Styleframe](https://placehold.co/1600x900/FF4B45/FFFFFF/png?text=Styleframe+GIF)\n\n> \"Kutipan atau insight utama dari proses kreatif bisa ditaruh di sini.\"\n\n## Process\n1. Moodboard & styleframes\n2. Storyboard & animatic\n3. 3D build, lighting & render\n4. Compositing & delivery\n\n## Result\nTuliskan dampak: angka views, engagement, penghargaan, atau feedback klien.\n",
-      "gallery": [],
-      "credits": "Agency: — \nProducer: — ",
-      "featured": true,
-      "published": true,
-      "sample": true,
-      "date": "2025-11-01"
     },
     {
       "slug": "sample-ai-hybrid-vfx",
