@@ -1,6 +1,30 @@
 {
   "works": [
     {
+      "slug": "hoegeng-awards-2023",
+      "title": "Hoegeng Awards 2023",
+      "client": "detikcom & Kepolisian Republik Indonesia",
+      "year": "2026",
+      "category": "motion, 2d motion, led",
+      "role": "Motion Designer",
+      "tools": [],
+      "tags": [],
+      "summary": "",
+      "thumbnail": "assets/media/works/hoegeng-awards-2023/mxu05oo1-hoegeng.mp4",
+      "poster": "",
+      "video": "",
+      "externalUrl": "https://www.behance.net/gallery/227331429/HOEGENG-AWARD-2023",
+      "externalLabel": "View on Behance (Hoegeng Award 2023)",
+      "openExternal": false,
+      "body": "\n\nhttps://www.youtube.com/watch?v=jVJGrqRw0eY\n\n",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": false,
+      "sample": false,
+      "date": "2026-12-19"
+    },
+    {
       "slug": "sample-3d-ooh-campaign",
       "title": "GasPol: The F1 Legacy - Pertamina",
       "client": "PERTAMINA",
