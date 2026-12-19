@@ -57,10 +57,11 @@
       "credits": "",
       "featured": false,
       "published": true,
-      "sample": true,
+      "sample": false,
       "date": "2025-11-01",
       "externalUrl": "https://www.instagram.com/p/DQPY4HrkmVu/?img_index=1",
-      "externalLabel": "View on Instagram"
+      "externalLabel": "View on Instagram",
+      "openExternal": true
     },
     {
       "slug": "sample-lottie-motion-system",
