@@ -1,34 +1,6 @@
 {
   "works": [
     {
-      "slug": "sample-3d-ooh-campaign",
-      "title": "Sample — 3D Anamorphic OOH Campaign",
-      "client": "Client Name",
-      "year": "2025",
-      "category": "3D / OOH",
-      "role": "Art Direction, 3D Motion",
-      "tools": [
-        "Blender",
-        "After Effects"
-      ],
-      "tags": [
-        "3D",
-        "Anamorphic",
-        "Campaign"
-      ],
-      "summary": "Contoh case study. Ganti lewat dashboard: ringkasan 1–2 kalimat yang muncul di kartu dan bagian atas halaman.",
-      "thumbnail": "",
-      "poster": "",
-      "video": "https://www.youtube.com/watch?v=mA4j09rvzUY",
-      "body": "## Overview\nTulis ringkasan singkat project di sini: brand apa, tujuan kampanye, dan peran kamu.\n\n## The Challenge\nApa masalah atau brief utamanya? Batasan waktu, teknis, atau kreatif yang harus dipecahkan.\n\n## Approach\nJelaskan ide besar dan arah visual. Kamu bisa menyisipkan GIF / video loop:\n\n![Styleframe](https://placehold.co/1600x900/FF4B45/FFFFFF/png?text=Styleframe+GIF)\n\n> \"Kutipan atau insight utama dari proses kreatif bisa ditaruh di sini.\"\n\n## Process\n1. Moodboard & styleframes\n2. Storyboard & animatic\n3. 3D build, lighting & render\n4. Compositing & delivery\n\n## Result\nTuliskan dampak: angka views, engagement, penghargaan, atau feedback klien.\n",
-      "gallery": [],
-      "credits": "Agency: — \nProducer: — ",
-      "featured": true,
-      "published": true,
-      "sample": true,
-      "date": "2025-11-01"
-    },
-    {
       "slug": "sample-lottie-motion-system",
       "title": "Sample — In-App Lottie Motion System",
       "client": "Fintech App",
@@ -55,6 +27,34 @@
       "published": true,
       "sample": true,
       "date": "2025-08-01"
+    },
+    {
+      "slug": "sample-3d-ooh-campaign",
+      "title": "Sample — 3D Anamorphic OOH Campaign",
+      "client": "Client Name",
+      "year": "2025",
+      "category": "3D / OOH",
+      "role": "Art Direction, 3D Motion",
+      "tools": [
+        "Blender",
+        "After Effects"
+      ],
+      "tags": [
+        "3D",
+        "Anamorphic",
+        "Campaign"
+      ],
+      "summary": "Contoh case study. Ganti lewat dashboard: ringkasan 1–2 kalimat yang muncul di kartu dan bagian atas halaman.",
+      "thumbnail": "",
+      "poster": "",
+      "video": "https://www.youtube.com/watch?v=mA4j09rvzUY",
+      "body": "## Overview\nTulis ringkasan singkat project di sini: brand apa, tujuan kampanye, dan peran kamu.\n\n## The Challenge\nApa masalah atau brief utamanya? Batasan waktu, teknis, atau kreatif yang harus dipecahkan.\n\n## Approach\nJelaskan ide besar dan arah visual. Kamu bisa menyisipkan GIF / video loop:\n\n![Styleframe](https://placehold.co/1600x900/FF4B45/FFFFFF/png?text=Styleframe+GIF)\n\n> \"Kutipan atau insight utama dari proses kreatif bisa ditaruh di sini.\"\n\n## Process\n1. Moodboard & styleframes\n2. Storyboard & animatic\n3. 3D build, lighting & render\n4. Compositing & delivery\n\n## Result\nTuliskan dampak: angka views, engagement, penghargaan, atau feedback klien.\n",
+      "gallery": [],
+      "credits": "Agency: — \nProducer: — ",
+      "featured": true,
+      "published": true,
+      "sample": true,
+      "date": "2025-11-01"
     },
     {
       "slug": "sample-ai-hybrid-vfx",
