@@ -2,24 +2,20 @@
   "tools": [
     {
       "slug": "sample-lottie-export-checker",
-      "name": "Sample — Lottie Export Checker",
-      "type": "Script",
-      "app": "After Effects",
-      "version": "1.0",
+      "name": "AE Layer Splitter & Prep Panel for Illustrator",
+      "type": "Extention Adobe Ilustrator",
+      "app": "Ilustrator",
+      "version": "v2.0",
       "status": "Released",
       "price": "Free",
-      "description": "Contoh plugin. Ganti lewat dashboard: jelaskan masalah yang diselesaikan plugin ini dalam 1–2 kalimat.",
-      "features": [
-        "Scan layer & efek yang tidak didukung Lottie",
-        "Laporan ukuran file",
-        "One-click fix untuk expression umum"
-      ],
-      "media": "",
+      "description": "Every motion designer knows the pain: you receive a messy .ai file where everything is crammed into a single layer, buried inside nested groups, or filled with unnamed layers and stray points.\n\nIllustrator’s built-in Release to Layers only creates sub-layers—meaning After Effects still imports them flattened unless you drag everything out manually.",
+      "features": [],
+      "media": "assets/media/tools/sample-lottie-export-checker/mxu397gb-gemini-generated-image-ad449866ec7a4fae.jpeg",
       "poster": "",
-      "link": "",
+      "link": "https://bagasstudiolabs.gumroad.com/l/wjwsl",
       "linkLabel": "Download",
       "published": true,
-      "sample": true
+      "sample": false
     },
     {
       "slug": "sample-anamorphic-camera-rig",
