@@ -27,7 +27,7 @@
   "showreel": {
     "title": "Showreel 2023—2025",
     "youtube": "https://www.youtube.com/watch?v=mA4j09rvzUY",
-    "media": "",
+    "media": "assets/media/showreel/mxtxjax3-reels-1.mp4",
     "poster": ""
   },
   "hub": {
@@ -35,7 +35,7 @@
       "index": "01 / Behance",
       "title": "Case Studies & Art Direction",
       "url": "https://www.behance.net/muadunbaga8cd1",
-      "media": "",
+      "media": "assets/media/hub/mxtxkq5z-reels-1.mp4",
       "poster": ""
     },
     "youtube": {
@@ -64,17 +64,54 @@
     "subtitle": "Motion Designer • Art Direction",
     "about": "Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows. Expanding creative vision beyond animation to shape concepts, direct visuals, and craft impactful experiences.",
     "metrics": [
-      { "value": "5+ Yr", "label": "Experience" },
-      { "value": "20+", "label": "Major Brands" },
-      { "value": "2D/3D", "label": "& AI Workflow" },
-      { "value": "3.32", "label": "PNJ Honor GPA" }
+      {
+        "value": "5+ Yr",
+        "label": "Experience"
+      },
+      {
+        "value": "20+",
+        "label": "Major Brands"
+      },
+      {
+        "value": "2D/3D",
+        "label": "& AI Workflow"
+      },
+      {
+        "value": "3.32",
+        "label": "PNJ Honor GPA"
+      }
     ],
     "experience": [
-      { "company": "DANA Indonesia", "role": "Motion Graphic Designer — Marketing & Creative Team", "period": "Sept 2025 — Present", "current": true },
-      { "company": "Trans Digital Media — detikcom", "role": "Motion Graphic Designer — Marketing Brand Studio", "period": "Nov 2020 — Sept 2025", "current": false },
-      { "company": "Sociolla — Social Bella Indonesia", "role": "Motion Graphic Designer Intern", "period": "Aug 2020 — Nov 2020", "current": false },
-      { "company": "Zenius Education", "role": "Animator Intern", "period": "Dec 2019 — Feb 2020", "current": false },
-      { "company": "Vidio", "role": "Graphic Designer Intern", "period": "Sep 2019 — Dec 2019", "current": false }
+      {
+        "company": "DANA Indonesia",
+        "role": "Motion Graphic Designer — Marketing & Creative Team",
+        "period": "Sept 2025 — Present",
+        "current": true
+      },
+      {
+        "company": "Trans Digital Media — detikcom",
+        "role": "Motion Graphic Designer — Marketing Brand Studio",
+        "period": "Nov 2020 — Sept 2025",
+        "current": false
+      },
+      {
+        "company": "Sociolla — Social Bella Indonesia",
+        "role": "Motion Graphic Designer Intern",
+        "period": "Aug 2020 — Nov 2020",
+        "current": false
+      },
+      {
+        "company": "Zenius Education",
+        "role": "Animator Intern",
+        "period": "Dec 2019 — Feb 2020",
+        "current": false
+      },
+      {
+        "company": "Vidio",
+        "role": "Graphic Designer Intern",
+        "period": "Sep 2019 — Dec 2019",
+        "current": false
+      }
     ],
     "educationPeriod": "Education (2016 — 2020)",
     "school": "Politeknik Negeri Jakarta",
