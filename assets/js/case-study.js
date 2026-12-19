@@ -66,37 +66,35 @@
     function metaItem(label, value) {
         if (!value || (Array.isArray(value) && !value.length)) return '';
         const v = Array.isArray(value) ? value.join(', ') : value;
-        return `<div class="p-4 rounded-[1rem] bg-vucko-card">
-            <span class="text-xxs text-vucko-muted block">${esc(label)}</span>
-            <span class="text-sm font-medium text-vucko-ink mt-1 block">${esc(v)}</span>
+        return `<div class="p-4 rounded-xl bg-vucko-card border border-vucko-border">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-vucko-muted block">${esc(label)}</span>
+            <span class="text-sm font-semibold text-vucko-ink mt-1 block">${esc(v)}</span>
         </div>`;
     }
 
     BM.renderCaseStudy = (w, opts = {}) => {
         const gallery = (w.gallery || []).filter(Boolean);
-        const tags = (w.tags || []).map((t) => `<span class="px-3 py-1 rounded-full bg-vucko-bg text-xxs text-vucko-muted">${esc(t)}</span>`).join('');
+        const tags = (w.tags || []).map((t) => `<span class="px-2.5 py-1 rounded-full bg-vucko-bg border border-vucko-border font-mono text-[10px] text-vucko-muted">${esc(t)}</span>`).join('');
         const next = opts.next;
 
         return `
-        <section class="max-w-[1260px] mx-auto px-5 sm:px-8 pt-6 pb-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8">
+        <section class="max-w-[1220px] mx-auto px-5 sm:px-8 pt-8 pb-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-7">
                 <div class="lg:col-span-8 space-y-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <div class="v-badge-pair">
-                            ${w.category ? `<span class="v-badge">${esc(w.category)}</span>` : '<span class="v-badge">Case Study</span>'}
-                            ${w.year ? `<span class="v-badge -sub !bg-vucko-card">${esc(w.year)}</span>` : ''}
-                        </div>
-                        ${w.sample ? `<span class="px-3 py-1 rounded-full bg-amber-200 text-xxs font-medium text-vucko-ink">Sample — edit via dashboard</span>` : ''}
+                        ${w.category ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-vucko-ink text-vucko-card font-mono text-[10px] uppercase tracking-wider">${esc(w.category)}</span>` : ''}
+                        ${w.year ? `<span class="px-3 py-1 rounded-full bg-vucko-card border border-vucko-border font-mono text-[10px] text-vucko-muted">${esc(w.year)}</span>` : ''}
+                        ${w.sample ? `<span class="px-3 py-1 rounded-full bg-vucko-lime font-mono text-[10px] font-semibold text-vucko-ink">Sample — edit via dashboard</span>` : ''}
                     </div>
-                    <h1 class="text-2xl sm:text-4xl font-medium tracking-tight leading-[1.15] text-vucko-ink">${esc(w.title)}</h1>
+                    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-[1.14] text-vucko-ink">${esc(w.title)}</h1>
                 </div>
                 <div class="lg:col-span-4">
                     ${w.summary ? `<p class="text-sm text-vucko-muted leading-relaxed">${esc(w.summary)}</p>` : ''}
                 </div>
             </div>
 
-            <div class="rounded-[1.25rem] overflow-hidden bg-vucko-card p-1 shadow-sm">
-                <div class="relative aspect-video w-full rounded-[1rem] overflow-hidden bg-vucko-bg">
+            <div class="rounded-2xl overflow-hidden bg-vucko-card border border-vucko-border p-1.5 shadow-sm">
+                <div class="relative aspect-video w-full rounded-[11px] overflow-hidden bg-vucko-bg">
                     ${heroMedia(w)}
                 </div>
             </div>
@@ -109,12 +107,12 @@
             </div>
         </section>
 
-        <section class="max-w-[1260px] mx-auto px-5 sm:px-8 pb-12">
-            <div class="rounded-[1.25rem] bg-vucko-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <section class="max-w-[1220px] mx-auto px-5 sm:px-8 pb-10">
+            <div class="rounded-2xl bg-vucko-card border border-vucko-border p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <aside class="lg:col-span-3 space-y-4 lg:sticky lg:top-24 self-start">
-                    <span class="text-xxs uppercase tracking-widest text-vucko-muted block">Case Study</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-vucko-muted block">Case Study</span>
                     ${tags ? `<div class="flex flex-wrap gap-1.5">${tags}</div>` : ''}
-                    ${w.video && BM.isEmbed(w.video) ? `<a href="${esc(w.video)}" target="_blank" rel="noopener noreferrer" class="v-cta -sm !bg-vucko-bg hover:!bg-vucko-ink">Watch on ${BM.youtubeId(w.video) ? 'YouTube' : 'Vimeo'} ↗</a>` : ''}
+                    ${w.video && BM.isEmbed(w.video) ? `<a href="${esc(w.video)}" target="_blank" rel="noopener noreferrer" class="bm-btn -sm">Watch on ${BM.youtubeId(w.video) ? 'YouTube' : 'Vimeo'} ↗</a>` : ''}
                 </aside>
                 <article class="lg:col-span-8 lg:col-start-5 prose-case">
                     ${BM.renderMarkdown(w.body) || '<p class="text-vucko-muted">Case study coming soon.</p>'}
@@ -123,33 +121,33 @@
         </section>
 
         ${gallery.length ? `
-        <section class="max-w-[1260px] mx-auto px-5 sm:px-8 pb-12 space-y-4">
-            <h2 class="text-xs font-medium text-vucko-ink">Gallery</h2>
+        <section class="max-w-[1220px] mx-auto px-5 sm:px-8 pb-10 space-y-4">
+            <h2 class="font-mono text-[11px] uppercase tracking-widest font-semibold text-vucko-ink">Gallery</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 ${gallery.map((g, i) => `
-                    <div class="reveal relative ${i % 3 === 0 ? 'md:col-span-2 aspect-video' : 'aspect-[4/3]'} rounded-[1.25rem] overflow-hidden bg-vucko-card">
+                    <div class="reveal relative ${i % 3 === 0 ? 'md:col-span-2 aspect-video' : 'aspect-[4/3]'} rounded-2xl overflow-hidden bg-vucko-card border border-vucko-border">
                         ${BM.mediaHTML(g, { cls: 'absolute inset-0 w-full h-full object-cover', alt: w.title + ' gallery ' + (i + 1) })}
                     </div>`).join('')}
             </div>
         </section>` : ''}
 
         ${w.credits ? `
-        <section class="max-w-[1260px] mx-auto px-5 sm:px-8 pb-12">
-            <div class="rounded-[1.25rem] bg-vucko-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <span class="lg:col-span-3 text-xxs uppercase tracking-widest text-vucko-muted">Credits</span>
+        <section class="max-w-[1220px] mx-auto px-5 sm:px-8 pb-10">
+            <div class="rounded-2xl bg-vucko-card border border-vucko-border p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <span class="lg:col-span-3 font-mono text-[10px] uppercase tracking-widest text-vucko-muted">Credits</span>
                 <p class="lg:col-span-8 lg:col-start-5 text-sm text-vucko-ink whitespace-pre-line leading-relaxed">${esc(w.credits)}</p>
             </div>
         </section>` : ''}
 
         ${next ? `
-        <section class="max-w-[1260px] mx-auto px-5 sm:px-8 pb-12">
-            <a href="work.html?slug=${encodeURIComponent(next.slug)}" class="group flex items-center justify-between gap-6 p-6 sm:p-8 rounded-[1.25rem] bg-vucko-ink text-vucko-card hover:bg-[#1a1a1a] transition-colors">
+        <section class="max-w-[1220px] mx-auto px-5 sm:px-8 pb-12">
+            <a href="work.html?slug=${encodeURIComponent(next.slug)}" class="group flex items-center justify-between gap-6 p-6 sm:p-8 rounded-2xl bg-vucko-ink text-vucko-card hover:bg-[#1a1a19] transition-colors">
                 <div class="space-y-1 min-w-0">
-                    <span class="text-xxs text-white/50 block">Next Project</span>
-                    <span class="text-lg sm:text-2xl font-medium tracking-tight block truncate">${esc(next.title)}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-white/50 block">Next Project</span>
+                    <span class="text-lg sm:text-2xl font-bold tracking-tight block truncate">${esc(next.title)}</span>
                 </div>
-                <span class="w-11 h-11 rounded-full bg-vucko-card text-vucko-ink group-hover:scale-105 flex items-center justify-center transition-transform shrink-0">
-                    <i class="ph ph-arrow-right text-base"></i>
+                <span class="w-11 h-11 rounded-full bg-vucko-lime text-vucko-ink group-hover:scale-105 flex items-center justify-center transition-transform shrink-0">
+                    <i class="ph-bold ph-arrow-right text-base"></i>
                 </span>
             </a>
         </section>` : ''}`;

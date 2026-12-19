@@ -5,7 +5,7 @@
         <section class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 py-32 text-center space-y-6">
             <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-vucko-ink">Project not found.</h1>
             <p class="text-vucko-muted">The case study you're looking for may have moved or is not published yet.</p>
-            <a href="index.html" class="v-cta -dark">Back to home</a>
+            <a href="index.html" class="bm-btn -dark">Back to home</a>
         </section>`;
     }
 

@@ -160,29 +160,17 @@
     };
     BM.hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0);
 
-    // ---------- Analog Jakarta Clock ----------
+    // ---------- Digital Jakarta Clock ----------
     BM.initClock = () => {
-        const hHand = document.getElementById('clockHour');
-        const mHand = document.getElementById('clockMin');
-        const sHand = document.getElementById('clockSec');
         const dig = document.getElementById('clockDigital');
-        if (!hHand || !mHand || !sHand || !dig) return;
-
+        if (!dig) return;
         const fmt = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Asia/Jakarta',
-            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            hour: '2-digit', minute: '2-digit', hour12: false
         });
-        const tick = () => {
-            const parts = fmt.formatToParts(new Date());
-            const get = (t) => Number(parts.find((p) => p.type === t)?.value || 0);
-            const h = get('hour'), m = get('minute'), s = get('second');
-            dig.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-            sHand.style.transform = `rotate(${s * 6}deg)`;
-            mHand.style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
-            hHand.style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
-        };
+        const tick = () => { dig.textContent = `${fmt.format(new Date())} WIB • JKT`; };
         tick();
-        setInterval(tick, 1000);
+        setInterval(tick, 15000);
     };
 
     // ---------- Modals (Info & CV, All Works) ----------
