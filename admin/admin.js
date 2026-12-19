@@ -556,12 +556,23 @@
             <div class="flex gap-2">${actions}</div>
         </div>`;
 
+    const extPlatform = (url) => {
+        if (BM.externalPlatform) return BM.externalPlatform(url);
+        const u = String(url || '').toLowerCase();
+        if (u.includes('behance.net')) return 'Behance';
+        if (u.includes('instagram.com')) return 'Instagram';
+        if (u.includes('youtube.com') || u.includes('youtu.be')) return 'YouTube';
+        if (u.includes('dribbble.com')) return 'Dribbble';
+        if (u.includes('vimeo.com')) return 'Vimeo';
+        return 'External';
+    };
+
     function listRow(item, i, total, kind) {
         const thumb = kind === 'works' ? item.thumbnail : item.media;
         const badges = [
             item.published === false ? '<span class="px-2 py-0.5 rounded bg-vucko-pill text-[10px] font-bold uppercase">Draft</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase">Live</span>',
             item.featured ? '<span class="px-2 py-0.5 rounded bg-[#D4FF00] text-[10px] font-bold uppercase">Featured</span>' : '',
-            item.externalUrl ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">${esc(BM.externalPlatform(item.externalUrl))} ↗</span>` : '',
+            item.externalUrl ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">${esc(extPlatform(item.externalUrl))} ↗</span>` : '',
             item.sample ? '<span class="px-2 py-0.5 rounded bg-amber-200 text-[10px] font-bold uppercase">Sample</span>' : ''
         ].join(' ');
         const sub = kind === 'works'
