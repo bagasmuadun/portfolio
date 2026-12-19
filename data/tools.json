@@ -36,24 +36,20 @@
     },
     {
       "slug": "sample-ai-storyboard-agent",
-      "name": "Sample — AI Storyboard Agent",
-      "type": "Workflow",
-      "app": "AI Agent",
-      "version": "",
+      "name": "Beresin — Smart Project Manager & Time Tracker for After Effects",
+      "type": "Extension",
+      "app": "After Effect",
+      "version": "v1.0",
       "status": "In Development",
-      "price": "",
-      "description": "Contoh workflow: dari brief teks menjadi shot list, moodboard, dan animatic kasar secara otomatis.",
-      "features": [
-        "Brief → shot list",
-        "Generasi styleframe",
-        "Export ke After Effects"
-      ],
-      "media": "",
+      "price": "Paid",
+      "description": "Stop wasting time hunting missing files, sorting messy comps, and guessing your billable hours.\n\nBeresin (by bagas.studio.lab) is a lightweight, 100% offline dockable CEP panel for Adobe After Effects that brings 7 essential project-management tools into one clean dark-mode workspace.\n",
+      "features": [],
+      "media": "assets/media/tools/sample-ai-storyboard-agent/mxu438w4-gemini-generated-image-76bcd44bccbf0a79.jpeg",
       "poster": "",
-      "link": "",
-      "linkLabel": "Learn more",
+      "link": "https://bagasstudiolabs.gumroad.com/l/beresin-ae",
+      "linkLabel": "Buy on Gumroad",
       "published": true,
-      "sample": true
+      "sample": false
     }
   ]
 }
