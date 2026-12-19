@@ -1,6 +1,38 @@
 {
   "works": [
     {
+      "slug": "event-motion-showcase",
+      "title": "Event Motion Showcase",
+      "client": "Telkomsel-ESDM-Darya-Varia-BSD Digital Hub",
+      "year": "2025-2026",
+      "category": "Motion Multimedia LED",
+      "role": "Motion Designer",
+      "tools": [
+        "after effect",
+        "ilustrator",
+        "photoshop"
+      ],
+      "tags": [
+        "event",
+        "motion",
+        "multimedia"
+      ],
+      "summary": "Crafting engaging motion visuals and immersive event experiences for brands like Telkomsel, ESDM, Darya-Varia, and BSD Digital Hub.",
+      "thumbnail": "assets/media/works/event-motion-showcase/mxurxtzt-cover-2.mp4",
+      "poster": "",
+      "video": "",
+      "externalUrl": "",
+      "externalLabel": "",
+      "openExternal": false,
+      "body": "## Event Motion Collection\n\nA collection of motion graphics and visual experiences created for live events, brand activations, and stage presentations. Featuring projects for Telkomsel, ESDM, Darya-Varia, and BSD Digital Hub.\n\n\n\n![comps 00_Bagas_Muadun_Selected_Motion_Event_Showreel_60s_under25mb](assets/media/works/event-motion-showcase/mxus1oeo-comps-00-bagas-muadun-selected-motion-ev.mp4)\n\n\n\n![01_MBRACE_BSD_LED_Showcase](assets/media/works/event-motion-showcase/mxuru8mf-01-mbrace-bsd-led-showcase.mp4)\n\n\n\n![02_DVL_Golden_Summit_LED_Showcase](assets/media/works/event-motion-showcase/mxurubj6-02-dvl-golden-summit-led-showcase.mp4)\n\n\n\n![03_TELKOMSEL_LED_Showcase](assets/media/works/event-motion-showcase/mxuruete-03-telkomsel-led-showcase.mp4)\n\n\n\n![04_DARYA_VARIA_SIDAVAR_LED_Showcase](assets/media/works/event-motion-showcase/mxuruh9k-04-darya-varia-sidavar-led-showcase.mp4)\n\n\n\n![05_ESDM_LED_Showcase](assets/media/works/event-motion-showcase/mxurul6s-05-esdm-led-showcase.mp4)\n\n",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": true,
+      "sample": false,
+      "date": "2026-12-19"
+    },
+    {
       "slug": "ocean-buddy-microinteractions",
       "title": "Ocean Buddy Microinteractions",
       "client": "DANA Indonesia",
