@@ -112,10 +112,16 @@
                 <aside class="lg:col-span-3 space-y-4 lg:sticky lg:top-24 self-start">
                     <span class="font-mono text-[10px] uppercase tracking-widest text-vucko-muted block">Case Study</span>
                     ${tags ? `<div class="flex flex-wrap gap-1.5">${tags}</div>` : ''}
-                    ${w.video && BM.isEmbed(w.video) ? `<a href="${esc(w.video)}" target="_blank" rel="noopener noreferrer" class="bm-btn -sm">Watch on ${BM.youtubeId(w.video) ? 'YouTube' : 'Vimeo'} ↗</a>` : ''}
+                    ${w.externalUrl ? `<a href="${esc(w.externalUrl)}" target="_blank" rel="noopener noreferrer" class="bm-btn -dark -sm !w-full">${esc(w.externalLabel || 'View on ' + BM.externalPlatform(w.externalUrl))} ↗</a>` : ''}
+                    ${w.video && BM.isEmbed(w.video) ? `<a href="${esc(w.video)}" target="_blank" rel="noopener noreferrer" class="bm-btn -sm !w-full">Watch on ${BM.youtubeId(w.video) ? 'YouTube' : 'Vimeo'} ↗</a>` : ''}
                 </aside>
                 <article class="lg:col-span-8 lg:col-start-5 prose-case">
-                    ${BM.renderMarkdown(w.body) || '<p class="text-vucko-muted">Case study coming soon.</p>'}
+                    ${BM.renderMarkdown(w.body) || (w.externalUrl
+                        ? `<div class="p-6 sm:p-8 rounded-2xl bg-vucko-bg border border-vucko-border space-y-4">
+                               <p class="text-vucko-ink font-semibold text-base">Full case study &amp; visual documentation available on ${esc(BM.externalPlatform(w.externalUrl))}.</p>
+                               <a href="${esc(w.externalUrl)}" target="_blank" rel="noopener noreferrer" class="bm-btn -dark">${esc(w.externalLabel || 'Open on ' + BM.externalPlatform(w.externalUrl))} ↗</a>
+                           </div>`
+                        : '<p class="text-vucko-muted">Case study coming soon.</p>')}
                 </article>
             </div>
         </section>

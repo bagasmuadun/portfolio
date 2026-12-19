@@ -561,6 +561,7 @@
         const badges = [
             item.published === false ? '<span class="px-2 py-0.5 rounded bg-vucko-pill text-[10px] font-bold uppercase">Draft</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase">Live</span>',
             item.featured ? '<span class="px-2 py-0.5 rounded bg-[#D4FF00] text-[10px] font-bold uppercase">Featured</span>' : '',
+            item.externalUrl ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-[10px] font-bold uppercase">${esc(BM.externalPlatform(item.externalUrl))} ↗</span>` : '',
             item.sample ? '<span class="px-2 py-0.5 rounded bg-amber-200 text-[10px] font-bold uppercase">Sample</span>' : ''
         ].join(' ');
         const sub = kind === 'works'
@@ -618,7 +619,9 @@
         $('#newWork', root).addEventListener('click', () => {
             const w = {
                 slug: uniqueSlug('project-baru', arr), title: '', client: '', year: String(new Date().getFullYear()), category: '', role: '',
-                tools: [], tags: [], summary: '', thumbnail: '', poster: '', video: '', body: CASE_TEMPLATE, gallery: [], credits: '',
+                tools: [], tags: [], summary: '', thumbnail: '', poster: '', video: '',
+                externalUrl: '', externalLabel: '', openExternal: false,
+                body: CASE_TEMPLATE, gallery: [], credits: '',
                 featured: false, published: false, sample: false, date: new Date().toISOString().slice(0, 10), _isNew: true
             };
             arr.unshift(w);
@@ -680,11 +683,14 @@ Dampak: views, engagement, award, feedback klien.
                 ${field('Software / tools', 'tools', list(w.tools).join(', '), { type: 'csv', hint: 'Pisahkan dengan koma' })}
                 ${field('Tags', 'tags', list(w.tags).join(', '), { type: 'csv', hint: 'Pisahkan dengan koma' })}
                 ${field('Ringkasan singkat', 'summary', w.summary, { textarea: true, rows: 3, cls: 'sm:col-span-2', hint: 'Muncul di kartu & bagian atas halaman (1–2 kalimat)' })}
+                ${field('Link Eksternal (Behance / Instagram)', 'externalUrl', w.externalUrl || '', { cls: 'sm:col-span-2', placeholder: 'https://www.behance.net/gallery/...' , hint: 'Opsional — untuk project yang sudah lengkap di Behance atau Instagram.' })}
+                ${field('Label tombol eksternal', 'externalLabel', w.externalLabel || '', { cls: 'sm:col-span-2', placeholder: 'View on Behance (otomatis jika kosong)' })}
                 ${field('Credits', 'credits', w.credits, { textarea: true, rows: 3, cls: 'sm:col-span-2', placeholder: 'Agency: …\nProducer: …' })}
             </div>
             <div class="space-y-3">
                 ${toggle('Tampilkan di website', 'published', w.published !== false, 'Matikan untuk menyimpan sebagai draft')}
-                ${toggle('Featured', 'featured', w.featured, 'Kartu besar di posisi pertama')}
+                ${toggle('Featured', 'featured', w.featured, 'Tampil di Hero & urutan paling atas')}
+                ${toggle('Langsung buka link eksternal', 'openExternal', w.openExternal, 'Jika aktif, klik kartu langsung membuka Behance/Instagram di tab baru')}
                 ${toggle('Tandai sebagai contoh (Sample)', 'sample', w.sample, 'Matikan setelah isi diganti dengan project asli')}
                 ${field('Tanggal', 'date', w.date, { placeholder: 'YYYY-MM-DD' })}
             </div>

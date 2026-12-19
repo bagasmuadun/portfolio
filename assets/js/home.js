@@ -34,15 +34,17 @@
 
     // ---------- Sidebar & Mobile Tile ----------
     function workTile(w) {
-        const href = `work.html?slug=${encodeURIComponent(w.slug)}`;
+        const link = BM.workHref(w);
+        const extAttrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         const thumb = w.thumbnail
             ? BM.mediaHTML(w.thumbnail, { poster: w.poster, alt: w.title, cls: 'absolute inset-0 w-full h-full object-cover' })
             : BM.placeholderCover('', BM.hash(w.slug));
+        const sub = [w.client || w.category || '', link.external ? `${link.platform} ↗` : ''].filter(Boolean).join(' • ');
         return `
-        <a href="${href}" class="bm-tile group">
+        <a href="${esc(link.href)}"${extAttrs} class="bm-tile group">
             <span class="flex-1 min-w-0">
                 <span class="block text-xs font-semibold text-vucko-ink truncate">${esc(w.title.replace(/^Sample\s*[—-]\s*/i, ''))}</span>
-                <span class="block font-mono text-[10px] text-vucko-muted truncate mt-0.5">${esc(w.client || w.category || '')}</span>
+                <span class="block font-mono text-[10px] text-vucko-muted truncate mt-0.5">${esc(sub)}</span>
             </span>
             <span class="bm-tile-thumb">${thumb}</span>
         </a>`;
@@ -50,21 +52,23 @@
 
     // ---------- Modal Work Card ----------
     function workModalCard(w) {
-        const href = `work.html?slug=${encodeURIComponent(w.slug)}`;
+        const link = BM.workHref(w);
+        const extAttrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         const thumb = w.thumbnail
             ? BM.mediaHTML(w.thumbnail, { poster: w.poster, alt: w.title, cls: 'bm-thumb absolute inset-0 w-full h-full object-cover' })
             : BM.placeholderCover(w.client || w.title, BM.hash(w.slug));
 
         return `
-        <a href="${href}" class="bm-card p-2 flex flex-col group" data-category="${esc(w.category || '')}">
+        <a href="${esc(link.href)}"${extAttrs} class="bm-card p-2 flex flex-col group" data-category="${esc(w.category || '')}">
             <div class="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-vucko-bg">
                 ${thumb}
                 ${w.sample ? '<span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-vucko-lime text-vucko-ink font-mono text-[10px] font-semibold">Sample</span>' : ''}
+                ${link.external ? `<span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-vucko-ink/85 backdrop-blur-sm text-vucko-card font-mono text-[10px] font-semibold">${esc(link.platform)} ↗</span>` : ''}
             </div>
             <div class="px-2 pt-3 pb-1.5 space-y-1">
                 <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-vucko-muted">
                     <span>${esc(w.category || 'Case Study')}</span>
-                    <span>${esc(w.year || '↗')}</span>
+                    <span>${esc(w.year || (link.external ? link.platform + ' ↗' : '↗'))}</span>
                 </div>
                 <h3 class="text-sm font-semibold text-vucko-ink leading-snug">${esc(w.title)}</h3>
             </div>
@@ -104,7 +108,19 @@
             if (sum) sum.textContent = hero.summary || 'Crafting compelling visual stories & motion systems.';
             if (title) title.textContent = hero.title.replace(/^Sample\s*[—-]\s*/i, '');
             if (client) client.textContent = [hero.client, hero.year, hero.category].filter(Boolean).join(' • ');
-            if (link) link.href = `work.html?slug=${encodeURIComponent(hero.slug)}`;
+            if (link) {
+                const h = BM.workHref(hero);
+                link.href = h.href;
+                if (h.external) {
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = hero.externalLabel || `View on ${h.platform} ↗`;
+                } else {
+                    link.removeAttribute('target');
+                    link.removeAttribute('rel');
+                    link.textContent = 'View Case Study →';
+                }
+            }
 
             const heroMediaUrl = hero.thumbnail || (site && site.showreel && site.showreel.media);
             if (mediaBox && heroMediaUrl) {

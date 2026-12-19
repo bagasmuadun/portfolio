@@ -1,6 +1,33 @@
 {
   "works": [
     {
+      "slug": "mamypoko-comfort-skin",
+      "title": "MamyPoko Comfort Skin",
+      "client": "MamyPoko",
+      "year": "",
+      "category": "Campaign",
+      "role": "",
+      "tools": [],
+      "tags": [
+        "Behance",
+        "Campaign"
+      ],
+      "summary": "Full case study and visual documentation published on Behance.",
+      "thumbnail": "",
+      "poster": "",
+      "video": "",
+      "externalUrl": "https://www.behance.net/gallery/166524681/MamyPoko-Skin-Spa-Mama-Panel",
+      "externalLabel": "View on Behance",
+      "openExternal": true,
+      "body": "",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": true,
+      "sample": false,
+      "date": "2026-12-19"
+    },
+    {
       "slug": "sample-lottie-motion-system",
       "title": "Sample — In-App Lottie Motion System",
       "client": "Fintech App",

@@ -32,6 +32,23 @@
     };
     BM.isEmbed = (url) => !!(BM.youtubeId(url) || BM.vimeoId(url));
 
+    BM.externalPlatform = (url) => {
+        const u = String(url || '').toLowerCase();
+        if (u.includes('behance.net')) return 'Behance';
+        if (u.includes('instagram.com')) return 'Instagram';
+        if (u.includes('youtube.com') || u.includes('youtu.be')) return 'YouTube';
+        if (u.includes('dribbble.com')) return 'Dribbble';
+        if (u.includes('vimeo.com')) return 'Vimeo';
+        return 'External';
+    };
+
+    BM.workHref = (w) => {
+        if (w && w.openExternal && w.externalUrl) {
+            return { href: w.externalUrl, external: true, platform: BM.externalPlatform(w.externalUrl) };
+        }
+        return { href: `work.html?slug=${encodeURIComponent(w.slug)}`, external: false, platform: '' };
+    };
+
     BM.embedSrc = (url, autoplay = false) => {
         const yt = BM.youtubeId(url);
         if (yt) return `https://www.youtube-nocookie.com/embed/${yt}?rel=0&modestbranding=1${autoplay ? '&autoplay=1' : ''}`;
