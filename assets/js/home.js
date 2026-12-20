@@ -32,18 +32,22 @@
         return site;
     }
 
-    // ---------- Sidebar & Mobile Tile ----------
-    function workTile(w) {
+    // ---------- Sidebar & Mobile Tile (staggered entrance + hover arrow) ----------
+    function workTile(w, i = 0) {
         const link = BM.workHref(w);
         const extAttrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         const thumb = w.thumbnail
             ? BM.mediaHTML(w.thumbnail, { poster: w.poster, alt: w.title, cls: 'absolute inset-0 w-full h-full object-cover' })
             : BM.placeholderCover('', BM.hash(w.slug));
         const sub = [w.client || w.category || '', link.external ? `${link.platform} ↗` : ''].filter(Boolean).join(' • ');
+        const arrow = link.external ? '↗' : '→';
         return `
-        <a href="${esc(link.href)}"${extAttrs} class="bm-tile group">
+        <a href="${esc(link.href)}"${extAttrs} class="bm-tile group" style="--tile-delay:${Math.min(i, 8) * 55}ms">
             <span class="flex-1 min-w-0">
-                <span class="block text-xs font-semibold text-vucko-ink truncate">${esc(w.title.replace(/^Sample\s*[—-]\s*/i, ''))}</span>
+                <span class="flex items-center gap-1 text-xs font-semibold text-vucko-ink">
+                    <span class="truncate">${esc(w.title.replace(/^Sample\s*[—-]\s*/i, ''))}</span>
+                    <span class="bm-tile-arrow text-[11px] shrink-0">${arrow}</span>
+                </span>
                 <span class="block font-mono text-[10px] text-vucko-muted truncate mt-0.5">${esc(sub)}</span>
             </span>
             <span class="bm-tile-thumb">${thumb}</span>
@@ -108,7 +112,7 @@
         const client = document.getElementById('heroClient');
         const link = document.getElementById('heroViewLink');
         const mediaBox = document.getElementById('heroMediaSlot');
-        const heroFrame = mediaBox ? mediaBox.closest('a') : null;
+        const heroFrame = document.getElementById('heroFrameLink');
         const reel = (site && site.showreel) || {};
 
         if (hero) {
@@ -205,13 +209,14 @@
 
         const tag = t.link ? 'a' : 'div';
         const attrs = t.link ? `href="${esc(t.link)}" target="_blank" rel="noopener noreferrer"` : '';
-        const meta = [t.app, t.type, t.version ? 'v' + t.version : ''].filter(Boolean).join(' • ');
+        const ver = t.version ? 'v' + String(t.version).trim().replace(/^v/i, '') : '';
+        const meta = [t.app, t.type, ver].filter(Boolean).join(' • ');
 
         return `
         <${tag} ${attrs} class="reveal bm-card p-3.5 flex flex-col gap-3 group">
             <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-vucko-muted truncate">
-                    <i class="ph ${icon} text-sm text-vucko-ink"></i>
+                    <i class="bm-tool-icon ph ${icon} text-sm text-vucko-ink"></i>
                     ${esc(meta || 'Tool')}
                 </span>
                 ${t.status ? `<span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold shrink-0 ${STATUS_BADGE[statusKey] || 'bg-vucko-bg text-vucko-ink'}">${esc(t.status)}</span>` : ''}

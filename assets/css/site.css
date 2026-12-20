@@ -10,7 +10,7 @@
     --bm-border: #E5E4DF;
     --bm-lime: #D4FF00;
     --bm-coral: #FD4040;
-    --bm-r-card: 16px;
+    --bm-r-card: 18px;
     --bm-r-sm: 12px;
     --bm-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -34,13 +34,20 @@ body {
 ::-webkit-scrollbar-thumb { background: #CFCBC2; border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--bm-ink); }
 
-/* Smooth Reveal Animation */
+/* Smooth Reveal Animation (with stagger support) */
 .reveal {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.6s var(--bm-ease), transform 0.6s var(--bm-ease);
+    transform: translateY(18px) scale(0.99);
+    transition: opacity 0.7s var(--bm-ease), transform 0.7s var(--bm-ease);
+    transition-delay: var(--delay, 0ms);
 }
-.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Stagger helpers for grids */
+.stagger-grid > *:nth-child(1) { --delay: 0ms; }
+.stagger-grid > *:nth-child(2) { --delay: 70ms; }
+.stagger-grid > *:nth-child(3) { --delay: 140ms; }
+.stagger-grid > *:nth-child(4) { --delay: 210ms; }
 
 /* Pill / Rounded Action Buttons */
 .bm-btn {
@@ -57,16 +64,62 @@ body {
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--bm-ease);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s var(--bm-ease);
     white-space: nowrap;
 }
 .bm-btn:hover { background: var(--bm-ink); border-color: var(--bm-ink); color: var(--bm-card); }
-.bm-btn:active { transform: scale(0.97); }
+.bm-btn:active { transform: scale(0.96); }
 .bm-btn.-dark { background: var(--bm-ink); border-color: var(--bm-ink); color: var(--bm-card); }
 .bm-btn.-dark:hover { background: var(--bm-lime); border-color: var(--bm-lime); color: var(--bm-ink); }
 .bm-btn.-lime { background: var(--bm-lime); border-color: var(--bm-lime); color: var(--bm-ink); }
 .bm-btn.-lime:hover { filter: brightness(0.95); }
-.bm-btn.-sm { height: 2.1rem; padding: 0 0.8rem; font-size: 0.75rem; }
+.bm-btn.-sm { height: 2.15rem; padding: 0 0.85rem; font-size: 0.75rem; }
+
+/* Liquid Glass UI Dock inside Hero Video */
+.bm-glass-dock {
+    background: rgba(14, 14, 13, 0.48);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    transition: background-color 0.35s var(--bm-ease), border-color 0.35s var(--bm-ease), transform 0.4s var(--bm-ease);
+}
+.bm-hero-frame:hover .bm-glass-dock {
+    background: rgba(14, 14, 13, 0.60);
+    border-color: rgba(255, 255, 255, 0.26);
+}
+.bm-glass-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s var(--bm-ease);
+}
+.bm-glass-btn:hover { background: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.42); }
+.bm-glass-btn:active { transform: scale(0.96); }
+.bm-glass-btn.-solid {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: var(--bm-ink);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.bm-glass-btn.-solid:hover {
+    background: var(--bm-lime);
+    border-color: var(--bm-lime);
+    color: var(--bm-ink);
+}
 
 /* Copy-email swap button */
 .bm-copy-btn {
@@ -80,7 +133,7 @@ body {
     color: var(--bm-card);
     font-size: 0.75rem;
     font-weight: 600;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--bm-ease);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s var(--bm-ease);
 }
 .bm-copy-btn:hover,
 .bm-copy-btn.is-copied {
@@ -97,7 +150,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    transition: opacity 0.2s ease, transform 0.22s var(--bm-ease);
+    transition: opacity 0.2s ease, transform 0.24s var(--bm-ease);
 }
 .bm-copy-btn .bm-state-hover { opacity: 0; transform: translateY(6px); }
 .bm-copy-btn:hover .bm-state-idle,
@@ -105,39 +158,174 @@ body {
 .bm-copy-btn:hover .bm-state-hover,
 .bm-copy-btn.is-copied .bm-state-hover { opacity: 1; transform: translateY(0); }
 
-/* Tactile Editorial Cards */
+/* =========================================================
+   VUCKO-STYLE VERTICAL PORTFOLIO HUB CARDS
+   ========================================================= */
+.bm-badge-pair { display: inline-flex; align-items: center; }
+.bm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    background: var(--bm-ink);
+    color: var(--bm-card);
+    position: relative;
+    z-index: 2;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.bm-badge.-sub {
+    background: var(--bm-bg);
+    color: var(--bm-muted);
+    margin-left: -0.95rem;
+    padding-left: 1.4rem;
+    z-index: 1;
+    font-weight: 500;
+}
+.bm-hub-card {
+    background: var(--bm-card);
+    border: 1px solid var(--bm-border);
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(17, 17, 16, 0.03);
+    transition: transform 0.45s var(--bm-ease), box-shadow 0.45s var(--bm-ease), border-color 0.3s ease;
+}
+.bm-hub-card:hover {
+    transform: translateY(-5px);
+    border-color: #CFCBC2;
+    box-shadow: 0 22px 44px -18px rgba(17, 17, 16, 0.15);
+}
+.bm-hub-card .bm-hub-media {
+    transition: transform 0.7s var(--bm-ease);
+}
+.bm-hub-card:hover .bm-hub-media {
+    transform: scale(1.045);
+}
+.bm-hub-card .bm-arrow {
+    display: inline-block;
+    transition: transform 0.3s var(--bm-ease), color 0.2s ease;
+}
+.bm-hub-card:hover .bm-arrow {
+    transform: translate(2px, -2px);
+    color: var(--bm-ink);
+}
+.bm-hub-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 1.1rem;
+    transform: translate(-50%, 10px) scale(0.96);
+    opacity: 0;
+    padding: 0.55rem 1.05rem;
+    border-radius: 9999px;
+    background: rgba(17, 17, 16, 0.68);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.4s var(--bm-ease);
+    z-index: 15;
+    white-space: nowrap;
+}
+.bm-hub-card:hover .bm-hub-pill {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
+
+/* =========================================================
+   TACTILE EDITORIAL CARDS (Creative Workflow & Works Modal)
+   ========================================================= */
 .bm-card {
     background: var(--bm-card);
     border: 1px solid var(--bm-border);
     border-radius: var(--bm-r-card);
-    transition: transform 0.35s var(--bm-ease), border-color 0.25s ease, box-shadow 0.35s var(--bm-ease);
+    position: relative;
+    transition: transform 0.4s var(--bm-ease), border-color 0.25s ease, box-shadow 0.4s var(--bm-ease);
 }
 .bm-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     border-color: #C7C5BE;
-    box-shadow: 0 14px 30px -16px rgba(17, 17, 16, 0.12);
+    box-shadow: 0 18px 36px -16px rgba(17, 17, 16, 0.14);
 }
-.bm-card .bm-thumb { transition: transform 0.55s var(--bm-ease); }
-.bm-card:hover .bm-thumb { transform: scale(1.035); }
+.bm-card .bm-thumb { transition: transform 0.6s var(--bm-ease); }
+.bm-card:hover .bm-thumb { transform: scale(1.045); }
+.bm-card .bm-tool-icon {
+    display: inline-block;
+    transition: transform 0.35s var(--bm-ease);
+}
+.bm-card:hover .bm-tool-icon {
+    transform: scale(1.16) rotate(-6deg);
+}
 
-/* Sidebar project tile */
+/* =========================================================
+   SELECTED WORKS TILES — Spotlight Dim + Lime Rail + Micro Slide
+   ========================================================= */
+@keyframes tileIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bm-works-list:hover .bm-tile:not(:hover) {
+    opacity: 0.55;
+}
+
 .bm-tile {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    height: 3.85rem;
-    padding: 0.3rem 0.35rem 0.3rem 0.75rem;
+    height: 3.95rem;
+    padding: 0.3rem 0.35rem 0.3rem 0.8rem;
     border-radius: var(--bm-r-sm);
     border: 1px solid var(--bm-border);
     background: var(--bm-card);
-    transition: border-color 0.2s ease, transform 0.2s var(--bm-ease), background-color 0.2s ease;
+    overflow: hidden;
+    animation: tileIn 0.55s var(--bm-ease) both;
+    animation-delay: var(--tile-delay, 0ms);
+    transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.35s var(--bm-ease), box-shadow 0.35s var(--bm-ease), background-color 0.25s ease;
+}
+/* Acid-Lime indicator bar springing in on left edge */
+.bm-tile::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--bm-lime);
+    transform: scaleY(0);
+    opacity: 0;
+    transition: transform 0.35s var(--bm-ease), opacity 0.2s ease;
 }
 .bm-tile:hover {
     border-color: var(--bm-ink);
-    transform: translateX(2px);
+    transform: translateX(4px);
+    box-shadow: 0 10px 24px -12px rgba(17, 17, 16, 0.18);
+}
+.bm-tile:hover::before {
+    transform: scaleY(1);
+    opacity: 1;
+}
+.bm-tile:active {
+    transform: translateX(2px) scale(0.985);
+}
+.bm-tile-arrow {
+    display: inline-block;
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: opacity 0.25s ease, transform 0.3s var(--bm-ease);
+}
+.bm-tile:hover .bm-tile-arrow {
+    opacity: 1;
+    transform: translateX(0);
 }
 .bm-tile-thumb {
-    width: 4.5rem;
+    width: 4.65rem;
     height: 100%;
     border-radius: 8px;
     overflow: hidden;
@@ -145,8 +333,8 @@ body {
     flex-shrink: 0;
     position: relative;
 }
-.bm-tile-thumb > * { transition: transform 0.35s var(--bm-ease); }
-.bm-tile:hover .bm-tile-thumb > * { transform: scale(1.06); }
+.bm-tile-thumb > * { transition: transform 0.45s var(--bm-ease); }
+.bm-tile:hover .bm-tile-thumb > * { transform: scale(1.09); }
 
 /* Desktop fixed LEFT sidebar dock */
 @media (min-width: 1024px) {
@@ -207,9 +395,10 @@ body {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--bm-ink);
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--bm-ease);
 }
 .chip:hover { border-color: var(--bm-ink); }
+.chip:active { transform: scale(0.96); }
 .chip.is-active { background: var(--bm-ink); border-color: var(--bm-ink); color: var(--bm-card); }
 
 /* Generated placeholder cover */

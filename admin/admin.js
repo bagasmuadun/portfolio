@@ -1142,7 +1142,7 @@ Dampak: views, engagement, award, feedback klien.
                         ${field('Judul kartu', `hub.${k}.title`, s.hub[k].title)}
                         ${field('Link tujuan (URL)', `hub.${k}.url`, s.hub[k].url, { cls: 'sm:col-span-2' })}
                     </div>
-                    ${mediaField(`GIF / MP4 loop ${l}`, `hub.${k}.media`, s.hub[k].media, 'hub', { hint: 'Rasio 16:10' })}
+                    ${mediaField(`GIF / MP4 loop ${l}`, `hub.${k}.media`, s.hub[k].media, 'hub', { hint: 'Rasio vertikal 4:5 (atau 16:10 akan otomatis ter-crop rapi)' })}
                 </div>`).join('')}
             </div>
         </div>`;

@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261219">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261220">
 </head>
 <body id="top" data-page="home" class="antialiased selection:bg-vucko-lime selection:text-vucko-ink">
 
@@ -98,7 +98,7 @@
                     <button type="button" onclick="openWorksModal()" class="font-mono text-[10px] text-vucko-ink hover:underline underline-offset-2">All →</button>
                 </div>
 
-                <div id="sidebarWorks" class="space-y-1.5">
+                <div id="sidebarWorks" class="bm-works-list space-y-1.5">
                     <div class="skeleton h-[62px] rounded-xl"></div>
                     <div class="skeleton h-[62px] rounded-xl"></div>
                     <div class="skeleton h-[62px] rounded-xl"></div>
@@ -116,11 +116,11 @@
     <!-- ========================================================= -->
     <!-- RIGHT MAIN CONTENT (Warm Stone Editorial + Compact Scroll)-->
     <!-- ========================================================= -->
-    <main class="bm-main px-5 sm:px-8 lg:px-10 pt-4 lg:pt-8 pb-8">
-        <div class="max-w-[1200px] mx-auto">
+    <main class="bm-main px-5 sm:px-8 lg:px-10 pt-4 lg:pt-7 pb-8">
+        <div class="max-w-[1280px] mx-auto">
 
             <!-- 1. ASYMMETRIC 2-COLUMN EDITORIAL HEADER -->
-            <header class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 pb-6 items-end">
+            <header class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 pb-5 items-end">
                 <div class="md:col-span-7 space-y-2.5">
                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-vucko-card border border-vucko-border font-mono text-[10px] uppercase tracking-widest text-vucko-muted">
                         <span class="w-2 h-2 rounded-full bg-vucko-lime border border-vucko-ink/20"></span>
@@ -137,52 +137,49 @@
                 </div>
             </header>
 
-            <!-- 2. HERO SHOWCASE FRAME (100% Unobstructed Video/GIF + Clean Caption Bar Below) -->
+            <!-- 2. HERO SHOWCASE FRAME (Larger Full-Bleed Video + Liquid Glass UI Dock) -->
             <section aria-label="Featured showcase">
-                <div class="rounded-2xl bg-vucko-card border border-vucko-border p-1.5 shadow-sm">
-                    <a href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="relative block aspect-video w-full rounded-[11px] overflow-hidden bg-[#FD4040] group" aria-label="Play Showreel">
-                        <!-- Fallback Kinetic REEL Canvas (replaced smoothly once GIF/MP4 is uploaded) -->
-                        <svg viewBox="0 0 1600 900" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.015]" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <rect width="1600" height="900" fill="#FD4040"/>
-                            <g stroke="rgba(255,255,255,0.10)" stroke-width="1.5">
-                                <line x1="0" y1="225" x2="1600" y2="225"/><line x1="0" y1="450" x2="1600" y2="450"/><line x1="0" y1="675" x2="1600" y2="675"/>
-                                <line x1="400" y1="0" x2="400" y2="900"/><line x1="800" y1="0" x2="800" y2="900"/><line x1="1200" y1="0" x2="1200" y2="900"/>
-                            </g>
-                            <g font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-weight="800">
-                                <g class="animate-loop-a"><g transform="translate(180, 510) rotate(-6)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">R</text></g></g>
-                                <g class="animate-loop-b"><g transform="translate(615, 485) rotate(10)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">E</text></g></g>
-                                <g class="animate-loop-a"><g transform="translate(1050, 525) rotate(-4)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">E</text></g></g>
-                                <g class="animate-loop-b"><g transform="translate(1440, 505) rotate(3)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">L</text></g></g>
-                            </g>
-                            <text x="1545" y="845" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="72" fill="#FFFFFF" text-anchor="end" letter-spacing="-2">2023—2025</text>
-                        </svg>
-                        <div id="heroMediaSlot" class="media-slot" data-media-slot="showreel"></div>
+                <div class="bm-hero-frame rounded-[22px] bg-vucko-card border border-vucko-border p-1 shadow-sm">
+                    <div class="relative aspect-[4/3] sm:aspect-video w-full rounded-[17px] overflow-hidden bg-[#111110] group">
+                        <a id="heroFrameLink" href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="absolute inset-0 block z-0" aria-label="Play Showreel">
+                            <!-- Fallback Kinetic REEL Canvas (replaced smoothly once GIF/MP4 is uploaded) -->
+                            <svg viewBox="0 0 1600 900" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018]" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <rect width="1600" height="900" fill="#FD4040"/>
+                                <g stroke="rgba(255,255,255,0.10)" stroke-width="1.5">
+                                    <line x1="0" y1="225" x2="1600" y2="225"/><line x1="0" y1="450" x2="1600" y2="450"/><line x1="0" y1="675" x2="1600" y2="675"/>
+                                    <line x1="400" y1="0" x2="400" y2="900"/><line x1="800" y1="0" x2="800" y2="900"/><line x1="1200" y1="0" x2="1200" y2="900"/>
+                                </g>
+                                <g font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-weight="800">
+                                    <g class="animate-loop-a"><g transform="translate(180, 510) rotate(-6)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">R</text></g></g>
+                                    <g class="animate-loop-b"><g transform="translate(615, 485) rotate(10)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">E</text></g></g>
+                                    <g class="animate-loop-a"><g transform="translate(1050, 525) rotate(-4)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">E</text></g></g>
+                                    <g class="animate-loop-b"><g transform="translate(1440, 505) rotate(3)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">L</text></g></g>
+                                </g>
+                                <text x="1545" y="745" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="72" fill="#FFFFFF" text-anchor="end" letter-spacing="-2">2023—2025</text>
+                            </svg>
+                            <div id="heroMediaSlot" class="media-slot transition-transform duration-700 ease-out group-hover:scale-[1.018]" data-media-slot="showreel"></div>
+                            <!-- Subtle bottom scrim for glass readability -->
+                            <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none z-10"></div>
+                        </a>
 
-                        <!-- Subtle hover-only play pill (zero obstruction at rest) -->
-                        <div class="absolute inset-0 z-10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/15">
-                            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-vucko-card text-vucko-ink text-xs font-bold shadow-lg">
-                                <i class="ph-fill ph-play text-sm"></i> Play Showreel
-                            </span>
-                        </div>
-                    </a>
-
-                    <!-- Clean Caption & Actions Bar BELOW Video -->
-                    <div class="px-2.5 sm:px-3.5 pt-3 pb-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-vucko-muted">
-                                <span class="w-1.5 h-1.5 rounded-full bg-vucko-coral"></span>
-                                <span id="heroClient">Showreel 2023—2025 • Motion &amp; 3D</span>
+                        <!-- Floating Liquid Glass UI Dock -->
+                        <div class="bm-glass-dock absolute inset-x-2.5 bottom-2.5 sm:inset-x-4 sm:bottom-4 z-20 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-white/75">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-vucko-coral shrink-0"></span>
+                                    <span id="heroClient" class="truncate">Showreel 2023—2025 • Motion &amp; 3D</span>
+                                </div>
+                                <h2 id="heroTitle" class="font-bold text-sm sm:text-base text-white truncate mt-0.5">Featured Motion Showcase</h2>
+                                <p id="heroSummary" class="hidden sm:block text-xs text-white/75 truncate mt-0.5">Crafting compelling visual stories &amp; motion systems across brand campaigns.</p>
                             </div>
-                            <h2 id="heroTitle" class="font-bold text-sm sm:text-base text-vucko-ink truncate mt-0.5">Featured Motion Showcase</h2>
-                            <p id="heroSummary" class="text-xs text-vucko-muted truncate">Crafting compelling visual stories &amp; motion systems across brand campaigns.</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <a href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="bm-btn -sm">
-                                <i class="ph-fill ph-play text-[10px]"></i> Play Reel
-                            </a>
-                            <a id="heroViewLink" href="work.html?slug=sample-3d-ooh-campaign" class="bm-btn -dark -sm">
-                                View Case Study →
-                            </a>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="bm-glass-btn">
+                                    <i class="ph-fill ph-play text-[10px]"></i> Play Reel
+                                </a>
+                                <a id="heroViewLink" href="work.html?slug=sample-3d-ooh-campaign" class="bm-glass-btn -solid">
+                                    View Case Study →
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -191,118 +188,138 @@
             <!-- Mobile-Only Quick Works Strip -->
             <section class="lg:hidden mt-6">
                 <div class="flex items-center justify-between pb-2.5">
-                    <h2 class="font-mono text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">Selected Works</h2>
+                    <h2 data-site-text="sections.worksLabel" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">Selected Works</h2>
                     <button type="button" onclick="openWorksModal()" class="font-mono text-[11px] text-vucko-muted hover:text-vucko-ink">View all →</button>
                 </div>
-                <div id="mobileWorks" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="mobileWorks" class="bm-works-list grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </section>
 
-            <!-- 3. PORTFOLIO HUB (GIF Top + Clean Mono Index Bar Below) -->
-            <section id="portfolio-hub" class="mt-8">
+            <!-- 3. PORTFOLIO HUB (Vucko-Style Vertical 4:5 Cards) -->
+            <section id="portfolio-hub" class="mt-9">
                 <div class="flex items-baseline justify-between pb-3">
                     <h2 data-site-text="sections.hubLabel" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">02 / Portfolio Hub</h2>
                     <span data-site-text="sections.hubSub" class="font-mono text-[10px] text-vucko-muted">4 platforms</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 stagger-grid">
                     <!-- 1. Behance -->
-                    <a data-site-href="hub.behance.url" href="https://www.behance.net/muadunbaga8cd1" target="_blank" rel="noopener noreferrer" class="reveal bm-card p-2 flex flex-col group">
-                        <div class="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#0057FF]">
-                            <svg viewBox="0 0 800 500" class="bm-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-                                <defs><linearGradient id="beG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0057FF"/><stop offset="100%" stop-color="#00C2FF"/></linearGradient></defs>
-                                <rect width="800" height="500" fill="url(#beG)"/>
-                                <rect x="190" y="95" width="420" height="250" rx="22" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2"/>
-                                <circle cx="400" cy="220" r="64" fill="#D4FF00"/>
-                                <text x="740" y="445" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="88" fill="rgba(255,255,255,0.22)" text-anchor="end">BE</text>
-                            </svg>
-                            <div class="media-slot" data-media-slot="hub.behance"></div>
-                        </div>
-                        <div class="px-2 pt-3 pb-1.5 space-y-1">
-                            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-vucko-muted">
-                                <span data-site-text="hub.behance.index">01 / Behance</span>
-                                <span class="group-hover:text-vucko-ink transition-colors">↗</span>
+                    <a data-site-href="hub.behance.url" href="https://www.behance.net/muadunbaga8cd1" target="_blank" rel="noopener noreferrer" class="reveal bm-hub-card flex flex-col overflow-hidden group">
+                        <div class="px-5 pt-5 pb-4 space-y-4">
+                            <div class="bm-badge-pair">
+                                <span data-site-text="hub.behance.index" class="bm-badge">01 / Behance</span>
+                                <span class="bm-badge -sub">behance.net <span class="bm-arrow">↗</span></span>
                             </div>
-                            <h3 data-site-text="hub.behance.title" class="text-sm font-semibold text-vucko-ink leading-snug">Case Studies &amp; Art Direction</h3>
+                            <h3 data-site-text="hub.behance.title" class="text-[15px] font-semibold text-vucko-ink leading-snug">Case Studies &amp; Art Direction</h3>
+                        </div>
+                        <div class="p-1 pt-0 mt-auto">
+                            <div class="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-[#0057FF]">
+                                <div class="bm-hub-media absolute inset-0">
+                                    <svg viewBox="0 0 800 1000" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                                        <defs><linearGradient id="beG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0057FF"/><stop offset="100%" stop-color="#00C2FF"/></linearGradient></defs>
+                                        <rect width="800" height="1000" fill="url(#beG)"/>
+                                        <rect x="140" y="250" width="520" height="360" rx="30" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.5"/>
+                                        <circle cx="400" cy="430" r="82" fill="#D4FF00"/>
+                                        <text x="735" y="925" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="112" fill="rgba(255,255,255,0.22)" text-anchor="end">BE</text>
+                                    </svg>
+                                    <div class="media-slot" data-media-slot="hub.behance"></div>
+                                </div>
+                                <span class="bm-hub-pill">Explore Behance</span>
+                            </div>
                         </div>
                     </a>
 
                     <!-- 2. YouTube -->
-                    <a data-site-href="hub.youtube.url" href="https://www.youtube.com/@saitamaking4276/videos" target="_blank" rel="noopener noreferrer" class="reveal bm-card p-2 flex flex-col group">
-                        <div class="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#FF3B30]">
-                            <svg viewBox="0 0 800 500" class="bm-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-                                <defs><linearGradient id="ytG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF2D55"/><stop offset="100%" stop-color="#FF9500"/></linearGradient></defs>
-                                <rect width="800" height="500" fill="url(#ytG)"/>
-                                <rect x="190" y="95" width="420" height="235" rx="22" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2"/>
-                                <circle cx="400" cy="212" r="52" fill="#fff"/>
-                                <polygon points="386,188 386,236 426,212" fill="#FF3B30"/>
-                                <text x="740" y="445" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="88" fill="rgba(255,255,255,0.22)" text-anchor="end">YT</text>
-                            </svg>
-                            <div class="media-slot" data-media-slot="hub.youtube"></div>
-                        </div>
-                        <div class="px-2 pt-3 pb-1.5 space-y-1">
-                            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-vucko-muted">
-                                <span data-site-text="hub.youtube.index">02 / YouTube</span>
-                                <span class="group-hover:text-vucko-ink transition-colors">↗</span>
+                    <a data-site-href="hub.youtube.url" href="https://www.youtube.com/@saitamaking4276/videos" target="_blank" rel="noopener noreferrer" class="reveal bm-hub-card flex flex-col overflow-hidden group">
+                        <div class="px-5 pt-5 pb-4 space-y-4">
+                            <div class="bm-badge-pair">
+                                <span data-site-text="hub.youtube.index" class="bm-badge">02 / YouTube</span>
+                                <span class="bm-badge -sub">youtube.com <span class="bm-arrow">↗</span></span>
                             </div>
-                            <h3 data-site-text="hub.youtube.title" class="text-sm font-semibold text-vucko-ink leading-snug">Showreels &amp; Commercials</h3>
+                            <h3 data-site-text="hub.youtube.title" class="text-[15px] font-semibold text-vucko-ink leading-snug">Showreels &amp; Commercials</h3>
+                        </div>
+                        <div class="p-1 pt-0 mt-auto">
+                            <div class="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-[#FF3B30]">
+                                <div class="bm-hub-media absolute inset-0">
+                                    <svg viewBox="0 0 800 1000" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                                        <defs><linearGradient id="ytG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF2D55"/><stop offset="100%" stop-color="#FF9500"/></linearGradient></defs>
+                                        <rect width="800" height="1000" fill="url(#ytG)"/>
+                                        <rect x="140" y="250" width="520" height="360" rx="30" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.5"/>
+                                        <circle cx="400" cy="430" r="68" fill="#fff"/>
+                                        <polygon points="382,398 382,462 436,430" fill="#FF3B30"/>
+                                        <text x="735" y="925" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="112" fill="rgba(255,255,255,0.22)" text-anchor="end">YT</text>
+                                    </svg>
+                                    <div class="media-slot" data-media-slot="hub.youtube"></div>
+                                </div>
+                                <span class="bm-hub-pill">Watch YouTube</span>
+                            </div>
                         </div>
                     </a>
 
                     <!-- 3. Instagram -->
-                    <a data-site-href="hub.instagram.url" href="https://www.instagram.com/bagasstudio/" target="_blank" rel="noopener noreferrer" class="reveal bm-card p-2 flex flex-col group">
-                        <div class="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#7C3AED]">
-                            <svg viewBox="0 0 800 500" class="bm-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-                                <defs><linearGradient id="igG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="50%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
-                                <rect width="800" height="500" fill="url(#igG)"/>
-                                <rect x="260" y="90" width="280" height="280" rx="68" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2"/>
-                                <circle cx="400" cy="230" r="64" fill="none" stroke="#fff" stroke-width="10"/>
-                                <circle cx="484" cy="146" r="14" fill="#D4FF00"/>
-                                <text x="740" y="445" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="88" fill="rgba(255,255,255,0.22)" text-anchor="end">IG</text>
-                            </svg>
-                            <div class="media-slot" data-media-slot="hub.instagram"></div>
-                        </div>
-                        <div class="px-2 pt-3 pb-1.5 space-y-1">
-                            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-vucko-muted">
-                                <span data-site-text="hub.instagram.index">03 / Instagram</span>
-                                <span class="group-hover:text-vucko-ink transition-colors">↗</span>
+                    <a data-site-href="hub.instagram.url" href="https://www.instagram.com/bagasstudio/" target="_blank" rel="noopener noreferrer" class="reveal bm-hub-card flex flex-col overflow-hidden group">
+                        <div class="px-5 pt-5 pb-4 space-y-4">
+                            <div class="bm-badge-pair">
+                                <span data-site-text="hub.instagram.index" class="bm-badge">03 / Instagram</span>
+                                <span class="bm-badge -sub">@bagasstudio <span class="bm-arrow">↗</span></span>
                             </div>
-                            <h3 data-site-text="hub.instagram.title" class="text-sm font-semibold text-vucko-ink leading-snug">3D Experiments &amp; Daily Loops</h3>
+                            <h3 data-site-text="hub.instagram.title" class="text-[15px] font-semibold text-vucko-ink leading-snug">3D Experiments &amp; Daily Loops</h3>
+                        </div>
+                        <div class="p-1 pt-0 mt-auto">
+                            <div class="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-[#7C3AED]">
+                                <div class="bm-hub-media absolute inset-0">
+                                    <svg viewBox="0 0 800 1000" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                                        <defs><linearGradient id="igG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="50%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+                                        <rect width="800" height="1000" fill="url(#igG)"/>
+                                        <rect x="210" y="270" width="380" height="380" rx="88" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.5"/>
+                                        <circle cx="400" cy="460" r="88" fill="none" stroke="#fff" stroke-width="12"/>
+                                        <circle cx="512" cy="348" r="18" fill="#D4FF00"/>
+                                        <text x="735" y="925" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="112" fill="rgba(255,255,255,0.22)" text-anchor="end">IG</text>
+                                    </svg>
+                                    <div class="media-slot" data-media-slot="hub.instagram"></div>
+                                </div>
+                                <span class="bm-hub-pill">Open Instagram</span>
+                            </div>
                         </div>
                     </a>
 
                     <!-- 4. Dribbble -->
-                    <a data-site-href="hub.dribbble.url" href="https://dribbble.com/bagasmuadun" target="_blank" rel="noopener noreferrer" class="reveal bm-card p-2 flex flex-col group">
-                        <div class="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-[#059669]">
-                            <svg viewBox="0 0 800 500" class="bm-thumb w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-                                <defs><linearGradient id="drG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs>
-                                <rect width="800" height="500" fill="url(#drG)"/>
-                                <rect x="190" y="100" width="420" height="235" rx="22" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2"/>
-                                <circle cx="295" cy="218" r="52" fill="#D4FF00"/>
-                                <rect x="375" y="176" width="180" height="20" rx="10" fill="#fff"/>
-                                <rect x="375" y="212" width="120" height="16" rx="8" fill="#A7F3D0"/>
-                                <text x="740" y="445" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="88" fill="rgba(255,255,255,0.22)" text-anchor="end">DR</text>
-                            </svg>
-                            <div class="media-slot" data-media-slot="hub.dribbble"></div>
-                        </div>
-                        <div class="px-2 pt-3 pb-1.5 space-y-1">
-                            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-vucko-muted">
-                                <span data-site-text="hub.dribbble.index">04 / Dribbble</span>
-                                <span class="group-hover:text-vucko-ink transition-colors">↗</span>
+                    <a data-site-href="hub.dribbble.url" href="https://dribbble.com/bagasmuadun" target="_blank" rel="noopener noreferrer" class="reveal bm-hub-card flex flex-col overflow-hidden group">
+                        <div class="px-5 pt-5 pb-4 space-y-4">
+                            <div class="bm-badge-pair">
+                                <span data-site-text="hub.dribbble.index" class="bm-badge">04 / Dribbble</span>
+                                <span class="bm-badge -sub">dribbble.com <span class="bm-arrow">↗</span></span>
                             </div>
-                            <h3 data-site-text="hub.dribbble.title" class="text-sm font-semibold text-vucko-ink leading-snug">UI Motion &amp; Lottie Shots</h3>
+                            <h3 data-site-text="hub.dribbble.title" class="text-[15px] font-semibold text-vucko-ink leading-snug">UI Motion &amp; Lottie Shots</h3>
+                        </div>
+                        <div class="p-1 pt-0 mt-auto">
+                            <div class="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-[#059669]">
+                                <div class="bm-hub-media absolute inset-0">
+                                    <svg viewBox="0 0 800 1000" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                                        <defs><linearGradient id="drG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs>
+                                        <rect width="800" height="1000" fill="url(#drG)"/>
+                                        <rect x="140" y="270" width="520" height="340" rx="30" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.5"/>
+                                        <circle cx="275" cy="440" r="68" fill="#D4FF00"/>
+                                        <rect x="375" y="388" width="225" height="24" rx="12" fill="#fff"/>
+                                        <rect x="375" y="432" width="155" height="18" rx="9" fill="#A7F3D0"/>
+                                        <text x="735" y="925" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="112" fill="rgba(255,255,255,0.22)" text-anchor="end">DR</text>
+                                    </svg>
+                                    <div class="media-slot" data-media-slot="hub.dribbble"></div>
+                                </div>
+                                <span class="bm-hub-pill">View Dribbble</span>
+                            </div>
                         </div>
                     </a>
                 </div>
             </section>
 
             <!-- 4. CREATIVE WORKFLOW (Product-Card Style for Plugins & AI Tools) -->
-            <section id="workflow" class="mt-8">
+            <section id="workflow" class="mt-9">
                 <div class="flex items-baseline justify-between pb-3">
                     <h2 data-site-text="sections.workflowLabel" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">03 / Creative Workflow</h2>
                     <span data-site-text="sections.workflowSub" class="font-mono text-[10px] text-vucko-muted">Plugins, scripts &amp; AI tools I build</span>
                 </div>
 
-                <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 stagger-grid">
                     <div class="skeleton rounded-2xl aspect-[4/3]"></div>
                     <div class="skeleton rounded-2xl aspect-[4/3]"></div>
                     <div class="skeleton rounded-2xl aspect-[4/3]"></div>
@@ -439,7 +456,7 @@
         </div>
     </div>
 
-    <script src="assets/js/site.js?v=20261219b"></script>
-    <script src="assets/js/home.js?v=20261219b"></script>
+    <script src="assets/js/site.js?v=20261220"></script>
+    <script src="assets/js/home.js?v=20261220"></script>
 </body>
 </html>
