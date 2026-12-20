@@ -311,6 +311,77 @@
         }
     };
 
+    // ---------- Shared Sidebar Tile Renderer & Vucko-style Tuck-in Scroll ----------
+    BM.renderWorkTile = (w, i = 0) => {
+        const link = BM.workHref(w);
+        const extAttrs = link.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const thumb = w.thumbnail
+            ? BM.mediaHTML(w.thumbnail, { poster: w.poster, alt: w.title, cls: 'absolute inset-0 w-full h-full object-cover' })
+            : BM.placeholderCover('', BM.hash(w.slug));
+        const sub = [w.client || w.category || '', link.external ? `${link.platform} ↗` : ''].filter(Boolean).join(' • ');
+        const arrow = link.external ? '↗' : '→';
+        return `
+        <a href="${BM.esc(link.href)}"${extAttrs} class="bm-tile group" style="--tile-delay:${Math.min(i, 8) * 50}ms">
+            <span class="flex-1 min-w-0">
+                <span class="flex items-center gap-1 text-xs font-semibold text-vucko-ink">
+                    <span class="truncate">${BM.esc(w.title.replace(/^Sample\s*[—-]\s*/i, ''))}</span>
+                    <span class="bm-tile-arrow text-[11px] shrink-0">${arrow}</span>
+                </span>
+                <span class="block font-mono text-[10px] text-vucko-muted truncate mt-0.5">${BM.esc(sub)}</span>
+            </span>
+            <span class="bm-tile-thumb">${thumb}</span>
+        </a>`;
+    };
+
+    BM.initSidebarTuck = () => {
+        const panel = document.getElementById('sidebarPanel');
+        const list = document.getElementById('sidebarWorks');
+        if (!panel || !list || BM.reducedMotion) return;
+
+        let raf = 0;
+        const update = () => {
+            raf = 0;
+            const tiles = list.querySelectorAll('.bm-tile');
+            if (!tiles.length) return;
+            const overflows = panel.scrollHeight > panel.clientHeight + 8;
+            const hint = document.getElementById('sidebarScrollHint');
+            const nearBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 24;
+            if (hint) hint.classList.toggle('hidden', !overflows || nearBottom);
+
+            if (!overflows) {
+                tiles.forEach((t) => {
+                    t.style.setProperty('--tuck-scale', '1');
+                    t.style.setProperty('--tuck-opacity', '1');
+                });
+                return;
+            }
+            const rect = panel.getBoundingClientRect();
+            const zone = 84;
+            tiles.forEach((t) => {
+                const tr = t.getBoundingClientRect();
+                const distBottom = rect.bottom - tr.bottom;
+                if (distBottom < zone) {
+                    const p = Math.max(0, Math.min(1, distBottom / zone));
+                    const scale = 0.935 + 0.065 * p;
+                    const opacity = 0.45 + 0.55 * p;
+                    t.style.setProperty('--tuck-scale', scale.toFixed(3));
+                    t.style.setProperty('--tuck-opacity', opacity.toFixed(3));
+                } else {
+                    t.style.setProperty('--tuck-scale', '1');
+                    t.style.setProperty('--tuck-opacity', '1');
+                }
+            });
+        };
+
+        const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+        if (!panel.dataset.tuckBound) {
+            panel.dataset.tuckBound = '1';
+            panel.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule, { passive: true });
+        }
+        schedule();
+    };
+
     BM.initChrome = () => {
         const openBtn = document.getElementById('mobileMenuBtn');
         const closeBtn = document.getElementById('mobileMenuClose');

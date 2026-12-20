@@ -692,7 +692,7 @@
             const w = {
                 slug: uniqueSlug('project-baru', arr), title: '', client: '', year: String(new Date().getFullYear()), category: '', role: '',
                 tools: [], tags: [], summary: '', thumbnail: '', poster: '', video: '',
-                externalUrl: '', externalLabel: '', openExternal: false,
+                externalUrl: '', externalLabel: '', openExternal: false, cardAspect: 'auto',
                 body: CASE_TEMPLATE, gallery: [], credits: '',
                 featured: false, published: false, sample: false, date: new Date().toISOString().slice(0, 10), _isNew: true
             };
@@ -764,6 +764,7 @@ Dampak: views, engagement, award, feedback klien.
                 ${toggle('Featured', 'featured', w.featured, 'Ditampilkan di Hero saat mode "Featured Case Study" aktif (kalau semua mati, otomatis balik ke Showreel).')}
                 ${toggle('Langsung buka link eksternal', 'openExternal', w.openExternal, 'Jika aktif, klik kartu langsung membuka Behance/Instagram di tab baru')}
                 ${toggle('Tandai sebagai contoh (Sample)', 'sample', w.sample, 'Matikan setelah isi diganti dengan project asli')}
+                ${select('Rasio kartu (halaman ALL Works)', 'cardAspect', w.cardAspect || 'auto', ['auto', 'portrait', 'landscape'])}
                 ${field('Tanggal', 'date', w.date, { placeholder: 'YYYY-MM-DD' })}
             </div>
         </section>

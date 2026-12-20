@@ -91,12 +91,13 @@
         const mobileStrip = document.getElementById('mobileWorks');
         if (sidebarList) {
             sidebarList.innerHTML = works.length
-                ? works.map(workTile).join('')
+                ? works.map((w, i) => BM.renderWorkTile(w, i)).join('')
                 : '<p class="text-xxs text-vucko-muted px-2 py-4">No projects yet.</p>';
             BM.observeMedia(sidebarList);
+            BM.initSidebarTuck();
         }
         if (mobileStrip) {
-            mobileStrip.innerHTML = works.slice(0, 4).map(workTile).join('');
+            mobileStrip.innerHTML = works.slice(0, 4).map((w, i) => BM.renderWorkTile(w, i)).join('');
             BM.observeMedia(mobileStrip);
         }
 
@@ -149,12 +150,9 @@
             if (link) {
                 link.removeAttribute('target');
                 link.removeAttribute('rel');
-                link.href = '#works';
+                link.href = 'works.html';
                 link.textContent = 'All Works →';
-                link.onclick = (e) => {
-                    e.preventDefault();
-                    if (window.openWorksModal) window.openWorksModal();
-                };
+                link.onclick = null;
             }
             if (mediaBox && reel.media) {
                 BM.fillSlot(mediaBox, reel.media, { poster: reel.poster, eager: true });

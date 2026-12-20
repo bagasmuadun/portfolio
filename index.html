@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261220">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261220b">
 </head>
 <body id="top" data-page="home" class="antialiased selection:bg-vucko-lime selection:text-vucko-ink">
 
@@ -75,7 +75,7 @@
             <!-- Navigation & Copy Email -->
             <div class="space-y-1.5">
                 <nav class="grid grid-cols-3 gap-1.5">
-                    <button type="button" onclick="openWorksModal()" class="bm-btn !w-full">Works</button>
+                    <a href="works.html" class="bm-btn !w-full">Works</a>
                     <a href="#workflow" class="bm-btn !w-full drawer-link">Workflow</a>
                     <button type="button" onclick="openInfoModal()" class="bm-btn !w-full">Info &amp; CV</button>
                 </nav>
@@ -95,7 +95,7 @@
             <div class="pt-2 space-y-2 flex-1">
                 <div class="flex items-center justify-between px-0.5">
                     <span class="font-mono text-[10px] uppercase tracking-widest text-vucko-muted" data-site-text="sections.worksLabel">Selected Works</span>
-                    <button type="button" onclick="openWorksModal()" class="font-mono text-[10px] text-vucko-ink hover:underline underline-offset-2">All →</button>
+                    <a href="works.html" class="font-mono text-[10px] text-vucko-ink hover:underline underline-offset-2">All →</a>
                 </div>
 
                 <div id="sidebarWorks" class="bm-works-list space-y-1.5">
@@ -103,6 +103,7 @@
                     <div class="skeleton h-[62px] rounded-xl"></div>
                     <div class="skeleton h-[62px] rounded-xl"></div>
                 </div>
+                <div id="sidebarScrollHint" class="hidden pt-1 text-center font-mono text-[10px] text-vucko-muted">↓ Scroll for more</div>
             </div>
 
             <!-- Subtle Dock Footer Link -->
@@ -137,40 +138,42 @@
                 </div>
             </header>
 
-            <!-- 2. HERO SHOWCASE FRAME (Larger Full-Bleed Video + Liquid Glass UI Dock) -->
+            <!-- 2. HERO SHOWCASE FRAME (Full-Bleed Video + Liquid Glass UI Dock; unstacked below video on smartphone) -->
             <section aria-label="Featured showcase">
-                <div class="bm-hero-frame rounded-[22px] bg-vucko-card border border-vucko-border p-1 shadow-sm">
-                    <div class="relative aspect-[4/3] sm:aspect-video w-full rounded-[17px] overflow-hidden bg-[#111110] group">
-                        <a id="heroFrameLink" href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="absolute inset-0 block z-0" aria-label="Play Showreel">
-                            <!-- Fallback Kinetic REEL Canvas (replaced smoothly once GIF/MP4 is uploaded) -->
-                            <svg viewBox="0 0 1600 900" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018]" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                                <rect width="1600" height="900" fill="#FD4040"/>
-                                <g stroke="rgba(255,255,255,0.10)" stroke-width="1.5">
-                                    <line x1="0" y1="225" x2="1600" y2="225"/><line x1="0" y1="450" x2="1600" y2="450"/><line x1="0" y1="675" x2="1600" y2="675"/>
-                                    <line x1="400" y1="0" x2="400" y2="900"/><line x1="800" y1="0" x2="800" y2="900"/><line x1="1200" y1="0" x2="1200" y2="900"/>
-                                </g>
-                                <g font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-weight="800">
-                                    <g class="animate-loop-a"><g transform="translate(180, 510) rotate(-6)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">R</text></g></g>
-                                    <g class="animate-loop-b"><g transform="translate(615, 485) rotate(10)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">E</text></g></g>
-                                    <g class="animate-loop-a"><g transform="translate(1050, 525) rotate(-4)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">E</text></g></g>
-                                    <g class="animate-loop-b"><g transform="translate(1440, 505) rotate(3)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">L</text></g></g>
-                                </g>
-                                <text x="1545" y="745" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="72" fill="#FFFFFF" text-anchor="end" letter-spacing="-2">2023—2025</text>
-                            </svg>
-                            <div id="heroMediaSlot" class="media-slot transition-transform duration-700 ease-out group-hover:scale-[1.018]" data-media-slot="showreel"></div>
-                            <!-- Subtle bottom scrim for glass readability -->
-                            <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none z-10"></div>
-                        </a>
+                <div class="bm-hero-frame rounded-[22px] bg-vucko-card border border-vucko-border p-1.5 sm:p-1 shadow-sm">
+                    <div class="relative w-full">
+                        <div class="relative aspect-video w-full rounded-[15px] sm:rounded-[17px] overflow-hidden bg-[#111110] group">
+                            <a id="heroFrameLink" href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="absolute inset-0 block z-0" aria-label="Play Showreel">
+                                <!-- Fallback Kinetic REEL Canvas (replaced smoothly once GIF/MP4 is uploaded) -->
+                                <svg viewBox="0 0 1600 900" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018]" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                    <rect width="1600" height="900" fill="#FD4040"/>
+                                    <g stroke="rgba(255,255,255,0.10)" stroke-width="1.5">
+                                        <line x1="0" y1="225" x2="1600" y2="225"/><line x1="0" y1="450" x2="1600" y2="450"/><line x1="0" y1="675" x2="1600" y2="675"/>
+                                        <line x1="400" y1="0" x2="400" y2="900"/><line x1="800" y1="0" x2="800" y2="900"/><line x1="1200" y1="0" x2="1200" y2="900"/>
+                                    </g>
+                                    <g font-family="Plus Jakarta Sans, Arial Black, sans-serif" font-weight="800">
+                                        <g class="animate-loop-a"><g transform="translate(180, 510) rotate(-6)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">R</text></g></g>
+                                        <g class="animate-loop-b"><g transform="translate(615, 485) rotate(10)"><text x="0" y="180" font-size="540" fill="#FFFFFF" text-anchor="middle" letter-spacing="-15">E</text></g></g>
+                                        <g class="animate-loop-a"><g transform="translate(1050, 525) rotate(-4)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">E</text></g></g>
+                                        <g class="animate-loop-b"><g transform="translate(1440, 505) rotate(3)"><text x="0" y="180" font-size="540" fill="#00E676" text-anchor="middle" letter-spacing="-15">L</text></g></g>
+                                    </g>
+                                    <text x="1545" y="745" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="72" fill="#FFFFFF" text-anchor="end" letter-spacing="-2">2023—2025</text>
+                                </svg>
+                                <div id="heroMediaSlot" class="media-slot transition-transform duration-700 ease-out group-hover:scale-[1.018]" data-media-slot="showreel"></div>
+                                <!-- Subtle bottom scrim for desktop glass readability -->
+                                <div class="hidden sm:block absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/45 via-black/15 to-transparent pointer-events-none z-10"></div>
+                            </a>
+                        </div>
 
-                        <!-- Floating Liquid Glass UI Dock -->
-                        <div class="bm-glass-dock absolute inset-x-2.5 bottom-2.5 sm:inset-x-4 sm:bottom-4 z-20 rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <!-- Liquid Glass UI Dock: sits BELOW video on smartphone (<640px), floats INSIDE video on desktop (sm+) -->
+                        <div class="bm-glass-dock relative mt-1.5 sm:mt-0 sm:absolute sm:inset-x-4 sm:bottom-4 z-20 rounded-[14px] sm:rounded-2xl px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-white/75">
                                     <span class="w-1.5 h-1.5 rounded-full bg-vucko-coral shrink-0"></span>
                                     <span id="heroClient" class="truncate">Showreel 2023—2025 • Motion &amp; 3D</span>
                                 </div>
                                 <h2 id="heroTitle" class="font-bold text-sm sm:text-base text-white truncate mt-0.5">Featured Motion Showcase</h2>
-                                <p id="heroSummary" class="hidden sm:block text-xs text-white/75 truncate mt-0.5">Crafting compelling visual stories &amp; motion systems across brand campaigns.</p>
+                                <p id="heroSummary" class="text-xs text-white/75 truncate mt-0.5">Crafting compelling visual stories &amp; motion systems across brand campaigns.</p>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
                                 <a href="https://www.youtube.com/watch?v=mA4j09rvzUY" data-showreel-trigger data-video="https://www.youtube.com/watch?v=mA4j09rvzUY" class="bm-glass-btn">
@@ -189,7 +192,7 @@
             <section class="lg:hidden mt-6">
                 <div class="flex items-center justify-between pb-2.5">
                     <h2 data-site-text="sections.worksLabel" class="font-mono text-[11px] font-semibold uppercase tracking-widest text-vucko-ink">Selected Works</h2>
-                    <button type="button" onclick="openWorksModal()" class="font-mono text-[11px] text-vucko-muted hover:text-vucko-ink">View all →</button>
+                    <a href="works.html" class="font-mono text-[11px] text-vucko-muted hover:text-vucko-ink">View all →</a>
                 </div>
                 <div id="mobileWorks" class="bm-works-list grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </section>
@@ -338,7 +341,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-vucko-ink">
-                    <button type="button" onclick="openWorksModal()" class="hover:underline underline-offset-4">Works</button>
+                    <a href="works.html" class="hover:underline underline-offset-4">Works</a>
                     <button type="button" onclick="openInfoModal()" class="hover:underline underline-offset-4">Info &amp; CV</button>
                     <button type="button" onclick="copyText('EMAIL')" class="hover:underline underline-offset-4">Email</button>
                     <a data-site-wa="profile.whatsapp" href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">WhatsApp ↗</a>
@@ -456,7 +459,7 @@
         </div>
     </div>
 
-    <script src="assets/js/site.js?v=20261220"></script>
-    <script src="assets/js/home.js?v=20261220"></script>
+    <script src="assets/js/site.js?v=20261220b"></script>
+    <script src="assets/js/home.js?v=20261220b"></script>
 </body>
 </html>

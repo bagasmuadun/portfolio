@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Works — Bagas Muadun</title>
+    <meta name="description" content="Selected motion design projects, 3D campaigns, UI micro-interactions, and visual case studies by Bagas Muadun.">
+    <meta name="author" content="Bagas Muadun">
+    <meta name="theme-color" content="#F5F4F0">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Selected Works — Bagas Muadun">
+    <meta property="og:description" content="Curated archive of 2D/3D motion design, brand campaigns, and interactive case studies.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111110'/%3E%3Ctext x='50' y='64' font-family='Plus Jakarta Sans, Arial, sans-serif' font-weight='800' font-size='42' fill='%23D4FF00' text-anchor='middle' letter-spacing='-1'%3EBM%3C/text%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js?v=20261220b"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=20261220b">
+</head>
+<body id="top" data-page="works" class="antialiased selection:bg-vucko-lime selection:text-vucko-ink">
+
+    <!-- Mobile Top Bar + Floating Menu Button -->
+    <div class="lg:hidden flex items-center justify-between px-5 pt-4 pb-1">
+        <a href="index.html" class="inline-flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-vucko-ink text-vucko-lime flex items-center justify-center font-extrabold text-xs" data-site-text="profile.monogram">BM</span>
+            <span class="font-bold text-sm tracking-tight text-vucko-ink"><span data-site-text="profile.name">BAGAS MUADUN</span><sup class="text-[9px] ml-0.5">™</sup></span>
+        </a>
+        <button id="mobileMenuBtn" type="button" class="fixed top-3.5 right-4 z-40 w-10 h-10 rounded-full bg-vucko-card border border-vucko-border text-vucko-ink shadow-md flex items-center justify-center hover:bg-vucko-ink hover:text-vucko-card transition-colors" aria-label="Open menu">
+            <i class="ph ph-list text-lg"></i>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LEFT FIXED STUDIO DOCK (Desktop) / DRAWER (Mobile)        -->
+    <!-- ========================================================= -->
+    <aside id="sidebarPanel" class="bm-sidebar hidden lg:block" aria-label="Studio Dock & Navigation">
+        <!-- Mobile Drawer Header -->
+        <div class="lg:hidden flex items-center justify-between pb-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-vucko-ink text-vucko-lime flex items-center justify-center font-extrabold text-xs" data-site-text="profile.monogram">BM</span>
+                <span class="font-bold text-sm tracking-tight text-vucko-ink"><span data-site-text="profile.name">BAGAS MUADUN</span><sup class="text-[9px] ml-0.5">™</sup></span>
+            </div>
+            <button id="mobileMenuClose" type="button" class="w-10 h-10 rounded-full bg-vucko-ink text-vucko-card flex items-center justify-center" aria-label="Close menu">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <div class="space-y-3 max-w-md mx-auto lg:max-w-none flex flex-col min-h-full">
+            <!-- Identity & Status Card -->
+            <a href="index.html" class="block rounded-2xl bg-vucko-card border border-vucko-border p-4 space-y-3 hover:border-vucko-ink transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-vucko-ink text-vucko-lime flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0" data-site-text="profile.monogram">
+                        BM
+                    </div>
+                    <div class="min-w-0">
+                        <span class="font-bold text-sm tracking-tight text-vucko-ink block leading-none truncate"><span data-site-text="profile.name">BAGAS MUADUN</span><sup class="text-[9px] ml-0.5">™</sup></span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-vucko-muted mt-1.5 block truncate" data-site-text="profile.role">Motion Designer</span>
+                    </div>
+                </div>
+                <div class="pt-2.5 border-t border-vucko-border flex items-center justify-between gap-2 text-[11px]">
+                    <span class="inline-flex items-center gap-1.5 font-medium text-vucko-ink">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span data-site-text="profile.status">bagasstudio</span>
+                    </span>
+                    <span id="clockDigital" class="font-mono text-[10px] text-vucko-muted tabular-nums">--:-- WIB • JKT</span>
+                </div>
+            </a>
+
+            <!-- Navigation & Copy Email -->
+            <div class="space-y-1.5">
+                <nav class="grid grid-cols-3 gap-1.5">
+                    <a href="index.html" class="bm-btn !w-full">Home</a>
+                    <a href="works.html" class="bm-btn -dark !w-full" aria-current="page">Works</a>
+                    <button type="button" onclick="openInfoModal()" class="bm-btn !w-full">Info &amp; CV</button>
+                </nav>
+                <button type="button" onclick="copyText('EMAIL', this)" class="bm-copy-btn" aria-label="New project — copy email">
+                    <span class="bm-state-idle">
+                        <span class="w-1.5 h-1.5 rounded-full bg-vucko-lime"></span>
+                        <span data-site-text="profile.ctaLabel">New project</span>
+                    </span>
+                    <span class="bm-state-hover">
+                        <span data-copy-label data-site-text="profile.email">muadunbagas@gmail.com</span>
+                        <i class="ph ph-copy text-xs"></i>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Case Studies Index -->
+            <div class="pt-2 space-y-2 flex-1">
+                <div class="flex items-center justify-between px-0.5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-vucko-muted" data-site-text="sections.worksLabel">Selected Works</span>
+                    <span id="sidebarCount" class="font-mono text-[10px] text-vucko-muted"></span>
+                </div>
+
+                <div id="sidebarWorks" class="bm-works-list space-y-1.5">
+                    <div class="skeleton h-[62px] rounded-xl"></div>
+                    <div class="skeleton h-[62px] rounded-xl"></div>
+                    <div class="skeleton h-[62px] rounded-xl"></div>
+                </div>
+                <div id="sidebarScrollHint" class="hidden pt-1 text-center font-mono text-[10px] text-vucko-muted">↓ Scroll for more</div>
+            </div>
+
+            <!-- Dock Footer Link -->
+            <div class="pt-2 border-t border-vucko-border flex items-center justify-between font-mono text-[10px] text-vucko-muted">
+                <a href="index.html#portfolio-hub" class="hover:text-vucko-ink transition-colors">Hub ↗</a>
+                <a href="admin/" class="hover:text-vucko-ink transition-colors">Dashboard /admin ↗</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- RIGHT MAIN CONTENT — VUCKO-STYLE 3-COLUMN MASONRY ARCHIVE -->
+    <!-- ========================================================= -->
+    <main class="bm-main px-5 sm:px-8 lg:px-10 pt-5 lg:pt-8 pb-10">
+        <div class="max-w-[1280px] mx-auto">
+
+            <!-- Header & Category Filters -->
+            <header class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <a href="index.html" class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-vucko-muted hover:text-vucko-ink transition-colors">
+                            ← Home
+                        </a>
+                        <span class="text-vucko-border">/</span>
+                        <span id="worksCount" class="font-mono text-[10px] uppercase tracking-widest text-vucko-muted">Archive</span>
+                    </div>
+                    <h1 data-site-text="sections.worksLabel" class="text-2xl sm:text-[34px] font-bold tracking-[-0.025em] leading-none text-vucko-ink">
+                        Selected Works
+                    </h1>
+                </div>
+
+                <!-- Category Filter Chips -->
+                <div id="worksFilters" class="flex flex-wrap gap-1.5"></div>
+            </header>
+
+            <!-- Balanced 3-Column Masonry Container -->
+            <section aria-label="All Projects">
+                <div id="worksMasonry" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-start">
+                    <div class="skeleton rounded-[20px] aspect-[4/5]"></div>
+                    <div class="skeleton rounded-[20px] aspect-[4/5]"></div>
+                    <div class="skeleton rounded-[20px] aspect-[16/10]"></div>
+                </div>
+                <p id="worksEmpty" class="hidden text-sm text-vucko-muted py-16 text-center">No projects found in this category.</p>
+            </section>
+
+            <!-- Compact Footer -->
+            <footer class="mt-12 pt-6 border-t border-vucko-border flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+                <div class="space-y-1">
+                    <p data-site-text="footer.tagline" class="font-medium text-vucko-ink">Make Brands Move</p>
+                    <p class="text-[11px] text-vucko-muted">
+                        © <span id="yearSpan">2026</span> <span data-site-text="footer.credit">Bagas Muadun • Dibuat dengan cinta</span> <i class="ph-fill ph-heart text-vucko-coral align-middle"></i>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-vucko-ink">
+                    <a href="index.html" class="hover:underline underline-offset-4">Home</a>
+                    <button type="button" onclick="openInfoModal()" class="hover:underline underline-offset-4">Info &amp; CV</button>
+                    <button type="button" onclick="copyText('EMAIL')" class="hover:underline underline-offset-4">Email</button>
+                    <a data-site-wa="profile.whatsapp" href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">WhatsApp ↗</a>
+                    <a data-site-href="profile.linkedin" href="https://www.linkedin.com/in/bagasmuadun" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">LinkedIn ↗</a>
+                    <a href="#top" class="font-mono text-[11px] text-vucko-muted hover:text-vucko-ink">Top ↑</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- INFO & CV MODAL -->
+    <div id="infoModal" role="dialog" aria-modal="true" aria-label="Info and Curriculum Vitae" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="relative w-full max-w-4xl rounded-2xl bg-vucko-bg border border-vucko-border overflow-hidden my-auto shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-vucko-card border-b border-vucko-border shrink-0">
+                <span class="font-mono text-[11px] uppercase tracking-widest font-semibold text-vucko-ink">Info &amp; Curriculum Vitae</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="bm-btn -dark -sm">
+                        <i class="ph ph-download-simple"></i> Save CV PDF
+                    </button>
+                    <button type="button" onclick="closeInfoModal()" class="w-9 h-9 rounded-full bg-vucko-bg text-vucko-ink hover:bg-vucko-ink hover:text-vucko-card flex items-center justify-center transition-colors" aria-label="Close">
+                        <i class="ph ph-x text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="cvPrintableArea" class="p-6 sm:p-10 space-y-8 overflow-y-auto bg-vucko-card text-vucko-ink text-sm">
+                <div class="border-b border-vucko-border pb-6 space-y-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-3">
+                        <h2 data-site-text="profile.name" class="font-bold text-2xl sm:text-3xl tracking-tight">BAGAS MUADUN</h2>
+                        <span data-site-text="info.subtitle" class="font-mono text-xs text-vucko-muted">Motion Designer • Art Direction</span>
+                    </div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-vucko-ink">
+                        <a data-site-mailto="profile.email" data-site-text="profile.email" href="mailto:muadunbagas@gmail.com" class="underline underline-offset-2">muadunbagas@gmail.com</a>
+                        <a data-site-wa="profile.whatsapp" data-site-text="profile.whatsappLabel" href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">(+62) 895-2733-4972</a>
+                        <a data-site-href="profile.linkedin" data-site-text="profile.linkedinLabel" href="https://www.linkedin.com/in/bagasmuadun" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">linkedin.com/in/bagasmuadun</a>
+                    </div>
+                    <p data-site-text="info.about" class="text-vucko-muted leading-relaxed"></p>
+                </div>
+                <div id="infoMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                <div class="space-y-3">
+                    <h3 class="font-mono text-[10px] font-semibold uppercase tracking-widest text-vucko-muted">Work Experience</h3>
+                    <div id="infoExperience" class="divide-y divide-vucko-border rounded-xl bg-vucko-bg border border-vucko-border overflow-hidden"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-xl bg-vucko-bg border border-vucko-border space-y-1.5 text-xs">
+                        <span data-site-text="info.educationPeriod" class="font-mono text-[10px] font-semibold uppercase tracking-widest text-vucko-muted block"></span>
+                        <strong data-site-text="info.school" class="block text-sm font-semibold"></strong>
+                        <p data-site-text="info.degree" class="text-vucko-muted"></p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-vucko-bg border border-vucko-border space-y-1.5 text-xs">
+                        <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-vucko-muted block">Capabilities &amp; Stack</span>
+                        <p class="text-vucko-muted"><strong class="text-vucko-ink">Focus:</strong> <span data-site-text="info.focus"></span></p>
+                        <p class="text-vucko-muted"><strong class="text-vucko-ink">Tools:</strong> <span data-site-text="info.tools"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/site.js?v=20261220b"></script>
+    <script src="assets/js/works.js?v=20261220b"></script>
+</body>
+</html>

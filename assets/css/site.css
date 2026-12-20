@@ -75,18 +75,25 @@ body {
 .bm-btn.-lime:hover { filter: brightness(0.95); }
 .bm-btn.-sm { height: 2.15rem; padding: 0 0.85rem; font-size: 0.75rem; }
 
-/* Liquid Glass UI Dock inside Hero Video */
+/* Liquid Glass UI Dock: below video on smartphone (<640px), floating glass inside video on sm+ */
 .bm-glass-dock {
-    background: rgba(14, 14, 13, 0.48);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    background: #141413;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
     transition: background-color 0.35s var(--bm-ease), border-color 0.35s var(--bm-ease), transform 0.4s var(--bm-ease);
 }
-.bm-hero-frame:hover .bm-glass-dock {
-    background: rgba(14, 14, 13, 0.60);
-    border-color: rgba(255, 255, 255, 0.26);
+@media (min-width: 640px) {
+    .bm-glass-dock {
+        background: rgba(14, 14, 13, 0.48);
+        backdrop-filter: blur(22px) saturate(165%);
+        -webkit-backdrop-filter: blur(22px) saturate(165%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .bm-hero-frame:hover .bm-glass-dock {
+        background: rgba(14, 14, 13, 0.60);
+        border-color: rgba(255, 255, 255, 0.26);
+    }
 }
 .bm-glass-btn {
     display: inline-flex;
@@ -262,7 +269,7 @@ body {
 }
 
 /* =========================================================
-   SELECTED WORKS TILES — Spotlight Dim + Lime Rail + Micro Slide
+   SELECTED WORKS TILES — Spotlight Dim + Lime Rail + Tuck-In Roll
    ========================================================= */
 @keyframes tileIn {
     from { opacity: 0; transform: translateY(10px); }
@@ -270,7 +277,7 @@ body {
 }
 
 .bm-works-list:hover .bm-tile:not(:hover) {
-    opacity: 0.55;
+    opacity: 0.52 !important;
 }
 
 .bm-tile {
@@ -284,9 +291,12 @@ body {
     border: 1px solid var(--bm-border);
     background: var(--bm-card);
     overflow: hidden;
+    transform-origin: center top;
+    scale: var(--tuck-scale, 1);
+    opacity: var(--tuck-opacity, 1);
     animation: tileIn 0.55s var(--bm-ease) both;
     animation-delay: var(--tile-delay, 0ms);
-    transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.35s var(--bm-ease), box-shadow 0.35s var(--bm-ease), background-color 0.25s ease;
+    transition: opacity 0.25s ease, scale 0.22s ease-out, border-color 0.25s ease, transform 0.35s var(--bm-ease), box-shadow 0.35s var(--bm-ease), background-color 0.25s ease;
 }
 /* Acid-Lime indicator bar springing in on left edge */
 .bm-tile::before {
@@ -305,7 +315,10 @@ body {
 .bm-tile:hover {
     border-color: var(--bm-ink);
     transform: translateX(4px);
+    scale: 1 !important;
+    opacity: 1 !important;
     box-shadow: 0 10px 24px -12px rgba(17, 17, 16, 0.18);
+    z-index: 2;
 }
 .bm-tile:hover::before {
     transform: scaleY(1);
@@ -335,6 +348,43 @@ body {
 }
 .bm-tile-thumb > * { transition: transform 0.45s var(--bm-ease); }
 .bm-tile:hover .bm-tile-thumb > * { transform: scale(1.09); }
+
+/* =========================================================
+   WORKS.HTML — VUCKO-STYLE MASONRY CARDS & FILTER TRANSITION
+   ========================================================= */
+@keyframes workCardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.965); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bm-work-card {
+    background: var(--bm-card);
+    border: 1px solid var(--bm-border);
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(17, 17, 16, 0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.45s var(--bm-ease), box-shadow 0.45s var(--bm-ease), border-color 0.3s ease;
+}
+.bm-work-card.is-entering {
+    animation: workCardIn 0.6s var(--bm-ease) both;
+    animation-delay: var(--card-delay, 0ms);
+}
+.bm-work-card:hover {
+    transform: translateY(-5px);
+    border-color: #CFCBC2;
+    box-shadow: 0 22px 46px -18px rgba(17, 17, 16, 0.16);
+}
+.bm-work-card .bm-work-media > * {
+    transition: transform 0.7s var(--bm-ease);
+}
+.bm-work-card:hover .bm-work-media > * {
+    transform: scale(1.045);
+}
+.bm-work-card:hover .bm-hub-pill {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
 
 /* Desktop fixed LEFT sidebar dock */
 @media (min-width: 1024px) {
