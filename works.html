@@ -76,7 +76,7 @@
                 <nav class="grid grid-cols-3 gap-1.5">
                     <a href="index.html" class="bm-btn !w-full">Home</a>
                     <a href="works.html" class="bm-btn -dark !w-full" aria-current="page">Works</a>
-                    <button type="button" onclick="openInfoModal()" class="bm-btn !w-full">Info &amp; CV</button>
+                    <button type="button" onclick="openInfoModal()" class="bm-btn !w-full" data-site-text="profile.aboutNavLabel">About</button>
                 </nav>
                 <button type="button" onclick="copyText('EMAIL', this)" class="bm-copy-btn" aria-label="New project — copy email">
                     <span class="bm-state-idle">
@@ -159,7 +159,7 @@
 
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-vucko-ink">
                     <a href="index.html" class="hover:underline underline-offset-4">Home</a>
-                    <button type="button" onclick="openInfoModal()" class="hover:underline underline-offset-4">Info &amp; CV</button>
+                    <button type="button" onclick="openInfoModal()" class="hover:underline underline-offset-4" data-site-text="profile.aboutNavLabel">About</button>
                     <button type="button" onclick="copyText('EMAIL')" class="hover:underline underline-offset-4">Email</button>
                     <a data-site-wa="profile.whatsapp" href="https://wa.me/6289527334972" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">WhatsApp ↗</a>
                     <a data-site-href="profile.linkedin" href="https://www.linkedin.com/in/bagasmuadun" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">LinkedIn ↗</a>
@@ -173,7 +173,7 @@
     <div id="infoModal" role="dialog" aria-modal="true" aria-label="Info and Curriculum Vitae" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
         <div class="relative w-full max-w-4xl rounded-2xl bg-vucko-bg border border-vucko-border overflow-hidden my-auto shadow-2xl max-h-[90vh] flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-vucko-card border-b border-vucko-border shrink-0">
-                <span class="font-mono text-[11px] uppercase tracking-widest font-semibold text-vucko-ink">Info &amp; Curriculum Vitae</span>
+                <span data-site-text="info.modalTitle" class="font-mono text-[11px] uppercase tracking-widest font-semibold text-vucko-ink">About</span>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="window.print()" class="bm-btn -dark -sm">
                         <i class="ph ph-download-simple"></i> Save CV PDF

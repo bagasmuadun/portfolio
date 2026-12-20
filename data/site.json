@@ -6,6 +6,7 @@
     "status": "bagasstudio",
     "timezone": "WIB • JKT",
     "ctaLabel": "New project",
+    "aboutNavLabel": "About",
     "email": "muadunbagas@gmail.com",
     "whatsapp": "6289527334972",
     "whatsappLabel": "(+62) 895-2733-4972",
@@ -62,6 +63,7 @@
     }
   },
   "info": {
+    "modalTitle": "About",
     "subtitle": "Motion Designer & Visual Creative",
     "about": "Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows. Exploring motion, design, and technology to create meaningful visual experiences.",
     "metrics": [

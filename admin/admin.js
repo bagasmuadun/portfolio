@@ -203,7 +203,7 @@
     const SITE_DEFAULTS = {
         profile: {
             monogram: 'BM', name: 'BAGAS MUADUN', role: 'Motion & AI Workflow', status: 'DANA Indonesia',
-            timezone: 'WIB • JKT', ctaLabel: 'New project', email: 'muadunbagas@gmail.com',
+            timezone: 'WIB • JKT', ctaLabel: 'New project', aboutNavLabel: 'About', email: 'muadunbagas@gmail.com',
             whatsapp: '6289527334972', whatsappLabel: '(+62) 895-2733-4972',
             linkedin: 'https://www.linkedin.com/in/bagasmuadun', linkedinLabel: 'linkedin.com/in/bagasmuadun'
         },
@@ -225,6 +225,7 @@
             dribbble: { index: '04 / Dribbble', title: 'UI Motion & Lottie Shots', url: 'https://dribbble.com/bagasmuadun', media: '', poster: '' }
         },
         info: {
+            modalTitle: 'About',
             subtitle: 'Motion Designer • Art Direction',
             about: 'Over 5 years of experience in visual storytelling, combining 2D/3D Motion Design, Art Direction, Hybrid VFX, and AI-driven creative & agent workflows.',
             metrics: [
@@ -998,7 +999,7 @@ Dampak: views, engagement, award, feedback klien.
 
         root.innerHTML = pageHead('Profil & Teks Web', 'Edit nama, bio, kontak, pengalaman kerja, CV, judul section, dan teks footer di website.', `
             <div class="flex gap-1.5 p-1 rounded-xl bg-white border border-vucko-border">
-                ${[['identity', 'Identitas & Hero'], ['cv', 'Info & CV'], ['sections', 'Section & Footer']].map(([k, l]) =>
+                ${[['identity', 'Identitas & Hero'], ['cv', 'About & CV'], ['sections', 'Section & Footer']].map(([k, l]) =>
                     `<button type="button" class="tab-btn btn !py-2 ${state.profileTab === k ? 'is-active' : ''}" data-ptab="${k}">${l}</button>`).join('')}
             </div>`) + `
 
@@ -1011,6 +1012,7 @@ Dampak: views, engagement, award, feedback klien.
                 ${field('Status / Perusahaan aktif', 'profile.status', s.profile.status)}
                 ${field('Label jam / kota', 'profile.timezone', s.profile.timezone, { placeholder: 'WIB • JKT' })}
                 ${field('Label tombol CTA', 'profile.ctaLabel', s.profile.ctaLabel, { placeholder: 'New project' })}
+                ${field('Label tombol About (di navigasi & footer)', 'profile.aboutNavLabel', s.profile.aboutNavLabel, { placeholder: 'About' })}
             </div>
 
             <div class="p-6 rounded-2xl bg-white border border-vucko-border grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -1032,7 +1034,8 @@ Dampak: views, engagement, award, feedback klien.
 
         <section data-ppanel="cv" class="${state.profileTab === 'cv' ? '' : 'hidden'} space-y-6">
             <div class="p-6 rounded-2xl bg-white border border-vucko-border space-y-5">
-                <span class="font-bold text-sm block">Ringkasan Info &amp; CV</span>
+                <span class="font-bold text-sm block">Ringkasan About &amp; CV</span>
+                ${field('Judul header popup About', 'info.modalTitle', s.info.modalTitle, { placeholder: 'About' })}
                 ${field('Sub-judul CV', 'info.subtitle', s.info.subtitle)}
                 ${field('Tentang saya (About)', 'info.about', s.info.about, { textarea: true, rows: 4 })}
             </div>
