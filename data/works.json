@@ -1,6 +1,33 @@
 {
   "works": [
     {
+      "slug": "sr12-anniversary-celebration",
+      "title": "SR12 Anniversary Celebration",
+      "client": "SR 12",
+      "year": "2025",
+      "category": "Motion Multimedia LED",
+      "role": "Art Direction, Motion Design",
+      "tools": [
+        "Adobe Family Creative cloud"
+      ],
+      "tags": [],
+      "summary": "",
+      "thumbnail": "assets/media/works/sr12-anniversary-celebration/mxxwntu2-sr-12.mp4",
+      "poster": "",
+      "video": "",
+      "externalUrl": "https://www.behance.net/gallery/228141465/GROWTH-STRONGER-SR-12-ANNIVERSARY",
+      "externalLabel": "",
+      "openExternal": true,
+      "cardAspect": "auto",
+      "body": "## Overview\nRingkasan project: brand, tujuan, dan peran kamu.\n\n## The Challenge\nBrief / masalah utama yang harus dipecahkan.\n\n## Approach\nIde besar & arah visual.\n\n## Process\n1. Moodboard & styleframes\n2. Storyboard & animatic\n3. Production\n4. Delivery\n\n## Result\nDampak: views, engagement, award, feedback klien.\n",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": true,
+      "sample": false,
+      "date": "2026-12-21"
+    },
+    {
       "slug": "morinaga-child-kid-gold-tumbuh-kembang-anak",
       "title": "Morinaga Child Kid Gold - Tumbuh Kembang Anak",
       "client": "Morinaga",
