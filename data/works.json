@@ -1,6 +1,38 @@
 {
   "works": [
     {
+      "slug": "morinaga-child-kid-gold-tumbuh-kembang-anak",
+      "title": "Morinaga Child Kid Gold - Tumbuh Kembang Anak",
+      "client": "Morinaga",
+      "year": "2024",
+      "category": "Campaign",
+      "role": "Motion Design, 2D/3D",
+      "tools": [
+        "after effect",
+        "blender"
+      ],
+      "tags": [
+        "motion",
+        "3d",
+        "campaign."
+      ],
+      "summary": "Chil Kid Gold as the trusted flagship, and Geniupro as the latest innovation focused on brain and growth nutrition. The target audience was young, tech-savvy parents who respond well to dynamic and visually engaging content.",
+      "thumbnail": "assets/media/works/morinaga-child-kid-gold-tumbuh-kembang-anak/mxxwibxw-morinaga.mp4",
+      "poster": "",
+      "video": "",
+      "externalUrl": "https://www.behance.net/gallery/227761155/Morinaga-Tumbuh-Kembang-Anak",
+      "externalLabel": "View on Behance",
+      "openExternal": true,
+      "cardAspect": "auto",
+      "body": "",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": true,
+      "sample": false,
+      "date": "2026-12-21"
+    },
+    {
       "slug": "event-motion-showcase",
       "title": "Event Motion Showcase",
       "client": "Telkomsel-ESDM-Darya Varia-BSD Digital Hub",
