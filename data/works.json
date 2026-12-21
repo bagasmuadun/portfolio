@@ -1,6 +1,33 @@
 {
   "works": [
     {
+      "slug": "celebrating-8-years-of-pis",
+      "title": "Celebrating 8 Years of PIS",
+      "client": "Pertamina International Shipping",
+      "year": "2024-2025",
+      "category": "Motion Multimedia LED",
+      "role": "Motion Design",
+      "tools": [
+        "After Effect"
+      ],
+      "tags": [],
+      "summary": "",
+      "thumbnail": "assets/media/works/celebrating-8-years-of-pis/mxxwug2g-bod-pis-2023.mp4",
+      "poster": "",
+      "video": "",
+      "externalUrl": "https://www.behance.net/gallery/227618515/PERTAMINA-INTERNATIONAL-SHIPPING-HUT",
+      "externalLabel": "View on Behance",
+      "openExternal": true,
+      "cardAspect": "auto",
+      "body": "## Overview\nRingkasan project: brand, tujuan, dan peran kamu.\n\n## The Challenge\nBrief / masalah utama yang harus dipecahkan.\n\n## Approach\nIde besar & arah visual.\n\n## Process\n1. Moodboard & styleframes\n2. Storyboard & animatic\n3. Production\n4. Delivery\n\n## Result\nDampak: views, engagement, award, feedback klien.\n",
+      "gallery": [],
+      "credits": "",
+      "featured": false,
+      "published": true,
+      "sample": false,
+      "date": "2026-12-21"
+    },
+    {
       "slug": "sr12-anniversary-celebration",
       "title": "SR12 Anniversary Celebration",
       "client": "SR 12",
