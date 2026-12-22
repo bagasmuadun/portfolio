@@ -334,18 +334,18 @@
     };
 
     BM.initSidebarTuck = () => {
-        const panel = document.getElementById('sidebarPanel');
+        const scroller = document.getElementById('sidebarWorksScroll') || document.getElementById('sidebarPanel');
         const list = document.getElementById('sidebarWorks');
-        if (!panel || !list || BM.reducedMotion) return;
+        if (!scroller || !list || BM.reducedMotion) return;
 
         let raf = 0;
         const update = () => {
             raf = 0;
             const tiles = list.querySelectorAll('.bm-tile');
             if (!tiles.length) return;
-            const overflows = panel.scrollHeight > panel.clientHeight + 8;
+            const overflows = scroller.scrollHeight > scroller.clientHeight + 8;
             const hint = document.getElementById('sidebarScrollHint');
-            const nearBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 24;
+            const nearBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 20;
             if (hint) hint.classList.toggle('hidden', !overflows || nearBottom);
 
             if (!overflows) {
@@ -355,15 +355,17 @@
                 });
                 return;
             }
-            const rect = panel.getBoundingClientRect();
-            const zone = 84;
+            const rect = scroller.getBoundingClientRect();
+            const zone = 68;
             tiles.forEach((t) => {
                 const tr = t.getBoundingClientRect();
                 const distBottom = rect.bottom - tr.bottom;
-                if (distBottom < zone) {
-                    const p = Math.max(0, Math.min(1, distBottom / zone));
-                    const scale = 0.935 + 0.065 * p;
-                    const opacity = 0.45 + 0.55 * p;
+                const distTop = tr.top - rect.top;
+                const edgeDist = Math.min(distBottom, distTop);
+                if (edgeDist < zone) {
+                    const p = Math.max(0, Math.min(1, edgeDist / zone));
+                    const scale = 0.94 + 0.06 * p;
+                    const opacity = 0.48 + 0.52 * p;
                     t.style.setProperty('--tuck-scale', scale.toFixed(3));
                     t.style.setProperty('--tuck-opacity', opacity.toFixed(3));
                 } else {
@@ -374,9 +376,9 @@
         };
 
         const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
-        if (!panel.dataset.tuckBound) {
-            panel.dataset.tuckBound = '1';
-            panel.addEventListener('scroll', schedule, { passive: true });
+        if (!scroller.dataset.tuckBound) {
+            scroller.dataset.tuckBound = '1';
+            scroller.addEventListener('scroll', schedule, { passive: true });
             window.addEventListener('resize', schedule, { passive: true });
         }
         schedule();

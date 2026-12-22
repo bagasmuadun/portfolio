@@ -386,7 +386,7 @@ body {
     transform: translate(-50%, 0) scale(1);
 }
 
-/* Desktop fixed LEFT sidebar dock */
+/* Desktop fixed LEFT sidebar dock: top & bottom pinned, only Selected Works scrolls */
 @media (min-width: 1024px) {
     .bm-sidebar {
         position: fixed;
@@ -394,14 +394,19 @@ body {
         left: 0;
         bottom: 0;
         width: 276px;
-        padding: 1rem 0.85rem 1.25rem 1rem;
+        padding: 1rem 0.85rem 1rem 1rem;
         border-right: 1px solid var(--bm-border);
         background: var(--bm-bg);
-        overflow-y: auto;
-        scrollbar-width: none;
+        overflow: hidden;
         z-index: 30;
     }
-    .bm-sidebar::-webkit-scrollbar { display: none; }
+    .bm-works-scroll {
+        overflow-y: auto;
+        scrollbar-width: none;
+        padding-right: 6px;
+        margin-right: -6px;
+    }
+    .bm-works-scroll::-webkit-scrollbar { display: none; }
     .bm-main {
         margin-left: 276px;
     }

@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261220b">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261222">
 </head>
 <body id="top" data-page="works" class="antialiased selection:bg-vucko-lime selection:text-vucko-ink">
 
@@ -50,9 +50,9 @@
             </button>
         </div>
 
-        <div class="space-y-3 max-w-md mx-auto lg:max-w-none flex flex-col min-h-full">
-            <!-- Identity & Status Card -->
-            <a href="index.html" class="block rounded-2xl bg-vucko-card border border-vucko-border p-4 space-y-3 hover:border-vucko-ink transition-colors">
+        <div class="flex flex-col gap-3 max-w-md mx-auto lg:max-w-none lg:h-full">
+            <!-- Identity & Status Card (Pinned Static) -->
+            <a href="index.html" class="shrink-0 block rounded-2xl bg-vucko-card border border-vucko-border p-4 space-y-3 hover:border-vucko-ink transition-colors">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-vucko-ink text-vucko-lime flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0" data-site-text="profile.monogram">
                         BM
@@ -71,8 +71,8 @@
                 </div>
             </a>
 
-            <!-- Navigation & Copy Email -->
-            <div class="space-y-1.5">
+            <!-- Navigation & Copy Email (Pinned Static) -->
+            <div class="shrink-0 space-y-1.5">
                 <nav class="grid grid-cols-3 gap-1.5">
                     <a href="index.html" class="bm-btn !w-full">Home</a>
                     <a href="works.html" class="bm-btn -dark !w-full" aria-current="page">Works</a>
@@ -90,23 +90,25 @@
                 </button>
             </div>
 
-            <!-- Case Studies Index -->
-            <div class="pt-2 space-y-2 flex-1">
-                <div class="flex items-center justify-between px-0.5">
+            <!-- Case Studies Index (Only the tiles list scrolls on desktop) -->
+            <div class="pt-1 flex-1 min-h-0 flex flex-col gap-2">
+                <div class="shrink-0 flex items-center justify-between px-0.5">
                     <span class="font-mono text-[10px] uppercase tracking-widest text-vucko-muted" data-site-text="sections.worksLabel">Selected Works</span>
                     <span id="sidebarCount" class="font-mono text-[10px] text-vucko-muted"></span>
                 </div>
 
-                <div id="sidebarWorks" class="bm-works-list space-y-1.5">
-                    <div class="skeleton h-[62px] rounded-xl"></div>
-                    <div class="skeleton h-[62px] rounded-xl"></div>
-                    <div class="skeleton h-[62px] rounded-xl"></div>
+                <div id="sidebarWorksScroll" class="bm-works-scroll flex-1 min-h-0 py-0.5">
+                    <div id="sidebarWorks" class="bm-works-list space-y-1.5">
+                        <div class="skeleton h-[62px] rounded-xl"></div>
+                        <div class="skeleton h-[62px] rounded-xl"></div>
+                        <div class="skeleton h-[62px] rounded-xl"></div>
+                    </div>
                 </div>
-                <div id="sidebarScrollHint" class="hidden pt-1 text-center font-mono text-[10px] text-vucko-muted">↓ Scroll for more</div>
+                <div id="sidebarScrollHint" class="shrink-0 hidden pt-0.5 text-center font-mono text-[10px] text-vucko-muted">↓ Scroll for more</div>
             </div>
 
-            <!-- Dock Footer Link -->
-            <div class="pt-2 border-t border-vucko-border flex items-center justify-between font-mono text-[10px] text-vucko-muted">
+            <!-- Dock Footer Link (Pinned Static) -->
+            <div class="shrink-0 pt-2 border-t border-vucko-border flex items-center justify-between font-mono text-[10px] text-vucko-muted">
                 <a href="index.html#portfolio-hub" class="hover:text-vucko-ink transition-colors">Hub ↗</a>
                 <a href="admin/" class="hover:text-vucko-ink transition-colors">Dashboard /admin ↗</a>
             </div>
@@ -218,7 +220,7 @@
         </div>
     </div>
 
-    <script src="assets/js/site.js?v=20261220b"></script>
-    <script src="assets/js/works.js?v=20261220b"></script>
+    <script src="assets/js/site.js?v=20261222"></script>
+    <script src="assets/js/works.js?v=20261222"></script>
 </body>
 </html>
