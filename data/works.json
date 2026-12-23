@@ -1,6 +1,43 @@
 {
   "works": [
     {
+      "slug": "nusabin-smart-trash-bin",
+      "title": "Nusabin - Smart Trash Bin",
+      "client": "Nusabin",
+      "year": "2024",
+      "category": "Campaign",
+      "role": "Art Direction, Motion",
+      "tools": [
+        "Blender",
+        "After Effect"
+      ],
+      "tags": [
+        "motion",
+        "design"
+      ],
+      "summary": "Nusabin is a local Indonesian startup introducing a smart waste management solution designed to address one of Indonesia's growing challenges: waste management.\n\nThrough smart technology, Nusabin aims to simplify the waste sorting process and transform waste into more valuable end products. I was responsible for creating a 1-minute 3D launch video to introduce the brand, showcase its innovation, and communicate its vision through engaging visual storytelling.",
+      "thumbnail": "assets/media/works/nusabin-smart-trash-bin/my0jucc3-dnfyvq9ypct-1.mp4",
+      "poster": "",
+      "video": "https://youtu.be/gZ45RQo9B-k",
+      "externalUrl": "",
+      "externalLabel": "",
+      "openExternal": false,
+      "cardAspect": "auto",
+      "body": "Brand Nusabin — Smart Trash Bin Launch Video\nOverview\nNusabin is a local Indonesian startup introducing a smart waste management solution designed to address one of Indonesia's growing challenges: waste management.\n\nThrough smart technology, Nusabin aims to simplify the waste sorting process and transform waste into more valuable end products. I was responsible for creating a 1-minute 3D launch video to introduce the brand, showcase its innovation, and communicate its vision through engaging visual storytelling.\nThe Challenge\nIndonesia continues to face significant challenges in waste management, particularly in waste sorting and processing. The challenge was to communicate how Nusabin's smart trash bin could become part of the solution in a way that was easy to understand, visually engaging, and appealing to a younger audience.\n\nThe video needed to do more than introduce a product. It had to communicate a bigger message about how local innovation can contribute to a cleaner and more sustainable future.\nApproach\nI developed a 3D visual storytelling approach that combines product visualization, motion, and engaging transitions to bring Nusabin's innovation to life.\n\nThe visual narrative focuses on the journey of waste — from disposal and automatic sorting to the transformation process, highlighting how technology can make waste management more practical and meaningful.\n\nBy presenting the product through dynamic 3D animation, the video positions Nusabin not just as a smart trash bin, but as a step toward a smarter and more sustainable waste management ecosystem.\n\n",
+      "gallery": [
+        "assets/media/works/nusabin-smart-trash-bin/my0jumfd-dnfyvq9ypct-2.mp4",
+        "assets/media/works/nusabin-smart-trash-bin/my0juqw0-dnfyvq9ypct-3.mp4",
+        "assets/media/works/nusabin-smart-trash-bin/my0juwc8-dnfyvq9ypct-4.mp4",
+        "assets/media/works/nusabin-smart-trash-bin/my0jv0u1-dnfyvq9ypct-5.mp4",
+        "assets/media/works/nusabin-smart-trash-bin/my0jv4h6-dnfyvq9ypct-6.mp4"
+      ],
+      "credits": "Art Direction & Motion : Bagas Muadun\n3D Motion Designer : Pramudika Iyang Bagaskara\n",
+      "featured": false,
+      "published": true,
+      "sample": false,
+      "date": "2026-12-23"
+    },
+    {
       "slug": "celebrating-8-years-of-pis",
       "title": "Celebrating 8 Years of PIS",
       "client": "Pertamina International Shipping",
