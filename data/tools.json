@@ -1,6 +1,36 @@
 {
   "tools": [
     {
+      "slug": "rupakata-talking-head-and-ugc",
+      "name": "Rupakata - talking-head and UGC ",
+      "type": "Software Open-Source ",
+      "app": "Editing Video UGC",
+      "version": "1.2",
+      "status": "Beta",
+      "price": "Free",
+      "description": "RupaKata is a local-first, open-source talking-head and UGC (9:16) video editor designed as a lightweight alternative to subscription-based editing apps. It combines offline Whisper-based Indonesian–English auto-captioning, automatic silence removal, text-based editing, a library of UGC motion graphics, manual cinematic camera controls, Curves & HSL color grading, and AI rotoscoping (text behind subject) — ready for direct export to 1080×1920 MP4 with zero cloud costs.",
+      "features": [
+        "Auto Caption ID–EN (Whisper Lokal)",
+        "Auto Clipper Jeda Hening + Playback Mulus A/B",
+        "Text-Based Editing & Buang Filler 1-Klik",
+        "12+ Template Caption & Motion Graphic UGC",
+        "1-Klik Auto-Director UGC",
+        "Kamera Keyframe Manual (Zoom, Pan, Tilt, 6 Easing)",
+        "AI Text Behind Head (Feather Mask Halus)",
+        "SFX Teks (Auto / Manual per Kata)",
+        "Color Grading Kurva RGB & HSL per Warna",
+        "Brand Kit (Resep Gaya) & Multi-Proyek",
+        "Export MP4 1080×1920 Lokal (Rp 0/bulan)",
+        "Responsif Desktop Studio & Mobile"
+      ],
+      "media": "assets/media/tools/rupakata-talking-head-and-ugc/my0ptwnd-gemini-generated-image-f32693a30a30b4e4.jpeg",
+      "poster": "",
+      "link": "https://rupakata-one.vercel.app ",
+      "linkLabel": "Download",
+      "published": true,
+      "sample": false
+    },
+    {
       "slug": "sample-lottie-export-checker",
       "name": "AE Layer Splitter & Prep Panel for Illustrator",
       "type": "Extention Adobe Ilustrator",
